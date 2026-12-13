@@ -1250,5 +1250,123 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Tarantula_MexicanRedknee": [
+    {
+      "key": "guard_still",
+      "label": "静伏探察",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "advance_slow",
+      "label": "探步慢行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "dash_rush",
+      "label": "提速急行",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "feed_palp",
+      "label": "触肢拢食与螯肢揉动",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "drink_water",
+      "label": "触肢分开俯身饮水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "lunge_ambush",
+      "label": "前足合拢扑捕",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "retreat",
+      "label": "压低身体斜退",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "brush_hairs",
+      "label": "后足扫腹踢毛",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "rear_display",
+      "label": "扬起前足威吓",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "silk_placement",
+      "label": "摆腹探寻铺丝点",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Anemonefish_Clown": [
+    {
+      "key": "hover",
+      "label": "原地悬停",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "reef_patrol",
+      "label": "缓游巡礁",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "sprint",
+      "label": "疾游冲刺",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "pluck",
+      "label": "仰头啄食浮游生物",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "ventilate",
+      "label": "口腔泵水与鳃盖换水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "defend",
+      "label": "护域突咬",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "startle",
+      "label": "弯身急转避险",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "brush_anemone",
+      "label": "俯身擦过海葵触手",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "fan_clutch",
+      "label": "雄鱼扇鳍护卵",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

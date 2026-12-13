@@ -63,21 +63,67 @@ export function makePage(lang,page,head,header,href){
  <div class="picker"><label for="motion">${t('Playback','播放模式')}</label><div class="select-motion"><select id="motion" disabled><option value="*">${t('Play all','全部连播')} · ${tracks.length}</option>${options}</select>${icon('M6 9l6 6 6-6')}</div><span id="now"></span></div>
  <div class="transport">${button('play','M7 4l13 8-13 8Z',t('Play','播放'))}<input id="seek" aria-label="${t('Frame','逐帧查看')}" type="range" value="0" min="0" max="1000"><output id="clock">0.0 s</output></div></div></div>`:
  `<div class="unreleased"><p>${t('In review','模型复核中')}</p><h2>${action}</h2><a rel="noreferrer" href="${row.ref}">${t('Watch the field reference','查看实拍参考')}</a></div>`
- return heading.replace('</head>','<link rel="stylesheet" href="/specimens/atlas.css?v=13"><script type="module" src="/specimens/atlas.js?v=13"></script></head>').replace('<body id="top">','<body id="top" class="atlas">')+header(lang,page)+`<main id="main" data-species="${row.latin}">
- <div class="atlas-top"><a href="${href(lang,'species/')}">${t('Animal atlas','动物图鉴')}</a><div class="menu"><button id="new">${t('New model','新增模型')}</button><button id="account" aria-label="${t('My profile','个人中心')}">${icon('M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a8 5 0 0 1 16 0v2')}<span>${t('My profile','个人中心')}</span></button></div></div>
- <section class="focus">${stage}<div class="story">
- <div class="eyebrow">${type(row)} · ${t("Motion study","动作研究")}</div><h1>${name}</h1><em lang="la">${row.latin}</em>
+ const heart='M20.5 5.8a5.6 5.6 0 0 0-8.5.7 5.6 5.6 0 0 0-8.5-.7C.8 8.6 2.1 12 4.5 14.6L12 21l7.5-6.4c2.4-2.6 3.7-6 .99-8.8Z'
+ const star=r=>`<button type="button" class="star" data-key="${r.key}" aria-pressed="false" aria-label="${t('Save ','收藏 ')+r[lang]}">${icon(heart)}</button>`
+ const family=r=>r.group.toLowerCase()
+ const commonNames={
+  Elephant_Indian:'大象 印度象 印度亚洲象 Asian elephant',
+  Lion_African:'非洲狮 狮子 雄狮 African lion',
+  Anemonefish_Clown:'小丑鱼 眼斑海葵鱼 clownfish false percula',
+  Penguin_African:'非洲企鹅 黑脚企鹅 jackass penguin',
+  Tarantula_MexicanRedknee:'墨西哥红膝捕鸟蛛 墨西哥橙膝捕鸟蛛 蜘蛛 tarantula',
+  Lynx_Eurasian:'欧亚猞猁 山猫',Beetle_Goliath:'大王花金龟 甲虫 花金龟',
+  '040_Giant_Moray_Eel':'巨型裸胸鳝 裸胸鳗 海鳝',
+  '018_Ocean_Sunfish':'翻车鲀 曼波鱼','014_Red_Lionfish':'狮子鱼',
+  Tuna_PacificBluefin:'蓝鳍金枪鱼 黑鲔鱼',Turtle_Hawksbill:'海龟',
+  Gorilla_WesternLowland:'西部低地大猩猩 银背',Flamingo_Greater:'火烈鸟 红鹳',
+  Crocodile_Saltwater:'鳄鱼 咸水鳄',Bear_EurasianBrown:'欧亚棕熊',
+  '030_Blacktip_Reef_Shark':'鲨鱼 黑鳍鲨','035_Spotted_Eagle_Ray':'鳐鱼',
+ }
+ const groups=[...new Set(entries.map(r=>r.group))].map(group=>entries.find(r=>r.group===group))
+ const chips=[['all',t('All','全部')],['saved',t('Saved','收藏')],...groups.map(r=>[family(r),type(r)])]
+ const total=entries.reduce((n,r)=>n+programs[r.key].length,0)
+ const iconGrid='M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
+ const iconList='M3 5h3v3H3zM10 6.5h11M3 16h3v3H3zM10 17.5h11'
+ const seq=entries.indexOf(row)
+ const side=(id,n,label,path)=>`<a id="${id}" class="adjacent" aria-label="${label}" href="${dest(entries[(seq+n+entries.length)%entries.length])}">${icon(path)}</a>`
+ const tile=(r,i)=>`<article class="animal-tile" data-key="${r.key}" data-clips="${programs[r.key].length}" data-group="${family(r)}" data-search="${[r.en,r.zh,r.latin,type(r),r.group,labels[r.group]||'',commonNames[r.key]||''].join(' ')}">
+ <a class="specimen" href="${dest(r)}" ${r===row?'aria-current="page"':''}>
+  <div class="picture"><img width="310" height="204" src="/specimens/${r.slug}.webp" ${i<8?'':'loading="lazy"'} alt=""></div>
+  <div class="card-copy"><strong>${r[lang]}</strong><em lang="la">${r.latin}</em><span>${type(r)}<i></i>${programs[r.key].length}${t(' actions',' 个动作')}</span></div>
+ </a>${star(r)}</article>`
+ return heading.replace('</head>','<link rel="stylesheet" href="/specimens/atlas.css?v=22"><script type="module" src="/specimens/atlas.js?v=22"></script></head>').replace('<body id="top">',`<body id="top" class="atlas ${index?'browse':'detail'}">`)+header(lang,page)+`<main id="main" data-species="${row.latin}">
+ <div class="atlas-top">
+ <a class="home-atlas" href="${href(lang,'species/')}">${icon('M14 5l-7 7 7 7')}${t('Animal atlas','动物图鉴')}</a>
+ <span class="stats">${entries.length}${t(' species',' 种')}　·　${total}${t(' actions',' 段动作')}</span>
+ <div class="menu"><button id="new">${icon('M12 5v14M5 12h14')}${t('Create','新增模型')}</button><button id="account" aria-label="${t('My profile','个人中心')}">${icon('M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a8 5 0 0 1 16 0v2')}<span>${t('My profile','个人中心')}</span></button></div>
+ </div>
+ <div class="workbench">
+ <section id="collection" aria-label="${t('Find a species','查找物种')}">
+ <div class="catalogue-controls">
+ <div class="browse-search"><label for="find">${icon('M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0')}<input id="find" type="search" autocomplete="off" aria-label="${t('Search species','搜索物种')}" placeholder="${t('Search names or scientific names','搜索中文、英文或学名')}"></label>
+ <div class="layout-switch">${button('as-grid',iconGrid,t('Grid','双列浏览'))}${button('as-list',iconList,t('List','列表浏览'))}</div></div>
+ <div class="chiprail"><div id="groups" role="group" aria-label="${t('Filter species','筛选物种')}">${chips.map(([k,s])=>`<button type="button" data-filter="${k}" aria-pressed="${k==='all'}">${k==='saved'?icon(heart):''}${s}</button>`).join('')}</div><button type="button" id="more-groups" aria-label="${t('More groups','更多类群')}">${icon('M9 5l7 7-7 7')}</button></div>
+ <div class="results-bar"><span id="hits" aria-live="polite">${entries.length}${t(' species',' 种动物')}</span>
+ <label for="sort">${icon('M3 5h11M3 11h8M3 17h5M18 4v16m-4-4 4 4 4-4')}<select id="sort" aria-label="${t('Sort by','排序方式')}"><option value="recommended">${t('Featured','推荐顺序')}</option><option value="latest">${t('Latest first','最近上架')}</option><option value="name">${t('Name','名称排序')}</option><option value="clips">${t('Most actions','动作最多')}</option></select>${icon('M6 9l6 6 6-6')}</label></div>
+ </div>
+ <div class="shelf" id="shelf">${entries.map(tile).join('')}</div>
+ <div id="nothing" hidden><strong id="empty-text">${t('No species found','没有匹配的动物')}</strong><button id="clear-find">${t('Show all','显示全部')}</button></div>
+ </section>
+ <section class="display-pane" aria-label="${t('Model preview','模型预览')}">
+ <div class="identity"><div class="who"><h1>${name}</h1><em lang="la">${row.latin}</em></div>${star(row)}
+ <div class="stepper">${side('before',-1,t('Previous species','上一个物种'),'M14.5 5l-7 7 7 7')}<span id="ordinal">${seq+1} / ${entries.length}</span>${side('after',1,t('Next species','下一个物种'),'M9 5l7 7-7 7')}</div></div>
+ ${stage}
+ <div class="motion-shelf" role="group" aria-label="${t('Choose a movement','切换动作')}"><button disabled type="button" data-track="*" aria-pressed="true">${icon('M4 5h11M4 11h8M4 17h5M15 11l6 4-6 4z')}${t('Play all','全部连播')}</button>${tracks.map((a,i)=>`<button type="button" data-track="${a.key}" aria-pressed="false">${cn?a.label:a.key.charAt(0).toUpperCase()+a.key.slice(1).replaceAll('_',' ')}</button>`).join('')}</div>
+ <div class="story">
+ <div class="note-title"><h2>${t('Field notes','物种笔记')}</h2><span>${type(row)}</span>
+ <button id="revise">${icon('M13 6l5 5M4 20l5-1L21 7l-5-5L4 14z')}${t('Create variant','创建修改版')}</button></div>
  <p class="biology">${facts?.[2]||row.naturalHistory?.[+cn]||''}</p>
  <p class="tip">${row.tip[+cn]}</p>
- <div class="references"><a href="${facts?.[0]||row.link}" rel="noreferrer">${facts?.[1]||t('Species overview','物种资料')}</a>${row.photoOnly&&facts&&row.link!==row.ref?`<a href="${row.link}" rel="noreferrer">${t('Reference photo','形态参考照')}</a>`:''}<a href="${row.ref}" rel="noreferrer">${row.photoOnly?t('Field photo','实拍照片'):t('Field footage','实拍录像')}</a></div>
- <button id="revise">${icon('M13 6l5 5M4 20l5-1L21 7l-5-5L4 14z')}${t('Create a variant','创建修改版')}</button></div></section>
- <section id="collection"><div class="listhead"><h2>${t('Explore species','浏览物种')}</h2>
- <label>${icon('M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0')}<input id="find" type="search" aria-label="${t('Search','搜索')}" placeholder="${t('Name or scientific name','中文、英文或学名')}"></label></div>
- <div class="shelf">${entries.map(r=>`<a class="specimen" href="${dest(r)}" data-search="${[r.en,r.zh,r.latin,type(r)].join(' ')}" ${r===row?'aria-current="page"':''}>
- ${models[r.key]?`<div><img src="/specimens/${r.slug}.webp" loading="lazy" alt=""><span>3D · ${programs[r.key].length}${t(' actions',' 个动作')}</span></div>`:''}
- <strong>${r[lang]}</strong><em>${r.latin}</em>${models[r.key]?'':`<small>${t('Field notes','物种笔记')}</small>`}</a>`).join('')}</div>
- <p id="nothing" hidden>${t('No matching species. Try another name.','没有匹配的物种，试试其他名称。')}</p></section>
- <footer>${row.photoOnly?t('Photographs were used to check body shape. The movements were independently reviewed without a matching video.','形体参考了实拍照片。动作经过独立复核，未与同机位录像逐帧匹配。'):t('Some movements are matched to footage. Others are reconstructions reviewed against the animal’s anatomy and behaviour.','部分动作用实拍录像匹配，其余动作按物种习性制作并独立复核。个体比例、花纹和节奏可能与实拍有差异。')} <a href="${href(lang,'credits/')}">${t('Credits','来源说明')}</a></footer></main>
+  <div class="references"><a href="${facts?.[0]||row.link}" rel="noreferrer">${facts?.[1]||t('Species overview','物种资料')}</a>${row.photoOnly&&facts&&row.link!==row.ref?`<a href="${row.link}" rel="noreferrer">${t('Reference photo','形态参考照')}</a>`:''}<a href="${row.ref}" rel="noreferrer">${row.photoOnly?t('Field photo','实拍照片'):t('Field footage','实拍录像')}</a></div>
+</div>
+  <footer>${row.photoOnly?t('Photographs were used to check body shape. The movements were independently reviewed without a matching video.','形体参考了实拍照片。动作经过独立复核，未与同机位录像逐帧匹配。'):t('Some movements are matched to footage. Others are reconstructions reviewed against the animal’s anatomy and behaviour.','部分动作用实拍录像匹配，其余动作按物种习性制作并独立复核。个体比例、花纹和节奏可能与实拍有差异。')} <a href="${href(lang,'credits/')}">${t('Credits','来源说明')}</a></footer>
+ </section></div></main>
  <dialog aria-labelledby="panel-title"><header><h2 id="panel-title"></h2>${button('close','M6 6l12 12M6 18L18 6',t('Close','关闭'))}</header><div id="panel"></div><p id="notice" role="status"></p></dialog></body></html>`
 }
 

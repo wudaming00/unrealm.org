@@ -3,6 +3,7 @@ const stage=document.querySelector('.stage'),dialog=document.querySelector('dial
 async function show(){
  const still=$('still'),note=$('loading'),play=$('play'),seek=$('seek')
  play.disabled=seek.disabled=true
+ document.querySelectorAll('[data-track]').forEach(b=>b.disabled=true)
  const fallback=()=>{still.hidden=false;$('motion').disabled=true;note.textContent=t('Still image · 3D unavailable','当前设备仅显示静帧');play.disabled=seek.disabled=true}
  try{
   const motion=$('motion'),now=$('now')
@@ -34,7 +35,19 @@ async function show(){
   if(order.length!==clips.length||order.some(i=>i<0)||new Set(order).size!==order.length)throw Error('Invalid playlist')
   cue(!matchMedia('(prefers-reduced-motion: reduce)').matches)
   motion.disabled=false
-  motion.onchange=()=>{auto=motion.value==='*';cursor=auto?0:motion.selectedIndex-1;cue()}
+  const quick=Array.from(document.querySelectorAll('[data-track]'))
+  motion.onchange=()=>{
+   auto=motion.value==='*';cursor=auto?0:motion.selectedIndex-1;cue()
+   for(const btn of quick){
+    const chosen=btn.dataset.track===motion.value
+    btn.setAttribute('aria-pressed',String(chosen))
+    if(chosen){
+     const bar=btn.parentElement,box=btn.getBoundingClientRect(),frame=bar.getBoundingClientRect()
+     if(box.left<frame.left||box.right>frame.right)bar.scrollLeft+=box.left-frame.left-(frame.width-box.width)/2
+    }
+   }
+  }
+  for(const btn of quick){btn.disabled=false;btn.onclick=()=>{motion.value=btn.dataset.track;motion.onchange()}}
   play.onclick=()=>view.toggle()
   seek.oninput=()=>view.seek(Number(seek.value)/1000)
   $('restore').onclick=()=>view.reset()
@@ -42,16 +55,138 @@ async function show(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape')stage.classList.remove('large')})
  }catch{fallback()}
 }
-if(stage)show()
-$('find').oninput=e=>{
- const word=e.target.value.trim().toLowerCase()
- let count=0
- for(const el of document.querySelectorAll('.specimen')){
-  el.hidden=!el.dataset.search.toLowerCase().includes(word)
-  if(!el.hidden)count++
- }
- $('nothing').hidden=count!==0
+// Keep desktop discovery and the mobile catalogue on the same linkable species pages.
+const narrow=matchMedia('(max-width: 899px)'),rootPage=document.body.classList.contains('browse')
+const tiles=[...document.querySelectorAll('.animal-tile')],shelf=$('shelf'),find=$('find'),sort=$('sort'),rail=$('groups')
+const filterButtons=[...rail.querySelectorAll('button')],stars=[...document.querySelectorAll('.star')]
+const active=stage.dataset.id,byKey=new Map(tiles.map(el=>[el.dataset.key,el]))
+const clean=s=>s.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').trim()
+const catalogue=tiles.map((el,n)=>({el,n,key:el.dataset.key,group:el.dataset.group,words:clean(el.dataset.search),name:el.querySelector('strong').textContent,count:Number(el.dataset.clips),url:el.querySelector('a').href}))
+let started=false
+const mountModel=()=>{if(!started&&(!rootPage||!narrow.matches)){started=true;show()}}
+mountModel();narrow.addEventListener('change',mountModel)
+const get=(id,local=false)=>{try{return JSON.parse((local?localStorage:sessionStorage).getItem('atlas.v2.'+id))}catch{return null}}
+const put=(id,o,local=false)=>{try{(local?localStorage:sessionStorage).setItem('atlas.v2.'+id,JSON.stringify(o))}catch{}}
+const kept=get('saved',true)
+const saved=new Set(Array.isArray(kept)?kept.filter(k=>byKey.has(k)):[])
+const key='position.'+(cn?'zh':'en'),prev=get(key)||{},resume=Date.now()-Number(prev.at)<1000*60*60*4
+const collator=new Intl.Collator(cn?'zh-CN':'en',{sensitivity:'base',numeric:true})
+let group=resume&&filterButtons.some(b=>b.dataset.filter===prev.group)?prev.group:'all'
+let compact=get('compact',true)===true
+if(resume&&typeof prev.q==='string')find.value=prev.q.slice(0,128)
+sort.value=get('sort',true)||'recommended'
+if(sort.selectedIndex<0)sort.selectedIndex=0
+let mobileY=resume?Number(prev.mobile)||0:0
+function keep(){
+ if(rootPage&&narrow.matches)mobileY=scrollY
+ put(key,{q:find.value,group,rail:rail.scrollLeft,at:Date.now(),mobile:mobileY,desk:narrow.matches?prev.desk:shelf.scrollTop})
 }
+const syncStars=()=>{
+ for(const b of stars){
+  const k=b.dataset.key,on=saved.has(k)
+  b.setAttribute('aria-pressed',String(on))
+  b.title=(on?t('Unsave ','取消收藏 '):t('Save ','收藏 '))+byKey.get(k).querySelector('strong').textContent
+  b.setAttribute('aria-label',b.title)
+ }
+}
+function layout(){
+ shelf.classList.toggle('as-list',compact)
+ $('as-grid').setAttribute('aria-pressed',String(!compact))
+ $('as-list').setAttribute('aria-pressed',String(compact))
+}
+function order(){
+ const kind=sort.value
+ catalogue.sort((a,b)=>(kind==='name'?collator.compare(a.name,b.name):kind==='latest'?b.n-a.n:kind==='clips'?b.count-a.count:0)||a.n-b.n)
+ shelf.append(...catalogue.map(r=>r.el))
+}
+function filter(reset=false){
+ const terms=clean(find.value).split(/\s+/)
+ const visible=[]
+ for(const r of catalogue){
+  const inGroup=group==='all'||(group==='saved'?saved.has(r.key):group===r.group)
+  r.el.hidden=!(inGroup&&terms.every(word=>r.words.includes(word)))
+  if(!r.el.hidden)visible.push(r)
+ }
+ for(const b of filterButtons)b.setAttribute('aria-pressed',String(group===b.dataset.filter))
+ const n=visible.length
+ $('hits').textContent=(n===tiles.length?n:n+' / '+tiles.length)+t(' species',' 种动物')
+ $('nothing').hidden=n!==0
+ $('empty-text').textContent=group==='saved'&&!saved.size?t('Tap the heart to save a species on this device.','点爱心即可收藏到这台设备'):t('No matching species','没有匹配的动物')
+ const idx=visible.findIndex(r=>r.key===active)
+ $('ordinal').textContent=(idx<0?'–':idx+1)+' / '+n
+ for(const [name,dir] of [['before',-1],['after',1]]){
+  const el=$(name),r=n?visible[idx<0?(dir>0?0:n-1):(idx+dir+n)%n]:null
+  if(!r||r.key===active){el.removeAttribute('href');el.setAttribute('aria-disabled','true');el.title=''}
+  else{el.href=r.url;el.removeAttribute('aria-disabled');el.title=r.name}
+ }
+ if(reset){
+  shelf.scrollTop=0
+  if(rootPage&&narrow.matches&&scrollY>$('collection').offsetTop)window.scrollTo({top:$('collection').offsetTop,behavior:'instant'})
+ }
+}
+function center(){
+ const el=byKey.get(active)
+ if(!narrow.matches&&!el.hidden){
+  const a=el.getBoundingClientRect(),b=shelf.getBoundingClientRect()
+  if(a.top<b.top||a.bottom>b.bottom)shelf.scrollTop+=a.top-b.top-(b.height-a.height)/2
+ }
+}
+function more(){
+ const b=$('more-groups'),end=rail.scrollWidth-rail.clientWidth
+ b.hidden=end<4
+ const back=rail.scrollLeft>=end-3
+ b.classList.toggle('back',back)
+ b.setAttribute('aria-label',back?t('First groups','回到首个类群'):t('More groups','更多类群'))
+}
+$('more-groups').onclick=()=>rail.scrollTo({left:$('more-groups').classList.contains('back')?0:rail.scrollLeft+rail.clientWidth*.76,behavior:'smooth'})
+rail.onscroll=more
+for(const b of filterButtons)b.onclick=()=>{
+ group=b.dataset.filter
+ if(group==='all')find.value=''
+ filter(true)
+ const diff=b.getBoundingClientRect().left-rail.getBoundingClientRect().left
+ if(diff<1||diff+b.offsetWidth>rail.clientWidth)rail.scrollBy({left:diff-(rail.clientWidth-b.offsetWidth)/2,behavior:'smooth'})
+}
+for(const b of stars)b.onclick=()=>{
+ const k=b.dataset.key
+ if(saved.has(k))saved.delete(k);else saved.add(k)
+ put('saved',[...saved],true);syncStars();filter()
+}
+$('as-list').onclick=$('as-grid').onclick=e=>{
+ compact=e.currentTarget.id==='as-list';put('compact',compact,true);layout();filter(true);center()
+}
+$('clear-find').onclick=()=>{group='all';find.value='';rail.scrollLeft=0;filter(true)}
+find.oninput=()=>filter(true)
+find.onkeydown=e=>{
+ if(e.key==='Enter'&&!e.isComposing){
+  const match=catalogue.find(r=>!r.el.hidden)
+  if(match){e.preventDefault();match.el.querySelector('a').click()}
+ }
+}
+sort.onchange=()=>{put('sort',sort.value,true);order();filter(true)}
+window.addEventListener('pagehide',keep)
+document.addEventListener('click',e=>{if(e.target.closest('a[href]'))keep()},true)
+document.addEventListener('keydown',e=>{
+ if(dialog.open||stage.classList.contains('large')||e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,textarea,select,button,a'))return
+ if(e.key==='/'&&(!narrow.matches||rootPage)){e.preventDefault();find.focus()}
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&(!narrow.matches||!rootPage)){
+  const a=$(e.key==='ArrowLeft'?'before':'after')
+  if(a.hasAttribute('href')){e.preventDefault();a.click()}
+ }
+})
+layout();order();syncStars();filter()
+requestAnimationFrame(()=>{
+ if(resume){shelf.scrollTop=Number(prev.desk)||0;rail.scrollLeft=Number(prev.rail)||0}
+ if(narrow.matches&&rootPage&&resume&&mobileY>0)scrollTo({top:mobileY,behavior:'instant'})
+ if(!rootPage||!resume)center()
+ more()
+})
+window.addEventListener('resize',more)
+window.addEventListener('pageshow',e=>{if(e.persisted){
+ const list=get('saved',true)
+ if(Array.isArray(list)){saved.clear();for(const k of list)if(byKey.has(k))saved.add(k)}
+ syncStars();filter()
+}})
 const node=(tag,txt='',cls='')=>{const el=document.createElement(tag);el.textContent=txt;el.className=cls;return el}
 const showError=e=>$('notice').textContent=e.message
 function button(txt,fn,cls=''){
@@ -360,4 +495,3 @@ $('account').onclick=()=>open('me');$('new').onclick=()=>open('add');$('revise')
 const mode=new URLSearchParams(location.search).get('panel')
 if(['me','add','revise'].includes(mode))open(mode)
 if(!mode)call('me').then(async me=>{if(me.registered){const {totals}=await studio('mine');$('account').classList.toggle('has-news',totals.unread>0)}}).catch(()=>{})
-

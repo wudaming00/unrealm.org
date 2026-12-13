@@ -214,5 +214,23 @@
     "size": 6649212,
     "encryptedHash": "dcccef166c9b0a57641a4b3f537993d09f74c7e54cf40e876ea2f9a3c4ed86c2",
     "trackHash": "f52357790e7a33092296e87aadb2e78c407d5b9c2c191059ea525e46e6902e6e"
+  },
+  "Tarantula_MexicanRedknee": {
+    "key": "Tarantula_MexicanRedknee",
+    "name": "tarantula-mexicanredknee",
+    "version": 1,
+    "hash": "30b50f5fe0365d27915065baf9059bf5020f8024d2a425d59204ed33b75eb0ab",
+    "size": 13794404,
+    "encryptedHash": "42251b0f20bee04c9703d3cba39e12592aed6a8c028f8c8ddfd393c1153f3225",
+    "trackHash": "d6b2edce46d48428b01a961526f91832b90a957fb2b95961718e3bad0e0194d2"
+  },
+  "Anemonefish_Clown": {
+    "key": "Anemonefish_Clown",
+    "name": "anemonefish-clown",
+    "version": 1,
+    "hash": "09861a22e02a3563c8e594cc731c812fb6c316a03c92233e0b55c2950cd3749e",
+    "size": 3144324,
+    "encryptedHash": "832f1c9018d501351aa86812c3a343f251a06204786ae523f510d11a9c1b7581",
+    "trackHash": "f41a8d5850a231c9d6bdc26a3d0894a4b1f71e4f76fc4f7f56ffef1f44f6b7f8"
   }
 }

@@ -38,7 +38,11 @@ for (const {key,slug,photoOnly} of species){
   assert.equal(page.includes(photoText),!!photoOnly,slug+' photo reference mismatch')
   assert.equal(page.includes(motionText),!photoOnly,slug+' video reference mismatch')
   assert.match(page,/<p class="biology">[^<]{8,}<\/p>/,slug+' missing species information')
-  const playOrder=[...page.matchAll(/<option value="([a-z0-9_]+)"/g)].map(m=>m[1])
+  const playlist=page.match(/<select id="motion"[^>]*>([\s\S]*?)<\/select>/)[1]
+  assert.equal((page.match(/class="animal-tile"/g)||[]).length,species.length)
+  assert.ok(page.includes('id="groups"')&&page.includes('id="before"')&&page.includes('id="after"'))
+  assert.equal((page.match(/data-track="/g)||[]).length,actions[key].length+1)
+  const playOrder=[...playlist.matchAll(/<option value="([a-z0-9_]+)"/g)].map(m=>m[1])
   assert.deepEqual(playOrder,actions[key].map(t=>t.key),slug+' page order')
  }
  count+=actions[key].length

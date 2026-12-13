@@ -458,5 +458,53 @@
     "ref": "https://commons.wikimedia.org/wiki/File:Lion_in_Tanzania.jpg",
     "seconds": 2.5000000782310963,
     "photoOnly": true
+  },
+  {
+    "key": "Tarantula_MexicanRedknee",
+    "slug": "tarantula-mexicanredknee",
+    "latin": "Brachypelma hamorii",
+    "zh": "墨西哥红膝蜘蛛",
+    "en": "Mexican red-kneed tarantula",
+    "group": "Arachnid",
+    "tip": [
+      "Watch the orange knees rise in sequence and look for the two shorter palps moving beside the jaws.",
+      "留意橙色膝节依次抬高，再看螯肢两旁那对更短的触肢如何活动。"
+    ],
+    "action": [
+      "advance slow",
+      "探步慢行"
+    ],
+    "link": "https://stlzoo.org/animals/invertebrates/spiders-scorpions/mexican-red-knee-tarantula",
+    "ref": "https://www.londonzoo.org/whats-here/animals/mexican-red-kneed-tarantula",
+    "seconds": 3.200000014156103,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Orange patches mark the leg joints of this dark tarantula. It lives in tropical deciduous forest along the Pacific coast of Mexico.",
+      "这种捕鸟蛛体色深，步足关节处有鲜明的橙色斑块。它生活在墨西哥太平洋沿岸的热带落叶林中。"
+    ]
+  },
+  {
+    "key": "Anemonefish_Clown",
+    "slug": "anemonefish-clown",
+    "latin": "Amphiprion ocellaris",
+    "zh": "眼斑双锯鱼",
+    "en": "Clown anemonefish",
+    "group": "Fish",
+    "tip": [
+      "Follow the forward bulge of the middle white bar as the pectoral fin sweeps past it.",
+      "胸鳍前后划动时，注意中间白带朝鱼头方向凸出的部分。"
+    ],
+    "action": [
+      "reef patrol",
+      "缓游巡礁"
+    ],
+    "link": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/clown-anemonefish/",
+    "ref": "https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris_(Clown_anemonefish)_Nemo.jpg",
+    "seconds": 2.8333332538604736,
+    "photoOnly": true,
+    "naturalHistory": [
+      "On the orange form of Amphiprion ocellaris, the middle of three white bars bulges toward the head. The male fans eggs attached to rock near the host anemone.",
+      "橙色的眼斑双锯鱼有三条白带，中间一条向头部凸出。雄鱼守在宿主海葵附近，用鳍为附着在岩石上的卵扇水。"
+    ]
   }
 ]
