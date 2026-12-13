@@ -483,5 +483,171 @@
       "label": "下潜",
       "kind": "species"
     }
+  ],
+  "Butterfly_Monarch": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "fly",
+      "label": "飞行",
+      "kind": "base"
+    },
+    {
+      "key": "fast_flight",
+      "label": "快速飞行",
+      "kind": "base"
+    },
+    {
+      "key": "sip",
+      "label": "吸食花蜜",
+      "kind": "base"
+    },
+    {
+      "key": "water",
+      "label": "补水机制",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "防御机制待核",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "bask",
+      "label": "侧身晒背",
+      "kind": "species"
+    },
+    {
+      "key": "takeoff",
+      "label": "起飞",
+      "kind": "species"
+    },
+    {
+      "key": "land",
+      "label": "落地",
+      "kind": "species"
+    },
+    {
+      "key": "fold",
+      "label": "收翅",
+      "kind": "species"
+    },
+    {
+      "key": "flower",
+      "label": "访花展翅",
+      "kind": "species"
+    }
+  ],
+  "Beetle_SacredScarab": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "walk",
+      "label": "行走",
+      "kind": "base"
+    },
+    {
+      "key": "fly",
+      "label": "飞行",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "water",
+      "label": "补水机制",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "争夺粪球",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "roll",
+      "label": "倒立滚粪球",
+      "kind": "species"
+    },
+    {
+      "key": "takeoff",
+      "label": "起飞",
+      "kind": "species"
+    },
+    {
+      "key": "land",
+      "label": "落地",
+      "kind": "species"
+    },
+    {
+      "key": "burrow",
+      "label": "掘土",
+      "kind": "species"
+    }
+  ],
+  "Jelly_Moon": [
+    {
+      "key": "drift",
+      "label": "漂浮",
+      "kind": "base"
+    },
+    {
+      "key": "swim",
+      "label": "游泳",
+      "kind": "base"
+    },
+    {
+      "key": "fast",
+      "label": "快速移动",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "water",
+      "label": "补水机制",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "刺细胞机制待核",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "pulse",
+      "label": "收伞推进",
+      "kind": "species"
+    },
+    {
+      "key": "oral_arm",
+      "label": "口腕转运",
+      "kind": "species"
+    }
   ]
 }

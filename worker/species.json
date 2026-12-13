@@ -188,5 +188,62 @@
     "link": "https://en.wikipedia.org/wiki/Saltwater_crocodile",
     "ref": "https://commons.wikimedia.org/wiki/File:Jumping_crocodile_adelaide_river_australia.ogv",
     "seconds": 1.5
+  },
+  {
+    "key": "Butterfly_Monarch",
+    "slug": "butterfly-monarch",
+    "latin": "Danaus plexippus",
+    "zh": "帝王蝶",
+    "en": "Monarch butterfly",
+    "group": "Insect",
+    "action": [
+      "Flower visit",
+      "访花展翅"
+    ],
+    "tip": [
+      "Try a view from overhead, then from the side. Watch which parts of the orange and black wings disappear as they fold.",
+      "从背面和侧面分别观察，看看收翅时橙黑相间的翅面哪些部分先被遮住。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Monarch_butterfly",
+    "ref": "https://commons.wikimedia.org/wiki/File:Monarchs_flying_and_sipping.webm",
+    "seconds": 1.6
+  },
+  {
+    "key": "Beetle_SacredScarab",
+    "slug": "beetle-sacredscarab",
+    "latin": "Scarabaeus sacer",
+    "zh": "神圣蜣螂",
+    "en": "Sacred scarab",
+    "group": "Insect",
+    "action": [
+      "Rolling backwards",
+      "倒立滚粪球"
+    ],
+    "tip": [
+      "Follow the hind feet against the ball as the beetle moves backwards.",
+      "倒退滚动时，留意后足与粪球的接触点怎样随滚动变化。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Scarabaeus_sacer",
+    "ref": "https://commons.wikimedia.org/wiki/File:%D0%A0%D1%96%D0%B4%D0%BA%D1%96%D1%81%D0%BD%D0%B8%D0%B9_%D0%B6%D1%83%D0%BA_%D1%81%D0%BA%D0%B0%D1%80%D0%B0%D0%B1%D0%B5%D0%B9_%D1%81%D0%B2%D1%8F%D1%89%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9.webm",
+    "seconds": 1.92
+  },
+  {
+    "key": "Jelly_Moon",
+    "slug": "jelly-moon",
+    "latin": "Aurelia aurita",
+    "zh": "海月水母",
+    "en": "Moon jelly",
+    "group": "Cnidarian",
+    "action": [
+      "Bell pulsation",
+      "伞部收缩推进"
+    ],
+    "tip": [
+      "Trace the edge of the translucent bell as it gathers inward and opens again.",
+      "沿着半透明伞缘观察，看它怎样向内收拢，又重新舒展。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Aurelia_aurita",
+    "ref": "https://commons.wikimedia.org/wiki/File:Aurelia_aurita-Moon_jellyfish.ogv",
+    "seconds": 2.67
   }
 ]

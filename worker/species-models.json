@@ -88,5 +88,32 @@
     "size": 3931804,
     "encryptedHash": "54eb1e0019505394f9db35fecf61215690d876e40babc69c88129b7a01044991",
     "trackHash": "207f3497b74b283ce2f7bc07544949b9370073309227f5e93f05824ea98edb5c"
+  },
+  "Butterfly_Monarch": {
+    "key": "Butterfly_Monarch",
+    "name": "butterfly-monarch",
+    "version": 3,
+    "hash": "e11761ceab44120a29eca4a77de181d5b39bd1fb411da787e0d155fbcd2094af",
+    "size": 4188132,
+    "encryptedHash": "2822a9367e6d9bab9d56db5337d97d0feb339731d07d74cb3ff06a3a859dda4c",
+    "trackHash": "3b1bff8939a63ec94d78e74fb227269b65e2c6700c91a55d2c667eb19af3605d"
+  },
+  "Beetle_SacredScarab": {
+    "key": "Beetle_SacredScarab",
+    "name": "beetle-sacredscarab",
+    "version": 5,
+    "hash": "09a2dea539ae9754d5c4e20e4a6b024e67c319c536c9653a3e2d8bfee61b2b13",
+    "size": 2196004,
+    "encryptedHash": "90fb479d4f97734124dc2c40bb399e67f473ed6d5663510f74a908b9d3f74de4",
+    "trackHash": "3829099090e2ddd54ba39385571f774761e8db148f7d1912fc6df9e76672f306"
+  },
+  "Jelly_Moon": {
+    "key": "Jelly_Moon",
+    "name": "jelly-moon",
+    "version": 5,
+    "hash": "be3fcbea01b0069ba02798e9329f49d8a1cbcff6d864d14386972c99e04225e8",
+    "size": 6024372,
+    "encryptedHash": "dda9a255506fb7e837afaf34daad41d61810ab4ffd8907ca9d3e6ee60eac0650",
+    "trackHash": "81bf0e907a90bd4c31f81b1423135c9ca96c8ce5e48bb931108e1af0f991715c"
   }
 }
