@@ -178,5 +178,14 @@
     "size": 3549352,
     "encryptedHash": "046d1bc74b689a48c53dc81750ba2a0486f3cf3a477187a1a2890687786b9f9f",
     "trackHash": "a0be92ca4a47b008301cf7cebdcb7a1146e1b075ff1641f6347269393d6d0979"
+  },
+  "Beetle_Goliath": {
+    "key": "Beetle_Goliath",
+    "name": "beetle-goliath",
+    "version": 3,
+    "hash": "1187cd3d103a9152759ae192b1a988861f349942a8b5f9a0aa70282c639b4867",
+    "size": 4591316,
+    "encryptedHash": "a75df6366a752ad23ca0387c5fbbcab2f0ffefb891114e469c3a05d91d73b0dd",
+    "trackHash": "c8b429f26331986400c4960ddd6bcc50aa96a8e2f4169095e9d0d3ddec66ea9f"
   }
 }

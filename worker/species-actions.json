@@ -1008,5 +1008,57 @@
       "label": "转向",
       "kind": "species"
     }
+  ],
+  "Beetle_Goliath": [
+    {
+      "key": "ambling",
+      "label": "交替支撑缓行",
+      "kind": "base"
+    },
+    {
+      "key": "resting",
+      "label": "停驻试触",
+      "kind": "base"
+    },
+    {
+      "key": "hurried_stride",
+      "label": "抬身快步",
+      "kind": "base"
+    },
+    {
+      "key": "fruit_feeding",
+      "label": "俯身刮食熟果",
+      "kind": "base"
+    },
+    {
+      "key": "moisture_sip",
+      "label": "低伏吸取表面水分",
+      "kind": "base"
+    },
+    {
+      "key": "horn_lift",
+      "label": "压角前顶上挑",
+      "kind": "base"
+    },
+    {
+      "key": "retreat",
+      "label": "收触角斜退避让",
+      "kind": "base"
+    },
+    {
+      "key": "fan_display",
+      "label": "张合鳃叶触角",
+      "kind": "species"
+    },
+    {
+      "key": "foreleg_probe",
+      "label": "前足探抓树皮",
+      "kind": "species"
+    },
+    {
+      "key": "horn_guard",
+      "label": "叉角侧摆护位",
+      "kind": "species"
+    }
   ]
 }
