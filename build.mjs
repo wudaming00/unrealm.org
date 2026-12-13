@@ -1,3 +1,5 @@
+// Keep the local atlas preview on the same viewer as the production build.
+import './scripts/build-atlas-viewer.mjs';
 import {paths,makePage} from './field-atlas.mjs';
 import {brandMark,favicon} from './brand-mark.mjs';
 import {homeCopy,renderHomeBody} from './home-page.mjs';

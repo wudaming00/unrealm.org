@@ -22,8 +22,23 @@ const actualSpecies=new Set(Object.values(taxa).map(t=>t.species)).size
 assert.equal(taxa.Bear_Grizzly.rank,'subspecies')
 assert.equal(taxa.Bear_Grizzly.species,taxa.Bear_EurasianBrown.name)
 assert.notEqual(taxa.Bear_Grizzly.id,taxa.Bear_EurasianBrown.id)
+for(const row of species){
+ const tx=taxa[row.key]
+ assert.deepEqual(Object.keys(tx).sort(),['id','name','rank','species'])
+ assert.match(tx.id,/^[A-Z0-9]+$/)
+ assert.ok(tx.rank==='species'||tx.rank==='subspecies')
+ if(tx.rank==='species')assert.equal(tx.name,tx.species)
+}
+if(taxa.Bison_European){
+ assert.equal(species.find(r=>r.key==='Bison_European').latin,'Bison bonasus')
+ assert.equal(taxa.Bison_European.name,'Bos bonasus')
+}
 const {habitat,diet,makeFood}=await import('./atlas-habitat.mjs')
 const {prepareForaging}=await import('./atlas-foraging.mjs')
+const viewer=readFileSync('public/specimens/viewer.js','utf8')
+for(const clip of ['willow_gnaw','fig_bite','crop_grass','alarm_slap','tail_hold']){
+ assert.ok(viewer.includes(clip),'Missing built interaction '+clip+' — rebuild with node build.mjs')
+}
 const {AnimationClip,AnimationMixer,Box3,LoopOnce,Object3D}=await import('three')
 const {frameSeconds}=await import('./atlas-viewer.mjs')
 // A stale frame immediately after opening the model must not skip the
@@ -52,7 +67,10 @@ for(const [key,mode,meal] of [
  ['Bannerfish_Schooling','reef','plankton'],
  ['Batfish_Longfin','reef','plankton'],
  ['Bear_Grizzly','woods','fruit'],
- ['Bear_Sun','woods','fruit']
+ ['Bear_Sun','woods','fruit'],
+ ['Beaver_Eurasian','marsh','branch'],
+ ['Binturong','canopy','fruit'],
+ ['Bison_European','woods','grass']
 ]){
  assert.equal(habitat(key,mode==='reef'?'Fish':'Mammal'),mode,key+' habitat')
  assert.equal(diet(key,mode),meal,key+' diet')
@@ -71,10 +89,14 @@ let count=0
 for(const [id,clips] of [
  ['Batfish_Longfin',['plankton_snap','algal_nip']],
  ['Bear_Sun',['bite_fruit','lick_honey','rake_bark','scent_rub']],
- ['Bear_Grizzly',['berry_pick','root_dig','coat_shake']]
+ ['Bear_Grizzly',['berry_pick','root_dig','coat_shake']],
+ ['Beaver_Eurasian',['willow_gnaw','burst_swim','dive_escape','alarm_slap','mud_gather']],
+ ['Binturong',['fig_bite','tail_hold','test_branch']],
+ ['Bison_European',['crop_grass','paw_earth']]
 ]){
  const root=new Object3D()
- for(const name of ['muzzle','tongue_tip','foreclaw_L','foreclaw_R','hump','claw_frontL','neck']){
+ for(const name of ['muzzle','tongue_tip','foreclaw_L','foreclaw_R','hump','claw_frontL','neck',
+  'incisor_tip','lip_contact','tail_end','left_hand','FigContact','GripAxis','PalmFL','muzzle_contact','hoof_foreL']){
   const joint=new Object3D()
   joint.name=name;joint.position.set(-.54,.39,.01);root.add(joint)
  }
@@ -93,7 +115,15 @@ for(const [id,clips] of [
    return xyz
   }
   const touch=frame(.41)
-  if(clip!=='coat_shake')frame(.9)
+  if(clip!=='coat_shake'){
+   frame(.9)
+   if(clip==='alarm_slap'||clip==='paw_earth'){
+    const spray=item.children.find(o=>o.isInstancedMesh)
+    frame(clip==='alarm_slap'?.46:.40)
+    assert.ok(spray.count>0)
+    for(const v of spray.instanceMatrix.array)assert.ok(Number.isFinite(v))
+   }
+  }
   assert.deepEqual(frame(.41),touch)
   // Changing the camera target must not move a planted object on the set.
   root.position.x+=.4
@@ -118,6 +148,12 @@ for (const {key,slug,photoOnly} of species){
  for(const prefix of ['','zh/']){
   const page=readFileSync('public/'+prefix+'species/'+slug+'/index.html','utf8')
   assert.ok(page.includes('col:317005:'+taxa[key].id+'</code>')&&page.includes(taxa[key].name+'</i>'))
+  const original=species.find(row=>row.key===key).latin
+  if(original!==taxa[key].name){
+   assert.ok(page.includes((prefix?'原登记名':'Original listing')+' <i lang="la">'+original+'</i>'))
+   const tile=page.split('data-key="'+key+'"')[1].split('>')[0]
+   assert.ok(tile.includes(original)&&tile.includes(taxa[key].name))
+  }
   assert.ok(page.includes(actualSpecies+(prefix?' 种':' species')+' · '+species.length+(prefix?' 个模型':' models')))
   assert.ok(page.includes('id="motion"')&&page.includes('value="*"'))
   const photoText=prefix?'未与同机位录像逐帧匹配':'without a matching video'

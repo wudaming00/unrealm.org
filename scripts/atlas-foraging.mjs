@@ -284,9 +284,287 @@ function rubbingPost(group,point,floor){
  return ()=>{}
 }
 
+// The mouth marker is evaluated in the same metre space as the skeleton.
+// On a seek, compute the entire pose from clip time, including the pickup.
+function willow(group,point,floor){
+ const twig=sculpt(group,(oval,stem,piece)=>{
+  const cut=at(-.007,0,0),left=at(0,0,-.178),right=at(-.017,.009,.15)
+  stem(0x705032,left,cut,.015,.012)
+  stem(0x986638,cut,right,.012,.009)
+  stem(0xf3ce89,left,at(0,0,-.18),.012,.0115)
+  stem(0xefd093,cut,at(-.011,.002,.045),.0123,.0116)
+  for(const side of [-1,1]){
+   const fork=at(-.01,.004,.102*side)
+   const end=at(-.063,.042,.223*side)
+   stem(0x827637,fork,end,.0042,.0016)
+   for(let i=0;i<10;i++){
+    const p=fork.clone().lerp(end,i*.105)
+    const a=(i%2?1:-1)*(.48+.042*i)
+    p.x-=.034*Math.cos(a);p.y+=.008*Math.cos(i);p.z+=.034*Math.sin(a)
+    piece(rounded(1).scale(.041,.0021,.008),[0x94ae49,0x658338,0x799d48][i%3],p,[.44*i,a,.14*Math.sin(i)])
+   }
+  }
+ })
+ const resting=point.clone().setY(floor+.018)
+ return (t,live)=>{
+  const hold=ease(.025,.26,t)*(1-ease(.79,.988,t))
+  twig.position.copy(resting).lerp(live,hold)
+  twig.position.y-=.010*hold
+  twig.rotation.x=hold*.065*Math.sin(6*tau*t)
+  twig.rotation.z=hold*.11
+ }
+}
+
+function figs(group,point,floor){
+ const h=Math.max(.024,point.y-floor)
+ // A fruiting fig twig arches out of the undergrowth towards the muzzle.
+ const tip=at(-.036,-.008,0),fork=at(-.127,-.42*h,-.04)
+ const bough=sculpt(group,(oval,stem,piece)=>{
+  stem(0x5d432e,at(-.235,-h,-.075),fork,.029,.016)
+  stem(0x866442,fork,tip,.017,.005)
+  for(const s of [-1,1]){
+   const end=at(-.18,.025,s*.115)
+   stem(0x957547,fork,end,.009,.003)
+   for(let j=0;j<5;j++){
+    const leaf=fork.clone().lerp(end,.51+j*.12)
+    const a=(j%2?1:-1)*.94*s
+    leaf.x-=.043*Math.cos(a);leaf.z+=.043*Math.sin(a);leaf.y+=.016
+    piece(rounded(1).scale(.056,.005,.027),[0x538336,0x79a241,0x386735][j%3],leaf,[.6*j,a,-.32])
+   }
+   for(let j=0;j<3;j++){
+    const u=fork.clone().lerp(end,.38+j*.21)
+    u.x+=.016;u.y-=.015
+    oval([0xda692f,0x87382d,0xc84736][j],u,.017,.019,.017)
+    oval(0x613225,u.clone().add(at(.006,-.017,0)),.003,.002,.004)
+   }
+  }
+ })
+ bough.position.copy(point)
+ const fig=sculpt(group,(oval,stem)=>{
+  oval(0xc34730,new V(),.021,.019,.019,0,2)
+  oval(0xed823f,at(-.009,.001,.001),.015,.015,.015,.13,1)
+  stem(0x92a14d,at(-.015,0,0),tip,.0035,.0023)
+  oval(0x58251c,at(.020,0,0),.002,.004,.004)
+ })
+ return (t,live)=>{
+  const bite=ease(.31,.39,t)
+  fig.position.copy(point).add(at(-.014,0,0)).lerp(live,bite)
+  fig.scale.setScalar(Math.max(.001,1-ease(.42,.52,t)))
+  fig.visible=t<.52
+  const angle=.042*Math.sin((t-.36)*37)*ease(.27,.36,t)*(1-ease(.36,.68,t))
+  bough.rotation.z=angle
+  bough.position.x=point.x-h*Math.sin(angle)+.235*(Math.cos(angle)-1)
+  bough.position.y=point.y+h*(Math.cos(angle)-1)+.235*Math.sin(angle)
+ }
+}
+
+function meadow(group,point,floor,sample){
+ const second=sample('muzzle_contact',67/108)
+ const h=.15
+ // Each bite shortens one swath. The surrounding stems remain rooted.
+ function tuft(centre,anchor){
+  const mesh=sculpt(group,(oval,stem,piece)=>{
+   for(let i=0;i<(centre?105:152);i++){
+    const a=i*2.39996,r=Math.sqrt((i*.618034)%1)
+    const x=(centre?.13*r:.18+.17*r)*Math.cos(a)
+    const z=(centre?.11*r:.269+.081*r)*Math.sin(a)
+    const b=i*7.41,k=h*(.46+.55*Math.sin(i*16)**2)*(centre?1:.89)
+    const base=at(x,0,z),mid=at(x+.022*Math.cos(b),k*.63,z+.024*Math.sin(b))
+    const end=at(x+.057*Math.cos(b),k,z+.07*Math.sin(b))
+    const u=.009*Math.sin(b),v=.009*Math.cos(b)
+    const g=new T.BufferGeometry()
+    g.setAttribute('position',new T.Float32BufferAttribute([
+     x-u,0,z+v,x+u,0,z-v,mid.x-u,mid.y,mid.z+v,mid.x+u,mid.y,mid.z-v,...end.toArray()
+    ],3))
+    g.setIndex([0,1,2,2,1,3,2,3,4])
+    g.computeVertexNormals()
+    piece(g,[0x7d9f37,0x617d2c,0xb3c85c,0x9fba4a,0x506524][i%5],new V())
+    if(!centre&&i%13===0){
+     stem(0x829b44,base,end,.003,.001)
+     oval(i%2?0xffdb6b:0xf6ecc9,end,.016,.01,.013,0,0)
+    }
+   }
+  })
+  mesh.material.side=T.DoubleSide
+  mesh.position.set(anchor.x,floor,anchor.z)
+  return mesh
+ }
+ tuft(false,point.clone().lerp(second,.5))
+ const bites=[point,second].map(p=>({p,crop:tuft(true,p)}))
+ return (t,live)=>{
+  bites.forEach(({p,crop},i)=>{
+   const pinch=1-ease(.06,.18,live.distanceTo(p))
+   const pull=i===0?.37:.64
+   crop.rotation.z=-.17*pinch
+   crop.scale.y=1-.19*pinch-.44*ease(pull,pull+.1,t)
+  })
+ }
+}
+
+function grip(group,point,floor){
+ // Suspend the fork above the relaxed tail, clear of its resting curve.
+ const h=point.y-floor+.22
+ const trunk=timber(group,h,.047,false)
+ trunk.position.set(point.x+.11,floor,point.z-.218)
+ const branch=timber(group,.239,.024,true)
+ branch.rotation.x=Math.PI
+ branch.position.set(point.x,point.y+.195,point.z)
+ const twigs=sculpt(group,(oval,stem,piece)=>{
+  stem(0x684c34,at(.11,.044,-.218),at(0,.026,0),.037,.025)
+  for(const side of [-1,1]){
+   const end=at(.089,.12,side*.081)
+   stem(0x725438,at(0,0,0),end,.015,.005)
+   for(let i=0;i<6;i++){
+    const a=(i%2?1:-1)*.83
+    const p=end.clone().multiplyScalar(.48+.123*i)
+    p.x+=.026;p.z-=.035*Math.sin(a);p.y+=.015
+    piece(rounded(1).scale(.051,.005,.022),[0x80a538,0x547c35,0x90b54a][i%3],p,[i*.31,a,.34])
+   }
+  }
+ })
+ twigs.position.set(point.x,point.y+.157,point.z)
+ return ()=>{}
+}
+
+function pawLog(group,point,floor){
+ const r=.019
+ const limb=timber(group,.52,r,true)
+ limb.rotation.x=Math.PI*.5
+ limb.position.set(point.x-.047,floor+r,point.z-.26)
+ return ()=>{}
+}
+
+function bankMud(group,point,floor){
+ const mud=sculpt(group,(oval,stem)=>{
+  for(let i=0;i<28;i++){
+   const a=i*2.4,r=Math.sqrt(i/28)
+   oval([0x61513e,0x63462c,0x755232][i%3],at(.094*r*Math.cos(a),.001,.108*r*Math.sin(a)),.028,.009,.016,.12,0)
+  }
+  for(let j=0;j<5;j++)stem(0xa48959,at(-.059,.009,.024*j-.072),at(.039,.012,.009*j),.003,.002)
+ })
+ mud.position.set(point.x,floor,0)
+ const clumps=Array.from({length:6},(_,i)=>sculpt(group,oval=>{
+  for(let j=0;j<4;j++)oval(j%2?0x533e2f:0x835837,at(.012*Math.cos(j*2.4),0,.012*Math.sin(j*2.4)),.019,.013,.012,0,0)
+ }))
+ return (t,live)=>{
+  const pull=ease(.3,.56,t)
+  clumps.forEach((m,i)=>{
+   const s=i%2?1:-1
+   const lift=ease(.35,.47,t)*(1-ease(.75,.90,t))
+   m.position.set(point.x-.064+.031*(i%3)+.127*pull,
+    floor+.017+lift*Math.max(0,live.y-floor-.046),s*(.037+.021*(i%3))*(1-.60*pull))
+   m.rotation.z=-pull*2.1
+  })
+ }
+}
+
+function earth(group,point,floor){
+ const patch=sculpt(group,oval=>{
+  for(let i=0;i<38;i++){
+   const a=i*2.4,r=Math.sqrt(i/38)
+   oval(i%2?0x604529:0x795336,at(.229*r*Math.cos(a),-.006,.12*r*Math.sin(a)),.074,.016,.045,0,0)
+  }
+ })
+ patch.position.set(point.x+.07,floor,point.z)
+ const gravel=new T.InstancedMesh(rounded(0),new T.MeshStandardMaterial({color:0x89603d}),40)
+ group.add(gravel);gravel.frustumCulled=false
+ const mat=new T.Matrix4()
+ return t=>{
+  const hit=t<.59?.345:.665
+  for(let j=0;j<40;j++){
+   const a=j*2.4
+   const f=T.MathUtils.clamp((t-hit-.0006*j)/(.08+.07*Math.abs(Math.cos(a))),0,1)
+   const w=(.006+.015*Math.cos(3*a)**2)*(1-ease(.78,1,f))
+   mat.makeScale(w*1.7,w,w*1.25).setPosition(
+    point.x+.035*Math.sin(a)+f*(.21+.29*Math.sin(3*a)**2),
+    floor+.007+4*f*(1-f)*(.058+.18*Math.sin(2*a)**2),
+    point.z+.079*Math.cos(a)+.099*f*Math.sin(a))
+   gravel.setMatrixAt(j,mat)
+  }
+  gravel.instanceMatrix.needsUpdate=true
+ }
+}
+
+// The surface follows the viewer horizontally, but its height and every
+// ripple source stay in the rig's world. Immersed limbs remain visible.
+function backwater(group,point,floor,sample,action){
+ const slap=action==='alarm_slap'
+ const y=.300
+ const impact=.39
+ const centre=slap?sample('tail_end',impact):point
+ const ripple=new T.Vector2()
+ const water=new T.Mesh(new T.PlaneGeometry(3.4,2.8),new T.ShaderMaterial({
+  uniforms:{time:{value:0},origin:{value:ripple},age:{value:-1}},
+  vertexShader:`varying vec2 p;
+    void main(){p=vec2(position.x,-position.y);
+     gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  fragmentShader:`varying vec2 p;uniform float time;uniform vec2 origin;uniform float age;
+    void main(){
+     float glint=sin(p.x*26.0+time*9.0+2.0*sin(p.y*14.0))*sin(p.y*140.0+4.0*sin(p.x*12.0+time*6.28));
+     vec3 colour=mix(vec3(.071,.235,.222),vec3(.32,.53,.41),.52+.31*sin(p.y*19.0+.3*sin(p.x*38.0)));
+     colour+=vec3(.17,.18,.13)*smoothstep(.69,.96,glint);
+     vec2 d=p-origin;
+     float wake=abs(d.y)-.125-.28*d.x;
+     float front=1.0-smoothstep(.005,.045,abs(wake+.009*sin(21.0*d.x+time*19.0)));
+     colour+=vec3(.35,.36,.29)*front*smoothstep(-.04,.16,d.x)*(1.0-smoothstep(.20,.87,d.x));
+     float rings=length(d)-age*1.43;
+     float pulse=(1.0-smoothstep(.003,.017,min(abs(rings),abs(rings+.061))))*smoothstep(0.,.04,age)*(1.0-smoothstep(.19,.45,age));
+     colour+=vec3(.59,.64,.53)*pulse;
+     float alpha=(1.0-smoothstep(.42,1.0,length(p*vec2(.62,.84))))*(.46+.22*pulse);
+     gl_FragColor=vec4(colour,gl_FrontFacing?alpha:alpha*.13);
+     #include <tonemapping_fragment>
+     #include <colorspace_fragment>
+    }`,
+  side:T.DoubleSide,transparent:true,depthWrite:false,forceSinglePass:true
+ }))
+ water.rotation.x=-Math.PI/2
+ water.raycast=()=>{}
+ group.add(water)
+ const drops=slap&&new T.InstancedMesh(rounded(0),new T.MeshStandardMaterial({
+  color:0xcbeddf,roughness:.27,opacity:.87,transparent:true,depthWrite:false
+ }),60)
+ if(drops){group.add(drops);drops.frustumCulled=false}
+ const matrix=new T.Matrix4()
+ return (t,live)=>{
+  const u=water.material.uniforms
+  const source=slap?centre:live
+  water.position.set(live.x+.49,y,live.z)
+  ripple.set(source.x-water.position.x,source.z-live.z)
+  u.time.value=t;u.age.value=slap?t-impact:-1
+  if(!drops)return
+  let n=0
+  for(let i=0;i<60;i++){
+   const a=i*2.4,f=(t-impact-.001*(i%21))/(.107+.18*Math.sin(3*a)**2)
+   if(f<0||f>1)continue
+   const r=.049+(.11+.23*Math.cos(a*4)**2)*f
+   const size=.003+.006*Math.sin(a*7)**2
+   matrix.makeScale(size,size*1.6,size).setPosition(
+    source.x+r*Math.sin(a),y+4*f*(1-f)*(.05+.21*Math.sin(3*a)**2),source.z+r*Math.cos(a))
+   drops.setMatrixAt(n++,matrix)
+  }
+  drops.count=n;drops.instanceMatrix.needsUpdate=true
+ }
+}
+
 // Each point is sampled once in rig space, before the viewport's animated
 // recentering. No specimen file or motion track is changed by this pass.
 const interactions={
+ Beaver_Eurasian:{
+  willow_gnaw:['incisor_tip',.42,willow],
+  burst_swim:['lip_contact',.46,backwater],
+  dive_escape:['lip_contact',.46,backwater],
+  alarm_slap:['lip_contact',.5,backwater],
+  mud_gather:['left_hand',.27,bankMud]
+ },
+ Binturong:{
+  fig_bite:['FigContact',.34,figs],
+  tail_hold:['GripAxis',.58,grip],
+  test_branch:['PalmFL',.42,pawLog]
+ },
+ Bison_European:{
+  crop_grass:['muzzle_contact',38/108,meadow],
+  paw_earth:['hoof_foreL',.34,earth]
+ },
  Batfish_Longfin:{
   plankton_snap:['muzzle',.49,mysids],
   algal_nip:['muzzle',.49,seaweed]
@@ -314,7 +592,7 @@ export function prepareForaging(id,name,root,pose,level){
  }
  const group=new T.Group(),live=new V()
  try{
-  const animate=build(group,sample(node,phase),level,sample)
+  const animate=build(group,sample(node,phase),level,sample,name)
   group.userData.follow=(t,width)=>{
    group.scale.setScalar(1/width)
    group.position.copy(root.position).multiplyScalar(1/width)

@@ -2342,5 +2342,179 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Beaver_Eurasian": [
+    {
+      "key": "bank_idle",
+      "label": "岸边嗅闻",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "bank_walk",
+      "label": "短步缓行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "burst_swim",
+      "label": "后足蹬水快游",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "willow_gnaw",
+      "label": "捧枝啃食",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "brink_drink",
+      "label": "俯首浅饮",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "hiss_display",
+      "label": "张口露齿威吓",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "dive_escape",
+      "label": "低头下潜避险",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "alarm_slap",
+      "label": "拍尾示警",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "mud_gather",
+      "label": "前爪拢泥抱胸",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Binturong": [
+    {
+      "key": "listen",
+      "label": "驻足辨声",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "amble",
+      "label": "林下慢行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "hurry",
+      "label": "短程小跑",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "fig_bite",
+      "label": "摘咬榕果",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "lap",
+      "label": "俯身舔水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "snarl",
+      "label": "探身露齿",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "recoil",
+      "label": "撤步躲避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "tail_hold",
+      "label": "卷尾抓枝",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "test_branch",
+      "label": "伸掌试枝",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Bison_European": [
+    {
+      "key": "stand_watch",
+      "label": "站立听察",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "forest_walk",
+      "label": "林间慢步",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "brisk_trot",
+      "label": "对角快跑",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "crop_grass",
+      "label": "俯首扯草",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "drink_pool",
+      "label": "垂首汲水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "horn_thrust",
+      "label": "压肩挑角",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "sidestep",
+      "label": "惊避横移",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "paw_earth",
+      "label": "前蹄刨土",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "wind_scent",
+      "label": "仰鼻嗅风",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "fly_swish",
+      "label": "摆尾驱虻",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

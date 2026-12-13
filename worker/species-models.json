@@ -376,5 +376,32 @@
     "size": 8546592,
     "encryptedHash": "15b1fa670a45ea9437fdf1bbde121470dcc6e610754f32bae0ef92cbf3ec4e14",
     "trackHash": "79f2769b4e76fd1655ce93fa7128d1c8888510190e2bd2d47d35ab1b27048ec1"
+  },
+  "Beaver_Eurasian": {
+    "key": "Beaver_Eurasian",
+    "name": "beaver-eurasian",
+    "version": 1,
+    "hash": "709c598a31ef10b512f97df8f47c1151cf12ea9dfa6204254060591d921dba1d",
+    "size": 13611176,
+    "encryptedHash": "0488fbd2b60b61715fcb62e31e1dd9593d5640a10581811d4f6ea8bf5cc8c95b",
+    "trackHash": "2a1bba96e551545f53af4688d72705afde3a72de04a2a9f791dbc303913b77f3"
+  },
+  "Binturong": {
+    "key": "Binturong",
+    "name": "binturong",
+    "version": 1,
+    "hash": "a0b9a5c59680142d26604ce838ff79dd3357cf5f29d8e691418aa52e5a44f1c9",
+    "size": 20296444,
+    "encryptedHash": "153cb64d7f033e733f636a0ed2b4e14a16bbe07c6532fad2351fb581aa64fe61",
+    "trackHash": "f2201d4f1aacb65aac22c5d69741c5df53f127ebf47fa20b7f38d3739e43ca6f"
+  },
+  "Bison_European": {
+    "key": "Bison_European",
+    "name": "bison-european",
+    "version": 1,
+    "hash": "d426e09b36d646c932150a8d33f313da32e6ce7b752e27bb6d37fe2c900d1f4f",
+    "size": 10300788,
+    "encryptedHash": "35b94af6ef60685ca07bb23fcef63ae59d1e8a8f4f25fe5e3b0ce2c69c6e47b9",
+    "trackHash": "910e82df0518f3a2445652af6ee231f58ba2a3f1fbb51eff64edadf1fc722f62"
   }
 }

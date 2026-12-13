@@ -890,5 +890,77 @@
       "Each sun bear has its own pattern of pale fur on the chest. Long curved claws open rotting wood, and a slender tongue reaches insects hidden in the cracks.",
       "每只马来熊胸前的浅色斑纹都不相同。它用弯长的爪子扒开朽木，再伸出细长的舌头探取缝隙里的昆虫。"
     ]
+  },
+  {
+    "key": "Beaver_Eurasian",
+    "slug": "beaver-eurasian",
+    "latin": "Castor fiber",
+    "zh": "欧亚河狸",
+    "en": "Eurasian beaver",
+    "group": "Mammal",
+    "tip": [
+      "Watch how the small forepaws come together below the incisors while the broad hind feet support the body.",
+      "留意小巧的前爪如何在门齿下方合拢，此时宽大的后足支撑着身体。"
+    ],
+    "action": [
+      "bank idle",
+      "岸边嗅闻"
+    ],
+    "link": "https://animaldiversity.org/accounts/Castor_fiber/",
+    "ref": "https://www.independent.co.uk/news/uk/national-park-cairngorms-national-park-cairngorms-national-trust-scotland-b2592652.html",
+    "seconds": 4,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A Eurasian beaver can close a fold of skin behind its orange front teeth, keeping water out of its mouth while it gnaws submerged branches.",
+      "欧亚河狸在水下啃咬树枝时，能合拢橙色门齿后方的皮褶，挡住流向口腔的水。"
+    ]
+  },
+  {
+    "key": "Binturong",
+    "slug": "binturong",
+    "latin": "Arctictis binturong",
+    "zh": "熊狸",
+    "en": "Binturong",
+    "group": "Mammal",
+    "tip": [
+      "Watch the tip of the tail curl into a loop as the forepaw reaches forward.",
+      "留意熊狸探出前掌时，尾巴末段怎样卷成一个环。"
+    ],
+    "action": [
+      "listen",
+      "驻足辨声"
+    ],
+    "link": "https://animals.sandiegozoo.org/animals/binturong",
+    "ref": "https://www.ihmphotography.co.uk/ihmphotographyblog/binturong",
+    "seconds": 4,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A binturong walks on the soles of its feet. The last third of its tail can curl around a branch, and a patch of leathery skin at the tip helps it hold on.",
+      "熊狸行走时整个脚掌都会着地。它能用尾巴末端的三分之一缠住树枝，尾尖一块坚韧的皮肤让它抓得更牢。"
+    ]
+  },
+  {
+    "key": "Bison_European",
+    "slug": "bison-european",
+    "latin": "Bison bonasus",
+    "zh": "欧洲野牛",
+    "en": "European bison",
+    "group": "Mammal",
+    "tip": [
+      "Watch the beard swing below the chin as the hump rises and falls over the forelegs.",
+      "留意前腿上方的肩峰随步伐起伏，以及下颌长须的摆动。"
+    ],
+    "action": [
+      "stand watch",
+      "站立听察"
+    ],
+    "link": "https://www.skansen.se/en/see-and-do/the-zoo/animals-at-skansen/european-bison/",
+    "ref": "https://biodb.com/species/european-bison/",
+    "seconds": 4,
+    "photoOnly": true,
+    "naturalHistory": [
+      "European bison graze on the forest floor and also strip bark from trees such as oak and hornbeam.",
+      "欧洲野牛在林下采食草本植物，也会啃食栎树和鹅耳枥等树木的树皮。"
+    ]
   }
 ]

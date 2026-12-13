@@ -23,15 +23,15 @@ export function habitat(id,group){
  if(/Shark|Tuna|Sunfish|Jelly|Whale|Dolphin|Marlin|Manta/.test(id))return 'sea'
  if(group==='Fish'||/Anemone|Manatee|Ray$|Moray|Hawksbill|SeaTurtle|Octopus|Coral|Seadragon|Seahorse/.test(id))return 'reef'
  if(/Penguin|Puffin|SeaLion|Seal_|Walrus/.test(id))return 'coast'
- if(/Frog|Toad|Flamingo|Crocodile|Alligator|Hippo|Heron|Otter|Stork|Duck|Capybara/.test(id))return 'marsh'
- if(/Butterfly|MalaysianLeaf|Mantis|TreeFrog/.test(id))return 'canopy'
+ if(/Frog|Toad|Flamingo|Crocodile|Alligator|Hippo|Heron|Otter|Beaver|Stork|Duck|Capybara/.test(id))return 'marsh'
+ if(/Butterfly|Binturong|MalaysianLeaf|Mantis|TreeFrog/.test(id))return 'canopy'
  if(['Insect','Arthropod','Arachnid'].includes(group)||/Centipede|Spider/.test(id))return 'litter'
  if(/Elephant|Giraffe|Lion_|Antelope|Ostrich|Zebra|Cheetah|Hyena|Rhino|Wildebeest|Komodo|Scarab|Gazelle|Meerkat|Camel/.test(id))return 'plains'
  return 'woods'
 }
 const submerged=mode=>mode==='sea'||mode==='reef'
-function panorama(mode,aspect){
- const rng=seed(22473),W=1280,H=800,w=W,h=H,sea=submerged(mode),forest=['woods','litter','canopy'].includes(mode)
+function panorama(mode,aspect,woodedBank=false){
+ const rng=seed(22473),W=1280,H=800,w=W,h=H,sea=submerged(mode),forest=woodedBank||['woods','litter','canopy'].includes(mode)
  const [zen,sky,far,near,tree,dark,glint]=biomes[mode]
  const img=surface(W,H),g=img.getContext('2d'),radius=clamp(1.6/aspect,.58,2)
  function fade(x,y,r,col,a=1){
@@ -141,6 +141,20 @@ function panorama(mode,aspect){
    if(mode!=='coast'&&mode!=='marsh')line(x,y,x+s*(rng()-.33)*11,y-s*(3+9*rng()),.4+1.7*s,i%3?glint:dark,.32)
   }
   if(mode==='marsh')for(let i=0;i<820;i++)oval(w*rng(),370+h*.44*rng(),rng()*44,rng()*2,'#d2ebd7',.21)
+  if(woodedBank){
+   // A still backwater, with the reflections broken into horizontal strokes.
+   gradient(307,518,[[0,'#4d7758'],[.044,'#aac38d'],[.052,'#416d62'],[.54,'#b9d4bc'],[1,'#638e8900']])
+   for(let i=0;i<460;i++){
+    const x=w*rng(),y=319+122*rng()
+    oval(x,y,rng()*48,.5+2*rng(),i%3?'#d3eedb':tree,.21)
+   }
+   for(const side of [-1,1])for(let i=0;i<96;i++){
+    const x=w/2+side*(415+rng()*255),y=409+104*rng(),a=rng()-.5
+    const h=(.7+rng())*(y-293)*.63
+    line(x,y,x+a*h*.54,y-h,2.9,i%2?'#6e8b4e':'#566739',.84)
+    if(i%4===1)line(x+a*h*.45,y-h*.83,x+a*h*.54,y-h,7,'#685431',.86)
+   }
+  }
   if(mode==='canopy'){
    gradient(309,800,[[0,'#aac15500'],[.38,'#a1c34d'],[1,'#4c8245']])
    for(let i=-8;i<=8;i++)line(i*180+340,800,i*160+1050,386,5,'#e4eca0',.17)
@@ -360,11 +374,11 @@ export function makeFood(kind){
 export function diet(id,mode){
  if(id==='Aardvark')return 'termites'
  if(id==='Antelope_Nyala'||id==='Antelope_Springbok')return 'shrub'
- if(['Babirusa_NorthSulawesi','Bear_Sun','Bear_Grizzly'].includes(id))return 'fruit'
+ if(['Babirusa_NorthSulawesi','Binturong','Bear_Sun','Bear_Grizzly'].includes(id))return 'fruit'
  if(id==='Bannerfish_Schooling'||id==='Batfish_Longfin')return 'plankton'
  if(/Butterfly|Hummingbird/.test(id))return 'flower'
  if(/Anemone|Sunfish|Jelly|Flamingo|Ray$/.test(id))return 'plankton'
- if(/Manatee|Giraffe|Gorilla|MalaysianLeaf|Hawksbill/.test(id))return 'branch'
+ if(/Beaver|Manatee|Giraffe|Gorilla|MalaysianLeaf|Hawksbill/.test(id))return 'branch'
  if(/Penguin|Crocodile|Bear|Otter|Seal_|Puffin|Heron/.test(id)||submerged(mode))return 'fish'
  if(/Wolf|Lion_|Tiger|Lynx|Leopard|Cheetah|Hyena|Komodo|Viper|Jaguar/.test(id))return 'bites'
  if(/Spider|Centipede|Tarantula|Frog|Toad|Chameleon/.test(id))return 'insect'
@@ -512,7 +526,14 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  let clip='',flowX=0,flowZ=0
  let enabled=false,atSea=aquatic,activeMode=mode,slot='',dist=1,start=.32,level=0,initial=true,ratio=1
  const elephant=/Elephant/.test(id),high=/Gorilla|Giraffe/.test(id)
- const lip=root.getObjectByName('muzzle')
+ const drinkRig={
+  Beaver_Eurasian:['lip_contact',.050],
+  Binturong:['WaterContact',.016],
+  Bison_European:['muzzle_contact',.010]
+ }[id]
+ const drinkJoint=drinkRig?.[0]
+ const lip=(drinkJoint&&root.getObjectByName(drinkJoint))||root.getObjectByName('muzzle')
+ const freshwater=id==='Beaver_Eurasian'&&new Set(['burst_swim','dive_escape','alarm_slap'])
  const groundedMeal=!aquatic&&(!!lip||kind==='termites'||kind==='shrub'||id==='Antelope_Sable')
  const floatingMeal=aquatic&&lip&&kind==='plankton'
  if(groundedMeal&&kind==='fruit')food.traverse(o=>{if(o.isMesh)o.castShadow=true})
@@ -534,7 +555,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   if(w&&h)ratio=w/h
   if(!enabled){scene.background=null;return}
   const key=activeMode+(ratio>1.27?'wide':'narrow')
-  if(!cache.has(key))cache.set(key,panorama(activeMode,ratio))
+  if(!cache.has(key))cache.set(key,panorama(activeMode,ratio,id==='Beaver_Eurasian'))
   scene.background=cache.get(key)
  }
  function sample(){
@@ -657,9 +678,10 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  function update(t){
   if(!enabled)return
   const y=(root.position.y+level)/dist,coast=mode==='coast'
+  const swimming=freshwater&&freshwater.has(clip)
   const slope=cam.position.y/cam.position.length(),visibility=ease(.005,.145,slope)
   floor.position.y=atSea?0:y
-  floor.visible=!atSea||aquatic
+  floor.visible=(!atSea||aquatic)&&!swimming
   shadow.visible=receiver.visible=!atSea&&visibility>0
   receiver.material.opacity=.32*visibility
   const spread=clamp(-y,.02,.5)
@@ -719,9 +741,12 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   // for the animated framing target so a rooted prop stays on the ground.
   if(groundedMeal)pin.copy(calibrated.get(clip).chosen).sub(origin).addScaledVector(root.position,1/dist)
   if(drinking||marsh&&feeding){
-   const surfaceHeight=drinking&&(id==='Bear_Sun'||id==='Bear_Grizzly')?.017/dist:.001
+   // Surface heights follow readback of the lowest lip or tongue pass.
+   // The pool belongs to the floor group, so subtract its local height.
+   const waterline=drinkJoint&&contact?Math.max(.001,(drinkRig[1]-level)/dist):null
+   const surfaceHeight=drinking?(waterline??(['Bear_Sun','Bear_Grizzly'].includes(id) ? .017/dist : .001)):.001
    pool.position.set(pin.x,surfaceHeight,pin.z)
-   const r=mode==='litter'||mode==='canopy'?.32:coast?.68:1
+   const r=drinkJoint ? .68 : mode==='litter'||mode==='canopy' ? .32 : coast ? .68 : 1
    pool.scale.set(r,1,r*.82)
    const amt=ease(.135,.016,touch.y-y-surfaceHeight)
    pool.userData.rings.forEach((o,i)=>{

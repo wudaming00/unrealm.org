@@ -12,7 +12,6 @@ function run(args){
 }
 
 // Authored pages and media live in public, independently of generated output.
-run(['scripts/build-atlas-viewer.mjs']);
 run(['build.mjs']);
 run(['check.mjs']);
 run(['scripts/namespace-assets.mjs']);

@@ -95,6 +95,12 @@
     "rank": "species",
     "species": "Helarctos malayanus"
   },
+  "Beaver_Eurasian": {
+    "id": "RQPW",
+    "name": "Castor fiber",
+    "rank": "species",
+    "species": "Castor fiber"
+  },
   "Beetle_Goliath": {
     "id": "7ZNCV",
     "name": "Goliathus goliatus",
@@ -106,6 +112,18 @@
     "name": "Scarabaeus sacer",
     "rank": "species",
     "species": "Scarabaeus sacer"
+  },
+  "Binturong": {
+    "id": "5VRMH",
+    "name": "Arctictis binturong",
+    "rank": "species",
+    "species": "Arctictis binturong"
+  },
+  "Bison_European": {
+    "id": "MLPT",
+    "name": "Bos bonasus",
+    "rank": "species",
+    "species": "Bos bonasus"
   },
   "Butterfly_Monarch": {
     "id": "6CB8P",
