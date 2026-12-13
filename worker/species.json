@@ -818,5 +818,77 @@
       "Schooling bannerfish have a short snout and a rounded chest. Adults often gather above outer reef slopes to feed on zooplankton and can also pick parasites from other fish.",
       "多棘马夫鱼的吻短，胸部轮廓圆润。成鱼常在外礁斜坡上方的水层中集群，摄食浮游动物，有时也会啄除其他鱼身上的寄生虫。"
     ]
+  },
+  {
+    "key": "Batfish_Longfin",
+    "slug": "batfish-longfin",
+    "latin": "Platax teira",
+    "zh": "尖翅燕鱼",
+    "en": "Roundface Batfish",
+    "group": "Fish",
+    "tip": [
+      "Watch the dark spot below the pectoral fin as the fin fans out to brake.",
+      "看胸鳍向外扇动减速时，鳍下露出的黑色斑块。"
+    ],
+    "action": [
+      "reef cruise",
+      "摆尾巡礁"
+    ],
+    "link": "https://australian.museum/learn/animals/fishes/roundface-batfish-platax-teira/",
+    "ref": "https://baliwildlife.com/encyclopedia/marine-life/ray-finned-fishes/spadefishes/longfin-batfish-platax-teira/",
+    "seconds": 3.799999952316284,
+    "photoOnly": true,
+    "naturalHistory": [
+      "The dark blotch below the pectoral fin helps identify this batfish. As it grows, its long dorsal and anal fins become shorter relative to its body.",
+      "尖翅燕鱼胸鳍下方有一块醒目的黑斑。随着身体长大，幼鱼修长的背鳍和臀鳍在全身所占的比例逐渐缩小。"
+    ]
+  },
+  {
+    "key": "Bear_Grizzly",
+    "slug": "bear-grizzly",
+    "latin": "Ursus arctos horribilis",
+    "zh": "灰熊",
+    "en": "Grizzly Bear",
+    "group": "Mammal",
+    "tip": [
+      "Watch the shoulder hump roll as the long front claws rake back through the soil.",
+      "看长长的前爪向后刨土时，肩峰怎样随之起伏。"
+    ],
+    "action": [
+      "amble",
+      "摆肩缓行"
+    ],
+    "link": "https://denverzoo.org/animals/grizzly-bear/",
+    "ref": "https://www.nps.gov/noca/learn/nature/grizzly-bears.htm",
+    "seconds": 2.5999999046325684,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Grizzlies have a distinctive hump of muscle above their shoulders. They use their long, curved front claws to dig up roots and tear open decaying logs to reach insects.",
+      "灰熊两肩上方隆起一座由肌肉形成的肩峰。它用弯长的前爪刨出植物的根，也能扒开朽木寻找昆虫。"
+    ]
+  },
+  {
+    "key": "Bear_Sun",
+    "slug": "bear-sun",
+    "latin": "Helarctos malayanus",
+    "zh": "马来熊",
+    "en": "Sun bear",
+    "group": "Mammal",
+    "tip": [
+      "Watch how the front paws turn inward as the bear sets its weight on them.",
+      "留意马来熊把重心移到前掌时，掌尖如何向内扣。"
+    ],
+    "action": [
+      "forest walk",
+      "内扣缓行"
+    ],
+    "link": "https://animals.sandiegozoo.org/animals/sun-bear",
+    "ref": "https://www.zootier-lexikon.org/saeugetiere-mammalia/raubtiere/baeren-klein-und-katzenbaeren-ursidae-procyonidae-ailuridae/malaienbaer-helarctos-malayanus",
+    "seconds": 2.6666665859520435,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Each sun bear has its own pattern of pale fur on the chest. Long curved claws open rotting wood, and a slender tongue reaches insects hidden in the cracks.",
+      "每只马来熊胸前的浅色斑纹都不相同。它用弯长的爪子扒开朽木，再伸出细长的舌头探取缝隙里的昆虫。"
+    ]
   }
 ]

@@ -2,6 +2,14 @@ import {createHash} from 'node:crypto'
 import {readFileSync,readdirSync} from 'node:fs'
 const read=f=>JSON.parse(readFileSync('worker/'+f+'.json','utf8'))
 export const species=read('species')
+const taxa=JSON.parse(readFileSync('scripts/atlas-taxa.json','utf8'))
+if(Object.keys(taxa).length!==species.length)throw Error('Unexpected taxon list size')
+for(const {key} of species){
+ const tx=taxa[key],valid=/^[A-Z][a-z]+ [a-z-]+$/
+ if(!tx||!/^[A-Z0-9]+$/.test(tx.id)||!valid.test(tx.species)||
+    !(tx.rank==='species'&&tx.species===tx.name||tx.rank==='subspecies'&&tx.name.startsWith(tx.species+' ')&&/^[a-z-]+$/.test(tx.name.slice(tx.species.length+1))))throw Error('Invalid taxon for '+key)
+}
+const speciesCount=new Set(species.map(s=>taxa[s.key].species)).size
 const models=read('species-models')
 const programs=read('species-actions')
 export const paths=['species/',...species.map(row=>'species/'+row.slug+'/')]
@@ -16,6 +24,15 @@ export function makePage(lang,page,head,header,href){
  const heading=head({lang,page,title:title+t(' · Unrealm',' · 原境 Unrealm'),description:index?t('Turn a model, scrub through a movement and explore field notes for the species in this collection.','转动模型，逐帧观察动作，阅读入选物种的野外观察笔记。'):row.tip[+cn],image:model?'/specimens/'+row.slug+'.webp':'/assets/og-unrealm.jpg',imageAlt:model?name:'Unrealm'})
  const entries=[...ready,...species.filter(s=>!models[s.key])]
  const dest=r=>href(lang,'species/'+r.slug+'/')
+ const taxon=taxa[row.key]
+ const relatives=entries.filter(r=>r.key!==row.key&&taxa[r.key].species===taxon.species)
+ const taxonNote=`<details class="taxonomy"><summary>${t('Taxonomy','分类信息')} · <i lang="la">${taxon.name}</i></summary>
+${taxon.rank==='subspecies'?`<p>${t('Subspecies of','所属种')} <i lang="la">${taxon.species}</i></p>`:''}
+${taxon.name!==row.latin?`<p>${t('Original listing','原登记名')} <i lang="la">${row.latin}</i></p>`:''}
+ <p><a href="https://doi.org/10.48580/dgzy8" rel="noreferrer">Catalogue of Life</a> · 2026-11-11 · CC BY 4.0</p>
+ <p>${t('Taxon ID','分类编号')} <code>col:317005:${taxon.id}</code></p>
+${relatives.map(r=>`<p><a href="${dest(r)}">${t('Another model of this species','同种模型')} · ${r[lang]}</a></p>`).join('')}
+ </details>`
  const type=r=>cn?(labels[r.group]||({Arachnid:'蛛形动物',Mollusc:'软体动物',Arthropod:'节肢动物'}[r.group])||r.group):r.group
  const icon=(p)=>`<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`
  const button=(id,p,txt)=>`<button id="${id}" title="${txt}" aria-label="${txt}">${icon(p)}</button>`
@@ -97,15 +114,15 @@ export function makePage(lang,page,head,header,href){
  const iconList='M3 5h3v3H3zM10 6.5h11M3 16h3v3H3zM10 17.5h11'
  const seq=entries.indexOf(row)
  const side=(id,n,label,path)=>`<a id="${id}" class="adjacent" aria-label="${label}" href="${dest(entries[(seq+n+entries.length)%entries.length])}">${icon(path)}</a>`
- const tile=(r,i)=>`<article class="animal-tile" data-key="${r.key}" data-clips="${programs[r.key].length}" data-group="${family(r)}" data-search="${[r.en,r.zh,r.latin,type(r),r.group,labels[r.group]||'',commonNames[r.key]||''].join(' ')}">
+ const tile=(r,i)=>`<article class="animal-tile" data-key="${r.key}" data-clips="${programs[r.key].length}" data-group="${family(r)}" data-search="${[r.en,r.zh,r.latin,taxa[r.key].name,taxa[r.key].species,'col:317005:'+taxa[r.key].id,type(r),r.group,labels[r.group]||'',commonNames[r.key]||''].join(' ')}">
  <a class="specimen" href="${dest(r)}" ${r===row?'aria-current="page"':''}>
   <div class="picture"><img width="310" height="204" src="/specimens/${r.slug}.webp" ${i<8?'':'loading="lazy"'} alt=""></div>
   <div class="card-copy"><strong>${r[lang]}</strong><em lang="la">${r.latin}</em><span>${type(r)}<i></i>${programs[r.key].length}${t(' actions',' 个动作')}</span></div>
  </a>${star(r)}</article>`
- return heading.replace('</head>','<link rel="stylesheet" href="/specimens/atlas.css?v=24"><script type="module" src="/specimens/atlas.js?v=24"></script></head>').replace('<body id="top">',`<body id="top" class="atlas ${index?'browse':'detail'}">`)+header(lang,page)+`<main id="main" data-species="${row.latin}">
+ return heading.replace('</head>','<link rel="stylesheet" href="/specimens/atlas.css?v=26"><script type="module" src="/specimens/atlas.js?v=26"></script></head>').replace('<body id="top">',`<body id="top" class="atlas ${index?'browse':'detail'}">`)+header(lang,page)+`<main id="main" data-species="${row.latin}">
  <div class="atlas-top">
  <a class="home-atlas" href="${href(lang,'species/')}">${icon('M14 5l-7 7 7 7')}${t('Animal atlas','动物图鉴')}</a>
- <span class="stats">${entries.length}${t(' species',' 种')}　·　${total}${t(' actions',' 段动作')}</span>
+ <span class="stats">${speciesCount}${t(' species',' 种')} · ${entries.length}${t(' models',' 个模型')} · ${total}${t(' actions',' 段动作')}</span>
  <div class="menu"><button id="new">${icon('M12 5v14M5 12h14')}${t('Create','新增模型')}</button><button id="account" aria-label="${t('My profile','个人中心')}">${icon('M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a8 5 0 0 1 16 0v2')}<span>${t('My profile','个人中心')}</span></button></div>
  </div>
  <div class="workbench">
@@ -114,7 +131,7 @@ export function makePage(lang,page,head,header,href){
  <div class="browse-search"><label for="find">${icon('M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0')}<input id="find" type="search" autocomplete="off" aria-label="${t('Search species','搜索物种')}" placeholder="${t('Search names or scientific names','搜索中文、英文或学名')}"></label>
  <div class="layout-switch">${button('as-grid',iconGrid,t('Grid','双列浏览'))}${button('as-list',iconList,t('List','列表浏览'))}</div></div>
  <div class="chiprail"><div id="groups" role="group" aria-label="${t('Filter species','筛选物种')}">${chips.map(([k,s])=>`<button type="button" data-filter="${k}" aria-pressed="${k==='all'}">${k==='saved'?icon(heart):''}${s}</button>`).join('')}</div><button type="button" id="more-groups" aria-label="${t('More groups','更多类群')}">${icon('M9 5l7 7-7 7')}</button></div>
- <div class="results-bar"><span id="hits" aria-live="polite">${entries.length}${t(' species',' 种动物')}</span>
+ <div class="results-bar"><span id="hits" aria-live="polite">${entries.length}${t(' models',' 个模型')}</span>
  <label for="sort">${icon('M3 5h11M3 11h8M3 17h5M18 4v16m-4-4 4 4 4-4')}<select id="sort" aria-label="${t('Sort by','排序方式')}"><option value="recommended">${t('Featured','推荐顺序')}</option><option value="latest">${t('Latest first','最近上架')}</option><option value="name">${t('Name','名称排序')}</option><option value="clips">${t('Most actions','动作最多')}</option></select>${icon('M6 9l6 6 6-6')}</label></div>
  </div>
  <a class="skip-model" href="#model">${t('Skip to the model','跳至模型预览')}</a>
@@ -131,6 +148,7 @@ export function makePage(lang,page,head,header,href){
  <button id="revise">${icon('M13 6l5 5M4 20l5-1L21 7l-5-5L4 14z')}${t('Create variant','创建修改版')}</button></div>
  <p class="biology">${facts?.[2]||row.naturalHistory?.[+cn]||''}</p>
  <p class="tip">${row.tip[+cn]}</p>
+ ${taxonNote}
   <div class="references"><a href="${facts?.[0]||row.link}" rel="noreferrer">${facts?.[1]||t('Species overview','物种资料')}</a>${row.photoOnly&&facts&&row.link!==row.ref?`<a href="${row.link}" rel="noreferrer">${t('Reference photo','形态参考照')}</a>`:''}<a href="${row.ref}" rel="noreferrer">${row.photoOnly?t('Field photo','实拍照片'):t('Field footage','实拍录像')}</a>${walkSource?`<a href="${walkSource}" rel="noreferrer">${t('Walking footage','步行实拍')}</a>`:''}</div>
 </div>
   <footer>${walkSource?t('Walking rhythm was checked against footage from Stony Point. Other movements were reviewed independently without a matching video.','步行节奏参考了南非 Stony Point 的同种连续录像。其他动作经过独立复核，未与同机位录像逐帧匹配。'):row.photoOnly?t('Photographs were used to check body shape. The movements were independently reviewed without a matching video.','形体参考了实拍照片。动作经过独立复核，未与同机位录像逐帧匹配。'):t('Some movements are matched to footage. Others are reconstructions reviewed against the animal’s anatomy and behaviour.','部分动作用实拍录像匹配，其余动作按物种习性制作并独立复核。个体比例、花纹和节奏可能与实拍有差异。')} <a href="${href(lang,'credits/')}">${t('Credits','来源说明')}</a></footer>

@@ -16,7 +16,14 @@ wrapped[501]^=8
 await assert.rejects(()=>open(wrapped,'test'))
 const read=file=>JSON.parse(readFileSync(file))
 const species=read('worker/species.json'),models=read('worker/species-models.json'),actions=read('worker/species-actions.json')
+const taxa=read('scripts/atlas-taxa.json')
+assert.deepEqual(Object.keys(taxa).sort(),species.map(s=>s.key).sort())
+const actualSpecies=new Set(Object.values(taxa).map(t=>t.species)).size
+assert.equal(taxa.Bear_Grizzly.rank,'subspecies')
+assert.equal(taxa.Bear_Grizzly.species,taxa.Bear_EurasianBrown.name)
+assert.notEqual(taxa.Bear_Grizzly.id,taxa.Bear_EurasianBrown.id)
 const {habitat,diet,makeFood}=await import('./atlas-habitat.mjs')
+const {prepareForaging}=await import('./atlas-foraging.mjs')
 const {AnimationClip,AnimationMixer,Box3,LoopOnce,Object3D}=await import('three')
 const {frameSeconds}=await import('./atlas-viewer.mjs')
 // A stale frame immediately after opening the model must not skip the
@@ -42,7 +49,10 @@ for(const [key,mode,meal] of [
  ['Antelope_Sable','plains','grass'],
  ['Antelope_Springbok','plains','shrub'],
  ['Babirusa_NorthSulawesi','woods','fruit'],
- ['Bannerfish_Schooling','reef','plankton']
+ ['Bannerfish_Schooling','reef','plankton'],
+ ['Batfish_Longfin','reef','plankton'],
+ ['Bear_Grizzly','woods','fruit'],
+ ['Bear_Sun','woods','fruit']
 ]){
  assert.equal(habitat(key,mode==='reef'?'Fish':'Mammal'),mode,key+' habitat')
  assert.equal(diet(key,mode),meal,key+' diet')
@@ -57,6 +67,41 @@ for(const [key,mode,meal] of [
 const examples={Elephant_Indian:'plains',Penguin_African:'coast',Wolf_Grey:'woods',Flamingo_Greater:'marsh',Insect_GiantMalaysianLeaf:'canopy',Centipede_AmazonianGiant:'litter',Shark_GreatHammerhead:'sea',Anemonefish_Clown:'reef'}
 for(const row of species)if(examples[row.key])assert.equal(habitat(row.key,row.group),examples[row.key])
 let count=0
+// Clip sampling must restore playback and be deterministic when seeking.
+for(const [id,clips] of [
+ ['Batfish_Longfin',['plankton_snap','algal_nip']],
+ ['Bear_Sun',['bite_fruit','lick_honey','rake_bark','scent_rub']],
+ ['Bear_Grizzly',['berry_pick','root_dig','coat_shake']]
+]){
+ const root=new Object3D()
+ for(const name of ['muzzle','tongue_tip','foreclaw_L','foreclaw_R','hump','claw_frontL','neck']){
+  const joint=new Object3D()
+  joint.name=name;joint.position.set(-.54,.39,.01);root.add(joint)
+ }
+ const pose=t=>{root.position.set(.31,t??-.15,.2);root.updateMatrixWorld(true)}
+ pose(null)
+ assert.equal(prepareForaging(id,'rest',root,pose,0),null)
+ for(const clip of clips){
+  const item=prepareForaging(id,clip,root,pose,0)
+  assert.ok(item,id+' missing interaction '+clip)
+  assert.equal(root.position.y,-.15)
+  function frame(t){
+   item.userData.follow(t,2)
+   const bounds=new Box3().setFromObject(item,true)
+   const xyz=[...bounds.min.toArray(),...bounds.max.toArray()]
+   assert.ok(xyz.every(Number.isFinite),clip+' invalid bounds')
+   return xyz
+  }
+  const touch=frame(.41)
+  if(clip!=='coat_shake')frame(.9)
+  assert.deepEqual(frame(.41),touch)
+  // Changing the camera target must not move a planted object on the set.
+  root.position.x+=.4
+  assert.ok(Math.abs(frame(.41)[0]-touch[0]-.2)<1e-6,clip+' drifting anchor')
+  root.position.x-=.4
+  item.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()})
+ }
+}
 for (const {key,slug,photoOnly} of species){
  if(photoOnly){
   const slots=['rest','locomotion','fast','food','water','attack','evade','special']
@@ -72,6 +117,8 @@ for (const {key,slug,photoOnly} of species){
  for(const p of Object.values(paths))assert.ok(p.targets.length>1&&Number.isFinite(p.width)&&p.width>0)
  for(const prefix of ['','zh/']){
   const page=readFileSync('public/'+prefix+'species/'+slug+'/index.html','utf8')
+  assert.ok(page.includes('col:317005:'+taxa[key].id+'</code>')&&page.includes(taxa[key].name+'</i>'))
+  assert.ok(page.includes(actualSpecies+(prefix?' 种':' species')+' · '+species.length+(prefix?' 个模型':' models')))
   assert.ok(page.includes('id="motion"')&&page.includes('value="*"'))
   const photoText=prefix?'未与同机位录像逐帧匹配':'without a matching video'
   const motionText=prefix?'部分动作用实拍录像匹配':'Some movements are matched to footage'
@@ -96,4 +143,4 @@ for (const {key,slug,photoOnly} of species){
  count+=actions[key].length
 }
 assert.ok(!readdirSync('public/specimens').some(n=>n.endsWith('.glb')))
-console.log('Authenticated decryption, tamper rejection and bilingual playback menus verified for',species.length,'species and',count,'actions')
+console.log('Authenticated decryption, tamper rejection and bilingual playback menus verified for',species.length,'models,',actualSpecies,'species and',count,'actions')

@@ -2156,5 +2156,191 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Batfish_Longfin": [
+    {
+      "key": "station_hover",
+      "label": "扇鳍悬停",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "reef_cruise",
+      "label": "摆尾巡礁",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "burst_swim",
+      "label": "加速疾游",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "plankton_snap",
+      "label": "仰口吸食浮游小虾",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "gill_flush",
+      "label": "张口鼓鳃换水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "frontal_rush",
+      "label": "立鳍前冲驱赶",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "cstart_dodge",
+      "label": "弯身急转避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "algal_nip",
+      "label": "俯身啄藻",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "shoal_shift",
+      "label": "侧倾并入鱼群",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "disc_pivot",
+      "label": "展鳍侧身回旋",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Bear_Grizzly": [
+    {
+      "key": "alert_rest",
+      "label": "驻足呼吸",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "amble",
+      "label": "摆肩缓行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "lope",
+      "label": "短程奔跑",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "berry_pick",
+      "label": "衔摘浆果",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "brook_lap",
+      "label": "俯身舔水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "bluff_rush",
+      "label": "张口扑吓",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "recoil",
+      "label": "侧身退避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "root_dig",
+      "label": "轮爪刨根",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "wind_scent",
+      "label": "仰鼻辨风",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "coat_shake",
+      "label": "抖落水珠",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Bear_Sun": [
+    {
+      "key": "listen",
+      "label": "静候辨声",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "forest_walk",
+      "label": "内扣缓行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "lope",
+      "label": "林间快跑",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "bite_fruit",
+      "label": "咬取熟果",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "lap_pool",
+      "label": "俯身舔水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "swat",
+      "label": "扬掌扑击",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "recoil",
+      "label": "闪身后撤",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "lick_honey",
+      "label": "长舌探蜜",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "rake_bark",
+      "label": "钩爪刨木",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "scent_rub",
+      "label": "肩颈蹭树留香",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

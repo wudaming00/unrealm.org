@@ -10,10 +10,10 @@ async function show(){
   disposed=true;document.querySelectorAll('[data-track]').forEach(b=>b.disabled=true)
   $('model').hidden=true
   try{view?.dispose()}catch{}
-  stage.classList.remove('in-habitat','interactive');stage.querySelector('.habitat-tools').hidden=stage.querySelector('.encounters').hidden=true;still.hidden=false;$('motion').disabled=true;note.textContent=t('Still image · 3D unavailable','当前设备仅显示静帧');play.disabled=seek.disabled=true}
+  stage.classList.remove('in-habitat','interactive');stage.querySelector('.habitat-tools').hidden=stage.querySelector('.encounters').hidden=true;still.hidden=false;note.hidden=false;$('motion').disabled=true;note.textContent=t('Still image · 3D unavailable','当前设备仅显示静帧');play.disabled=seek.disabled=true}
  try{
   const motion=$('motion'),now=$('now')
-  const [{createViewer},tracks]=await Promise.all([import('/specimens/viewer.js?v=14'),fetch(stage.dataset.file.replace(/\.glb$/,'.motion.json')).then(r=>r.json())])
+  const [{createViewer},tracks]=await Promise.all([import('/specimens/viewer.js?v=26'),fetch(stage.dataset.file.replace(/\.glb$/,'.motion.json')).then(r=>r.json())])
   const program=Array.from(motion.options).slice(1)
   let order=[],cursor=0,auto=true,env=get('habitat',true)!==false
   const slots=Object.fromEntries(program.map(o=>[o.value,o.dataset.slot]))
@@ -33,6 +33,7 @@ async function show(){
   }
   function cue(play=true){
    const item=program[cursor]
+   note.hidden=!auto||cursor>0
    now.textContent=(auto?(cursor+1)+' / '+program.length+'   ·   ':t('Loop','单段循环'))+(auto?item.textContent:'')
    $('offer').setAttribute('aria-pressed',String(item.dataset.slot==='food'))
    $('water').setAttribute('aria-pressed',String(item.dataset.slot==='water'))
@@ -146,7 +147,7 @@ function filter(reset=false){
  }
  for(const b of filterButtons)b.setAttribute('aria-pressed',String(group===b.dataset.filter))
  const n=visible.length
- $('hits').textContent=(n===tiles.length?n:n+' / '+tiles.length)+t(' species',' 种动物')
+ $('hits').textContent=(n===tiles.length?n:n+' / '+tiles.length)+t(' models',' 个模型')
  $('nothing').hidden=n!==0
  $('empty-text').textContent=group==='saved'&&!saved.size?t('Tap the heart to save a species on this device.','点爱心即可收藏到这台设备'):t('No matching species','没有匹配的动物')
  const idx=visible.findIndex(r=>r.key===active)

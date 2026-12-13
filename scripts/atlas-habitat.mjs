@@ -2,6 +2,7 @@
 // Deterministic, offline, no photo downloads or changes to the signed model.
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {prepareForaging} from './atlas-foraging.mjs'
 const V=T.Vector3, tau=Math.PI*2, clamp=T.MathUtils.clamp
 const ease=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u)}
 function seed(n){return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
@@ -359,8 +360,8 @@ export function makeFood(kind){
 export function diet(id,mode){
  if(id==='Aardvark')return 'termites'
  if(id==='Antelope_Nyala'||id==='Antelope_Springbok')return 'shrub'
- if(id==='Babirusa_NorthSulawesi')return 'fruit'
- if(id==='Bannerfish_Schooling')return 'plankton'
+ if(['Babirusa_NorthSulawesi','Bear_Sun','Bear_Grizzly'].includes(id))return 'fruit'
+ if(id==='Bannerfish_Schooling'||id==='Batfish_Longfin')return 'plankton'
  if(/Butterfly|Hummingbird/.test(id))return 'flower'
  if(/Anemone|Sunfish|Jelly|Flamingo|Ray$/.test(id))return 'plankton'
  if(/Manatee|Giraffe|Gorilla|MalaysianLeaf|Hawksbill/.test(id))return 'branch'
@@ -493,6 +494,8 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  scene.add(space)
  const scratch=new V(),p=new V(),pin=new V(),aim=new V(),touch=new V(),heading=new V()
  const cache=new Map(),calibrated=new Map()
+ const encounters=new Map()
+ let encounter=null
  const tree=id==='Giraffe_Reticulated'?browseTree():null
  const shelter=id==='Anemonefish_Clown'?reefShelter():null
  const ball=id==='Beetle_SacredScarab'?seedBall():null
@@ -569,6 +572,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  }
  function setTrack(name,w,pose){
   dist=w;clip=name;slot=program[name]||'special'
+  if(encounter)encounter.visible=false
   // A high-reaching display has a different food source from the
   // ground-feeding clip. Sample the highest lip position for its leaves.
   const reaching=highBrowse&&name==='high_browse'
@@ -602,11 +606,20 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
    initial=false
   }
   configureShadow()
-  if(!enabled||!['food','water'].includes(slot))return
+  if(!enabled)return
+  if(!encounters.has(name)){
+   const item=prepareForaging(id,name,root,pose,level)
+   if(item)space.add(item)
+   encounters.set(name,item)
+  }
+  encounter=encounters.get(name)
+  if(encounter)encounter.visible=true
+  if(encounter||!['food','water'].includes(slot))return
   // Prefer the rig's explicit lip / tongue landmark over an estimated
   // silhouette, especially when the animal also has a moving jaw.
   if(groundedMeal||floatingMeal){
    contact=id==='Aardvark'?root.getObjectByName(slot==='food'?'tongue_tip':'nose_disc'):lip
+   if(id==='Bear_Sun'&&slot==='water')contact=root.getObjectByName('tongue_tip')||lip
    joints=contact?[contact]:fallback
   }
   if(!calibrated.has(name)){
@@ -616,7 +629,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
    const fixed=atSea||high&&slot==='food'||id==='Penguin_African'&&slot==='food'
    try{
     const fixedFrame=hunting?.5:name==='plankton_snap'?.456:.32
-    const samples=reaching?[.4,.43,.453,.48,.50,.54,.59]:[.12,.2,.28,.34,.4,.48,.55,.62,.7,.78]
+    const samples=name==='lap_pool'?[.36,.48,.60,.72]:reaching?[.4,.43,.453,.48,.50,.54,.59]:[.12,.2,.28,.34,.4,.48,.55,.62,.7,.78]
     for(const t of fixed?[fixedFrame]:samples){
      pose(t)
      const q=sample(),z=q.y-root.position.y/w
@@ -688,7 +701,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
    ball.rotation.z=(root.position.x/dist-flowX)*4
   }
   const drinking=slot==='water'&&!atSea
-  const feeding=slot==='food'
+  const feeding=slot==='food'&&!encounter
   pool.visible=(drinking||marsh&&feeding)&&visibility>.03;food.visible=feeding;leaf.visible=feeding&&elephant
   clumps.visible=feeding&&kind==='grass'
   if(tree){
@@ -699,16 +712,18 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
     tree.rotation.z=.007*Math.sin(t*tau*3)
    }
   }
+  if(encounter){encounter.userData.follow(t,dist);return}
   if(!feeding&&!drinking)return
   touch.copy(joint()).add(aim)
   // Contact coordinates are sampled at a particular pose. Compensate
   // for the animated framing target so a rooted prop stays on the ground.
   if(groundedMeal)pin.copy(calibrated.get(clip).chosen).sub(origin).addScaledVector(root.position,1/dist)
   if(drinking||marsh&&feeding){
-   pool.position.set(pin.x,.001,pin.z)
+   const surfaceHeight=drinking&&(id==='Bear_Sun'||id==='Bear_Grizzly')?.017/dist:.001
+   pool.position.set(pin.x,surfaceHeight,pin.z)
    const r=mode==='litter'||mode==='canopy'?.32:coast?.68:1
    pool.scale.set(r,1,r*.82)
-   const amt=ease(.135,.016,touch.y-y)
+   const amt=ease(.135,.016,touch.y-y-surfaceHeight)
    pool.userData.rings.forEach((o,i)=>{
     const f=(t*3+i/3)%1
     o.scale.setScalar((.012+.133*f));o.material.opacity=amt*Math.sin(f*Math.PI)*.9
@@ -820,7 +835,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  const hit=e=>{
   if(!enabled||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return
   down=null
-  const obj=[shelter,ball,tree,food,clumps,pool,current].filter(o=>o?.visible)
+  const obj=[encounter,shelter,ball,tree,food,clumps,pool,current].filter(o=>o?.visible)
   if(!obj.length)return
   const box=renderer.domElement.getBoundingClientRect()
   rays.setFromCamera(new T.Vector2((e.clientX-box.left)/box.width*2-1,1-(e.clientY-box.top)/box.height*2),cam)
@@ -829,6 +844,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  const canvas=renderer.domElement
  canvas.addEventListener('pointerdown',press);canvas.addEventListener('pointerup',hit)
  function dispose(){
+  for(const item of encounters.values())item?.traverse(o=>{if(o.isInstancedMesh)o.dispose()})
   if(current)current.dispose();canvas.removeEventListener('pointerdown',press);canvas.removeEventListener('pointerup',hit)
   scene.background=null;cache.forEach(t=>t.dispose());cache.clear();release(space);sun.shadow.dispose();sun.castShadow=false;renderer.shadowMap.enabled=false
  }

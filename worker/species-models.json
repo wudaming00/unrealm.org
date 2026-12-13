@@ -349,5 +349,32 @@
     "size": 3483492,
     "encryptedHash": "80d474e6358601fe90cb6a39cc91b242a7f87359032358e55ec89077982db65d",
     "trackHash": "e5e7ffa768aae09419c1ec0f575b2bfddc4b3c801584b8ad2a569bc4163581ae"
+  },
+  "Batfish_Longfin": {
+    "key": "Batfish_Longfin",
+    "name": "batfish-longfin",
+    "version": 1,
+    "hash": "841746db49dacfae7d12882bdde8ce075f86b502b99080e75979bb0345c71860",
+    "size": 3554096,
+    "encryptedHash": "d1e53115a2249b1c26f49303d667c8297ee78e2db1649acbbbb7bf0ec4e2b0d4",
+    "trackHash": "2323d08c9ce977bdef2b1afe09dc1fd1ac258fa87975a1752ac6d9922f2ecc13"
+  },
+  "Bear_Grizzly": {
+    "key": "Bear_Grizzly",
+    "name": "bear-grizzly",
+    "version": 1,
+    "hash": "7bee619b185d6347960dc2bbf2e6627ccf4273bb410cbc1fbc42f10bed6feaa1",
+    "size": 18817632,
+    "encryptedHash": "f8a005d0e056f3ecc63dcc006667749af05d4a38bb233044d5403f54e848d613",
+    "trackHash": "9cb806c923d973a4505be110c18a64b6ffe0b899a04f0daaa60ff428b3a239f4"
+  },
+  "Bear_Sun": {
+    "key": "Bear_Sun",
+    "name": "bear-sun",
+    "version": 1,
+    "hash": "4121cc73029236c1902d8ba55db11de1b8913b31f690a758fc6e24764e5a629e",
+    "size": 8546592,
+    "encryptedHash": "15b1fa670a45ea9437fdf1bbde121470dcc6e610754f32bae0ef92cbf3ec4e14",
+    "trackHash": "79f2769b4e76fd1655ce93fa7128d1c8888510190e2bd2d47d35ab1b27048ec1"
   }
 }

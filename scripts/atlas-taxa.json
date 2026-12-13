@@ -1,0 +1,254 @@
+{
+  "014_Red_Lionfish": {
+    "id": "4PWVH",
+    "name": "Pterois volitans",
+    "rank": "species",
+    "species": "Pterois volitans"
+  },
+  "018_Ocean_Sunfish": {
+    "id": "43V8G",
+    "name": "Mola mola",
+    "rank": "species",
+    "species": "Mola mola"
+  },
+  "030_Blacktip_Reef_Shark": {
+    "id": "R3PH",
+    "name": "Carcharhinus melanopterus",
+    "rank": "species",
+    "species": "Carcharhinus melanopterus"
+  },
+  "035_Spotted_Eagle_Ray": {
+    "id": "65DZC",
+    "name": "Aetobatus narinari",
+    "rank": "species",
+    "species": "Aetobatus narinari"
+  },
+  "040_Giant_Moray_Eel": {
+    "id": "3HVCW",
+    "name": "Gymnothorax javanicus",
+    "rank": "species",
+    "species": "Gymnothorax javanicus"
+  },
+  "Aardvark": {
+    "id": "74ZNF",
+    "name": "Orycteropus afer",
+    "rank": "species",
+    "species": "Orycteropus afer"
+  },
+  "Anemonefish_Clown": {
+    "id": "D55Y",
+    "name": "Amphiprion ocellaris",
+    "rank": "species",
+    "species": "Amphiprion ocellaris"
+  },
+  "Antelope_Nyala": {
+    "id": "QPCFY",
+    "name": "Nyala angasii",
+    "rank": "species",
+    "species": "Nyala angasii"
+  },
+  "Antelope_Sable": {
+    "id": "3M3D3",
+    "name": "Hippotragus niger",
+    "rank": "species",
+    "species": "Hippotragus niger"
+  },
+  "Antelope_Springbok": {
+    "id": "5VJT4",
+    "name": "Antidorcas marsupialis",
+    "rank": "species",
+    "species": "Antidorcas marsupialis"
+  },
+  "Babirusa_NorthSulawesi": {
+    "id": "K6M3",
+    "name": "Babyrousa celebensis",
+    "rank": "species",
+    "species": "Babyrousa celebensis"
+  },
+  "Bannerfish_Schooling": {
+    "id": "3KV36",
+    "name": "Heniochus diphreutes",
+    "rank": "species",
+    "species": "Heniochus diphreutes"
+  },
+  "Batfish_Longfin": {
+    "id": "4JN64",
+    "name": "Platax teira",
+    "rank": "species",
+    "species": "Platax teira"
+  },
+  "Bear_EurasianBrown": {
+    "id": "7F2KB",
+    "name": "Ursus arctos",
+    "rank": "species",
+    "species": "Ursus arctos"
+  },
+  "Bear_Grizzly": {
+    "id": "5LPWV",
+    "name": "Ursus arctos horribilis",
+    "rank": "subspecies",
+    "species": "Ursus arctos"
+  },
+  "Bear_Sun": {
+    "id": "9GR29",
+    "name": "Helarctos malayanus",
+    "rank": "species",
+    "species": "Helarctos malayanus"
+  },
+  "Beetle_Goliath": {
+    "id": "7ZNCV",
+    "name": "Goliathus goliatus",
+    "rank": "species",
+    "species": "Goliathus goliatus"
+  },
+  "Beetle_SacredScarab": {
+    "id": "4V2G9",
+    "name": "Scarabaeus sacer",
+    "rank": "species",
+    "species": "Scarabaeus sacer"
+  },
+  "Butterfly_Monarch": {
+    "id": "6CB8P",
+    "name": "Danaus plexippus",
+    "rank": "species",
+    "species": "Danaus plexippus"
+  },
+  "Centipede_AmazonianGiant": {
+    "id": "6XXFR",
+    "name": "Scolopendra gigantea",
+    "rank": "species",
+    "species": "Scolopendra gigantea"
+  },
+  "Crocodile_Saltwater": {
+    "id": "ZKNP",
+    "name": "Crocodylus porosus",
+    "rank": "species",
+    "species": "Crocodylus porosus"
+  },
+  "Elephant_AfricanSavannah": {
+    "id": "3W9KV",
+    "name": "Loxodonta africana",
+    "rank": "species",
+    "species": "Loxodonta africana"
+  },
+  "Elephant_Indian": {
+    "id": "398D9",
+    "name": "Elephas maximus",
+    "rank": "species",
+    "species": "Elephas maximus"
+  },
+  "Flamingo_Greater": {
+    "id": "4GKQ5",
+    "name": "Phoenicopterus roseus",
+    "rank": "species",
+    "species": "Phoenicopterus roseus"
+  },
+  "Frog_AmericanBull": {
+    "id": "LN27W",
+    "name": "Aquarana catesbeiana",
+    "rank": "species",
+    "species": "Aquarana catesbeiana"
+  },
+  "Giraffe_Reticulated": {
+    "id": "3G3KQ",
+    "name": "Giraffa reticulata",
+    "rank": "species",
+    "species": "Giraffa reticulata"
+  },
+  "Gorilla_WesternLowland": {
+    "id": "5HJ8V",
+    "name": "Gorilla gorilla gorilla",
+    "rank": "subspecies",
+    "species": "Gorilla gorilla"
+  },
+  "Insect_GiantMalaysianLeaf": {
+    "id": "8QQJ5",
+    "name": "Pulchriphyllium giganteum",
+    "rank": "species",
+    "species": "Pulchriphyllium giganteum"
+  },
+  "Jelly_Moon": {
+    "id": "JTCQ",
+    "name": "Aurelia aurita",
+    "rank": "species",
+    "species": "Aurelia aurita"
+  },
+  "Lion_African": {
+    "id": "4CGXP",
+    "name": "Panthera leo",
+    "rank": "species",
+    "species": "Panthera leo"
+  },
+  "Lizard_KomodoDragon": {
+    "id": "7FFW5",
+    "name": "Varanus komodoensis",
+    "rank": "species",
+    "species": "Varanus komodoensis"
+  },
+  "Lynx_Eurasian": {
+    "id": "6QR9T",
+    "name": "Lynx lynx",
+    "rank": "species",
+    "species": "Lynx lynx"
+  },
+  "Manatee_WestIndian": {
+    "id": "58863",
+    "name": "Trichechus manatus",
+    "rank": "species",
+    "species": "Trichechus manatus"
+  },
+  "Ostrich_Common": {
+    "id": "6ZYDX",
+    "name": "Struthio camelus",
+    "rank": "species",
+    "species": "Struthio camelus"
+  },
+  "Penguin_African": {
+    "id": "6YXJD",
+    "name": "Spheniscus demersus",
+    "rank": "species",
+    "species": "Spheniscus demersus"
+  },
+  "Shark_GreatHammerhead": {
+    "id": "4Z2QK",
+    "name": "Sphyrna mokarran",
+    "rank": "species",
+    "species": "Sphyrna mokarran"
+  },
+  "Tarantula_MexicanRedknee": {
+    "id": "MYBS",
+    "name": "Brachypelma hamorii",
+    "rank": "species",
+    "species": "Brachypelma hamorii"
+  },
+  "Tuna_PacificBluefin": {
+    "id": "56P7D",
+    "name": "Thunnus orientalis",
+    "rank": "species",
+    "species": "Thunnus orientalis"
+  },
+  "Turtle_Hawksbill": {
+    "id": "6GHZK",
+    "name": "Eretmochelys imbricata",
+    "rank": "species",
+    "species": "Eretmochelys imbricata"
+  },
+  "Viper_EasternBrown": {
+    "id": "4P4M3",
+    "name": "Pseudonaja textilis",
+    "rank": "species",
+    "species": "Pseudonaja textilis"
+  },
+  "Wolf_Grey": {
+    "id": "QLXL",
+    "name": "Canis lupus",
+    "rank": "species",
+    "species": "Canis lupus"
+  },
+  "Zebra_Plains": {
+    "id": "6FYBD",
+    "name": "Equus quagga",
+    "rank": "species",
+    "species": "Equus quagga"
+  }
+}
