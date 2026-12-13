@@ -17,7 +17,7 @@ await assert.rejects(()=>open(wrapped,'test'))
 const read=file=>JSON.parse(readFileSync(file))
 const species=read('worker/species.json'),models=read('worker/species-models.json'),actions=read('worker/species-actions.json')
 let count=0
-for (const {key,slug} of species){
+for (const {key,slug,photoOnly} of species){
  const bytes=readFileSync('public/specimens/'+slug+'.atlas')
  assert.equal(bytes.length,models[key].size+416)
  assert.equal(bytes.toString('ascii',0,4),'URA1')
@@ -27,10 +27,14 @@ for (const {key,slug} of species){
  for(const prefix of ['','zh/']){
   const page=readFileSync('public/'+prefix+'species/'+slug+'/index.html','utf8')
   assert.ok(page.includes('id="motion"')&&page.includes('value="*"'))
+  const photoText=prefix?'未与同机位录像逐帧匹配':'without a matching video'
+  const motionText=prefix?'部分动作用实拍录像匹配':'Some movements are matched to footage'
+  assert.equal(page.includes(photoText),!!photoOnly,slug+' photo reference mismatch')
+  assert.equal(page.includes(motionText),!photoOnly,slug+' video reference mismatch')
+  assert.match(page,/<p class="biology">[^<]{8,}<\/p>/,slug+' missing species information')
   for(const a of actions[key])assert.ok(page.includes('value="'+a.key+'"'))
  }
  count+=actions[key].length
 }
 assert.ok(!readdirSync('public/specimens').some(n=>n.endsWith('.glb')))
 console.log('Authenticated decryption, tamper rejection and bilingual playback menus verified for',species.length,'species and',count,'actions')
-

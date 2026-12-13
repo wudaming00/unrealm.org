@@ -20,6 +20,11 @@ export function makePage(lang,page,head,header,href){
  const icon=(p)=>`<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`
  const button=(id,p,txt)=>`<button id="${id}" title="${txt}" aria-label="${txt}">${icon(p)}</button>`
  const facts={
+ Beetle_Goliath:["https://dc0s12ea1xc9j.cloudfront.net/organisation/3/entities/files/80/MM-Factfiles-%28MR%29.pdf#page=6","Longleat",t("A male Goliath beetle can slip its forked horn under a rival and lever it off a tree. Adults feed on ripe fruit and tree sap.","雄性大王花金龟能将叉形头角伸到对手下方，把它从树上掀开。成虫会取食熟果和树液。")],
+ Lynx_Eurasian:["https://animaldiversity.org/accounts/Lynx_lynx/","Animal Diversity Web",t("Black ear tufts and a wide ruff framing the cheeks help identify a Eurasian lynx. Its coat can range from grey to rusty brown.","欧亚猞猁的耳尖有一束黑毛，脸颊两侧的长毛向外展开。毛色从灰色到锈褐色都有。")],
+ Tuna_PacificBluefin:["https://www.fisheries.noaa.gov/species/pacific-bluefin-tuna","NOAA Fisheries",t("Look at the pectoral fin behind the gill cover. On a Pacific bluefin its tip falls short of the second dorsal fin.","观察鳃盖后方的胸鳍。太平洋蓝鳍金枪鱼的胸鳍较短，末端还够不到第二背鳍的前缘。")],
+ Lion_African:["https://animals.sandiegozoo.org/animals/lion","San Diego Zoo",t("Lionesses share the work of raising cubs. A young lion may nurse from several females in its pride.","狮群里的雌狮会共同照料幼狮。一只幼狮可以从群里几只不同的雌狮那里吃奶。")],
+ Tarantula_MexicanRedknee:["https://cites.org/sites/default/files/vc-files/files/Guide-to-CITES-Tarantulas.pdf#page=64","CITES",t("The orange patches sit on the short leg segments called patellae. Their yellowish tone helps distinguish this species from similar red-kneed tarantulas.","腿上橙色的斑块位于较短的膝节。这种捕鸟蛛的膝节偏黄橙色，是辨别相似红膝种类的一个线索。")],
  "Elephant_Indian":["https://nationalzoo.si.edu/animals/asian-elephant","Smithsonian’s National Zoo",t("An Asian elephant has one finger-like projection at the tip of its trunk. It helps the animal pick up small objects.","亚洲象的鼻尖有一个指状突起，能帮助它拾起细小的东西。")],
  "Wolf_Grey":["https://www.nps.gov/yell/learn/nature/wolves.htm","Yellowstone National Park",t("A wolf pack is typically a family. Wolves work together to hunt and help care for the young.","灰狼通常以家庭为单位组成狼群，合作捕猎，也一起照顾幼崽。")],
  "Bear_EurasianBrown":["https://www.nps.gov/articles/bear-identification.htm","National Park Service",t("The raised shoulder muscles, long front claws and curved facial profile help distinguish a brown bear.","棕熊肩部肌肉隆起，前爪很长。从侧面看，额头到鼻梁之间有明显的凹陷。")],
@@ -62,9 +67,9 @@ export function makePage(lang,page,head,header,href){
  <div class="atlas-top"><a href="${href(lang,'species/')}">${t('Animal atlas','动物图鉴')}</a><div class="menu"><button id="new">${t('New model','新增模型')}</button><button id="account" aria-label="${t('My profile','个人中心')}">${icon('M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a8 5 0 0 1 16 0v2')}<span>${t('My profile','个人中心')}</span></button></div></div>
  <section class="focus">${stage}<div class="story">
  <div class="eyebrow">${type(row)} · ${t("Motion study","动作研究")}</div><h1>${name}</h1><em lang="la">${row.latin}</em>
- <p class="biology">${facts?.[2]||''}</p>
+ <p class="biology">${facts?.[2]||row.naturalHistory?.[+cn]||''}</p>
  <p class="tip">${row.tip[+cn]}</p>
- <div class="references"><a href="${facts?.[0]||row.link}" rel="noreferrer">${facts?.[1]||t('Species overview','物种资料')}</a><a href="${row.ref}" rel="noreferrer">${row.photoOnly?t('Field photo','实拍照片'):t('Field footage','实拍录像')}</a></div>
+ <div class="references"><a href="${facts?.[0]||row.link}" rel="noreferrer">${facts?.[1]||t('Species overview','物种资料')}</a>${row.photoOnly&&facts&&row.link!==row.ref?`<a href="${row.link}" rel="noreferrer">${t('Reference photo','形态参考照')}</a>`:''}<a href="${row.ref}" rel="noreferrer">${row.photoOnly?t('Field photo','实拍照片'):t('Field footage','实拍录像')}</a></div>
  <button id="revise">${icon('M13 6l5 5M4 20l5-1L21 7l-5-5L4 14z')}${t('Create a variant','创建修改版')}</button></div></section>
  <section id="collection"><div class="listhead"><h2>${t('Explore species','浏览物种')}</h2>
  <label>${icon('M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0')}<input id="find" type="search" aria-label="${t('Search','搜索')}" placeholder="${t('Name or scientific name','中文、英文或学名')}"></label></div>
@@ -72,7 +77,7 @@ export function makePage(lang,page,head,header,href){
  ${models[r.key]?`<div><img src="/specimens/${r.slug}.webp" loading="lazy" alt=""><span>3D · ${programs[r.key].length}${t(' actions',' 个动作')}</span></div>`:''}
  <strong>${r[lang]}</strong><em>${r.latin}</em>${models[r.key]?'':`<small>${t('Field notes','物种笔记')}</small>`}</a>`).join('')}</div>
  <p id="nothing" hidden>${t('No matching species. Try another name.','没有匹配的物种，试试其他名称。')}</p></section>
- <footer>${t('Some movements are matched to footage. Others are reconstructions reviewed against the animal’s anatomy and behaviour.','部分动作用实拍录像匹配，其余动作按物种习性制作并独立复核。个体比例、花纹和节奏可能与实拍有差异。')} <a href="${href(lang,'credits/')}">${t('Credits','来源说明')}</a></footer></main>
+ <footer>${row.photoOnly?t('Photographs were used to check body shape. The movements were independently reviewed without a matching video.','形体参考了实拍照片。动作经过独立复核，未与同机位录像逐帧匹配。'):t('Some movements are matched to footage. Others are reconstructions reviewed against the animal’s anatomy and behaviour.','部分动作用实拍录像匹配，其余动作按物种习性制作并独立复核。个体比例、花纹和节奏可能与实拍有差异。')} <a href="${href(lang,'credits/')}">${t('Credits','来源说明')}</a></footer></main>
  <dialog aria-labelledby="panel-title"><header><h2 id="panel-title"></h2>${button('close','M6 6l12 12M6 18L18 6',t('Close','关闭'))}</header><div id="panel"></div><p id="notice" role="status"></p></dialog></body></html>`
 }
 

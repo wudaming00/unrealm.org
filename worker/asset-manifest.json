@@ -132,9 +132,9 @@
       "sha256": "e645519962e1874c514550623ab91ccf107fcfe014be4e780669af54cfc7a113"
     },
     "/species/beetle-goliath/index.html": {
-      "asset": "/__unrealm_assets/bb978320b2eda98868661f1663b0a979f936ae7f87768c7492ddcf13a8d037e8.bin",
+      "asset": "/__unrealm_assets/ffe17f5837bb775aab72f6b2309903226f43bc20d8e05077c5b9df603827ab07.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "524b3718e7f5d831562e190d144cfce93801d4bc1456eaccc580b01e81f15fca"
+      "sha256": "5739014387d691a88f430e77708e438cd10faa61c7eb5cc4d3d629ac2b36cfd2"
     },
     "/species/beetle-sacredscarab/index.html": {
       "asset": "/__unrealm_assets/2dec8240179cf0245dca2654da6d5d467e145f631131d8c53f561a5fc2537fc8.bin",
@@ -602,9 +602,9 @@
       "sha256": "2127d70ecfd7f88cf8acb6967a5493ba28d57abf326e89971bce24e39ec14e6b"
     },
     "/zh/species/beetle-goliath/index.html": {
-      "asset": "/__unrealm_assets/2de7bda4efdc14086306cda48b4c932e04d94239fd3f620b96184063608fac4e.bin",
+      "asset": "/__unrealm_assets/f0b9c5445674e3912fdcb8939d13d30a8887b5a6536d55865c98e4179ae29a56.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "0a21d426f3cb91d952cf1c8c5d043af0e752a35e4f117c81bb71e461212314e7"
+      "sha256": "519197ed6dbdb1611505d2993d398487903d4c8314e6ddc795e72f2d19d4a7eb"
     },
     "/zh/species/beetle-sacredscarab/index.html": {
       "asset": "/__unrealm_assets/17a3c3eaac303ca184d37736864f1432b64998a91059c6c6f5e68bb026ace2ac.bin",
