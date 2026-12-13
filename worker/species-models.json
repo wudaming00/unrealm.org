@@ -187,5 +187,32 @@
     "size": 4591316,
     "encryptedHash": "a75df6366a752ad23ca0387c5fbbcab2f0ffefb891114e469c3a05d91d73b0dd",
     "trackHash": "c8b429f26331986400c4960ddd6bcc50aa96a8e2f4169095e9d0d3ddec66ea9f"
+  },
+  "Lynx_Eurasian": {
+    "key": "Lynx_Eurasian",
+    "name": "lynx-eurasian",
+    "version": 1,
+    "hash": "109e4715c4f6e71527d617fc5f91e8ca487882619b0343e75269808e40af1ec9",
+    "size": 4873312,
+    "encryptedHash": "04486ad74142b91b3e575ad89ce555f87eb569009778d6d3a8053111698a324e",
+    "trackHash": "d9b1a0a40377909c3d1e512b450948d7552b925d4f8362b23145a036b9b04fc8"
+  },
+  "Tuna_PacificBluefin": {
+    "key": "Tuna_PacificBluefin",
+    "name": "tuna-pacificbluefin",
+    "version": 2,
+    "hash": "ed83b5f1927b9dbe2a4ea33bdb94a91af7f4f46254f9b6319d9abc53f0b1abcb",
+    "size": 2349748,
+    "encryptedHash": "0577e35c5c5b54520f47166c5af1a45dc65bdc5aff77eae4fd66e42c7d8c2e3a",
+    "trackHash": "88da7631391e3cce966bd8fb229078662479188e5d3329d652f3909eed5106e3"
+  },
+  "Lion_African": {
+    "key": "Lion_African",
+    "name": "lion-african",
+    "version": 1,
+    "hash": "93fd8a36ba20a96c192871016a4d0c435f40566c27c73ac1e48f742258a759a7",
+    "size": 6649212,
+    "encryptedHash": "dcccef166c9b0a57641a4b3f537993d09f74c7e54cf40e876ea2f9a3c4ed86c2",
+    "trackHash": "f52357790e7a33092296e87aadb2e78c407d5b9c2c191059ea525e46e6902e6e"
   }
 }

@@ -398,5 +398,65 @@
     "ref": "https://jamesbeetlefarm.com/products/goliathus-goliatus-goliathus-goliatus",
     "seconds": 2.9333333633840084,
     "photoOnly": true
+  },
+  {
+    "key": "Lynx_Eurasian",
+    "slug": "lynx-eurasian",
+    "latin": "Lynx lynx",
+    "zh": "猞猁",
+    "en": "Eurasian lynx",
+    "group": "Mammal",
+    "tip": [
+      "Watch the ear tufts swivel as the lynx turns toward a sound.",
+      "留意猞猁循声转头时，左右耳簇怎样先后改变朝向。"
+    ],
+    "action": [
+      "alert rest",
+      "站立休息与缓慢呼吸"
+    ],
+    "link": "https://commons.wikimedia.org/wiki/File:Lynx_side.jpg",
+    "ref": "https://commons.wikimedia.org/wiki/File:Winter_im_Wildpark_Bad_Mergentheim,_Luchs.jpg",
+    "seconds": 3.5333333015441895,
+    "photoOnly": true
+  },
+  {
+    "key": "Tuna_PacificBluefin",
+    "slug": "tuna-pacificbluefin",
+    "latin": "Thunnus orientalis",
+    "zh": "太平洋蓝鳍金枪鱼",
+    "en": "Pacific bluefin tuna",
+    "group": "Fish",
+    "tip": [
+      "Watch the narrow tail stalk drive the crescent tail while the first dorsal fin folds down.",
+      "留意细尾柄如何带动月牙形尾鳍，第一背鳍又怎样在加速时贴向背部。"
+    ],
+    "action": [
+      "bluewater cruise",
+      "尾柄巡游"
+    ],
+    "link": "https://www.tokyo-zoo.net/kasai/encyclopedia/pacific-bluefin-tuna/index.html",
+    "ref": "https://phys.org/news/2017-01-substance-crude-oil-fish-hearts.html",
+    "seconds": 2.400000061839819,
+    "photoOnly": true
+  },
+  {
+    "key": "Lion_African",
+    "slug": "lion-african",
+    "latin": "Panthera leo",
+    "zh": "狮",
+    "en": "African lion",
+    "group": "Mammal",
+    "tip": [
+      "Watch how the mane covers the leading shoulder while the dark tail tuft traces the turn.",
+      "留意雄狮迈步时鬃毛如何掩住前送的肩部，以及转身时深色尾簇划出的弧线。"
+    ],
+    "action": [
+      "amble",
+      "巡视慢行"
+    ],
+    "link": "https://commons.wikimedia.org/wiki/File:Male_lion_walking.jpg",
+    "ref": "https://commons.wikimedia.org/wiki/File:Lion_in_Tanzania.jpg",
+    "seconds": 2.5000000782310963,
+    "photoOnly": true
   }
 ]

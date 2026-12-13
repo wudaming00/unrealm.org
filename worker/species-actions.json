@@ -1060,5 +1060,156 @@
       "label": "叉角侧摆护位",
       "kind": "species"
     }
+  ],
+  "Lynx_Eurasian": [
+    {
+      "key": "alert_rest",
+      "label": "站立休息与缓慢呼吸",
+      "kind": "base"
+    },
+    {
+      "key": "forest_walk",
+      "label": "林间四拍缓行",
+      "kind": "base"
+    },
+    {
+      "key": "spring_trot",
+      "label": "腾空对角快跑",
+      "kind": "base"
+    },
+    {
+      "key": "tear_and_chew",
+      "label": "俯身咬取与仰头咀嚼",
+      "kind": "base"
+    },
+    {
+      "key": "lap_water",
+      "label": "屈肘低头舔水",
+      "kind": "base"
+    },
+    {
+      "key": "forepaw_strike",
+      "label": "压肩突袭与前掌拍击",
+      "kind": "base"
+    },
+    {
+      "key": "side_bound",
+      "label": "收身侧后方跳避",
+      "kind": "base"
+    },
+    {
+      "key": "ear_triangulation",
+      "label": "转动耳簇循声探查",
+      "kind": "species"
+    },
+    {
+      "key": "snow_stalk",
+      "label": "伏身雪地高抬掌潜行",
+      "kind": "species"
+    },
+    {
+      "key": "territorial_call",
+      "label": "举颏张口领地呼叫",
+      "kind": "species"
+    }
+  ],
+  "Tuna_PacificBluefin": [
+    {
+      "key": "bluewater_cruise",
+      "label": "尾柄巡游",
+      "kind": "base"
+    },
+    {
+      "key": "coast",
+      "label": "展鳍缓滑",
+      "kind": "base"
+    },
+    {
+      "key": "drive",
+      "label": "收鳍加速",
+      "kind": "base"
+    },
+    {
+      "key": "engulf",
+      "label": "吞食与咽送",
+      "kind": "base"
+    },
+    {
+      "key": "flow",
+      "label": "张口迎流换鳃水",
+      "kind": "base"
+    },
+    {
+      "key": "intercept",
+      "label": "斜上截击",
+      "kind": "base"
+    },
+    {
+      "key": "slip",
+      "label": "折向急避",
+      "kind": "base"
+    },
+    {
+      "key": "sounding",
+      "label": "折鳍潜降",
+      "kind": "species"
+    },
+    {
+      "key": "shoal_bank",
+      "label": "侧倾绕群",
+      "kind": "species"
+    },
+    {
+      "key": "upwell",
+      "label": "深层上浮滑行",
+      "kind": "species"
+    }
+  ],
+  "Lion_African": [
+    {
+      "key": "amble",
+      "label": "巡视慢行",
+      "kind": "base"
+    },
+    {
+      "key": "lookout",
+      "label": "驻足环顾",
+      "kind": "base"
+    },
+    {
+      "key": "bound",
+      "label": "疾驰",
+      "kind": "base"
+    },
+    {
+      "key": "tear_and_chew",
+      "label": "咬住撕扯后咀嚼",
+      "kind": "base"
+    },
+    {
+      "key": "lap",
+      "label": "伏身舔水",
+      "kind": "base"
+    },
+    {
+      "key": "paw_strike",
+      "label": "前扑挥掌",
+      "kind": "base"
+    },
+    {
+      "key": "sidestep",
+      "label": "侧闪退避",
+      "kind": "base"
+    },
+    {
+      "key": "roar",
+      "label": "昂首长吼",
+      "kind": "species"
+    },
+    {
+      "key": "mane_shake",
+      "label": "甩头抖鬃",
+      "kind": "species"
+    }
   ]
 }
