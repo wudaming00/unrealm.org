@@ -1,3 +1,4 @@
+import {workshop,production} from './production'
 import {atlasResponse} from './atlas'
 import {community} from './community';
 import manifest from "./asset-manifest.json";
@@ -23,6 +24,10 @@ export default {
     }
     if(url.pathname.startsWith('/api/field/')){
       try{return await community(request,env)}catch{return Response.json({error:'unavailable'},{status:503,headers:{'Cache-Control':'no-store'}})}
+    }
+    if (url.pathname.startsWith('/api/studio/') || url.pathname.startsWith('/api/production/')){
+      try{return await (url.pathname.startsWith('/api/studio/')?workshop:production)(request,env)}
+      catch{return Response.json({error:'unavailable'},{status:503,headers:{'Cache-Control':'no-store'}})}
     }
     const specimen=/^\/specimens\/([a-z0-9-]+)\.glb$/.exec(url.pathname)
     if(specimen)return atlasResponse(request,env,specimen[1],files['/specimens/'+specimen[1]+'.atlas']?.asset)

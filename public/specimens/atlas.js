@@ -6,12 +6,12 @@ async function show(){
  const fallback=()=>{still.hidden=false;$('motion').disabled=true;note.textContent=t('Still image · 3D unavailable','当前设备仅显示静帧');play.disabled=seek.disabled=true}
  try{
   const motion=$('motion'),now=$('now')
-  const [{createViewer},tracks]=await Promise.all([import('/specimens/viewer.js?v=12'),fetch(stage.dataset.file.replace(/\.glb$/,'.motion.json')).then(r=>r.json())])
+  const [{createViewer},tracks]=await Promise.all([import('/specimens/viewer.js?v=13'),fetch(stage.dataset.file.replace(/\.glb$/,'.motion.json')).then(r=>r.json())])
   const program=Array.from(motion.options).slice(1)
   let order=[],cursor=0,auto=true
   function cue(play=true){
    const item=program[cursor]
-   now.textContent=(auto?(cursor+1)+' / '+program.length+'   ·   ':'')+item.textContent
+   now.textContent=(auto?(cursor+1)+' / '+program.length+'   ·   ':t('Loop','单段循环'))+(auto?item.textContent:'')
    view.select(order[cursor],play,auto)
   }
   function next(){
@@ -77,11 +77,12 @@ function auth(out=false,mode='me'){
  return a
 }
 function header(title){
+ leave()
  if(!dialog.open)dialog.showModal()
  panel.replaceChildren();$('panel-title').textContent=title;$('notice').textContent=''
  dialog.scrollTop=0
 }
-const title=t('My profile','个人中心'),revise=t('Suggest a change','提交修改建议'),add=t('Suggest a species','建议新增物种')
+const title=t('My profile','个人中心'),revise=t('Create a variant','创建修改版'),add=t('New model','新增模型')
 function nickname(res,mode){
  const {box,input}=field(t('Nickname','昵称'),32,res.me?.alias)
  panel.append(box,button(res.registered?t('Save nickname','保存昵称'):t('Create profile','创建个人资料'),async()=>{
@@ -130,25 +131,16 @@ async function open(mode){
   const r=await call('me')
   panel.replaceChildren()
   if(!r.signedIn){
-   panel.append(node('p',t('Sign in to suggest a species, propose a correction or see your contributions.','登录后可建议新增物种、提出修正，并查看自己的贡献。')),auth(false,mode))
+   panel.append(node('p',t('Sign in to create, preview and manage your private models.','登录后可以新增模型、制作修改版和管理个人资产。')),auth(false,mode))
    return
   }
   if(!r.registered){
-   panel.append(node('p',t('Choose a nickname. We store a site identifier, your nickname and suggestions. Only you and reviewers see your submissions.','请选择昵称。本站保存站内标识、昵称与建议，提交内容仅你和审核人员可见。')))
+   panel.append(node('p',t('Choose a nickname. We store a site identifier, your nickname and suggestions. Your private models are processed by our production service.','请选择昵称。本站保存站内标识、昵称和提交内容，由制作服务处理模型请求。')))
    nickname(r,mode);panel.append(auth(true));return
   }
   if(r.me.status==='limited')panel.append(node('p',errors.limited))
-  if(mode!=='me'&&r.me.status==='active'){
-   const current=$('main').dataset.species
-   const name=field(t('Species','物种'),80,mode==='revise'?current:'')
-   name.input.readOnly=mode==='revise'
-   const detail=field(t('Describe what to add or change and include a source if possible.','说明希望新增或修改的内容，欢迎附上参考来源。'),1000,'',true)
-   panel.append(name.box,detail.box,node('small',t('8–1000 characters. Suggestions are reviewed before changes are made.','8 至 1000 字。建议经审核后再由制作人员处理。')),node('br'),button(t('Send for review','提交审核'),async()=>{
-    await call('suggest',{kind:mode,subject:name.input.value,note:detail.input.value})
-    await open('me');$('notice').textContent=t('Your suggestion is in review.','已提交，等待审核。')
-   },'cta'),button(title,()=>open('me')))
-   return
-  }
+  if(mode!=='me'&&r.me.status==='active')return newDraft(mode)
+  await assets(r.me.status==='active')
   if(r.me.status==='active')nickname(r,'me')
   if(r.admin)panel.append(button(t('Review queue','建议审核'),()=>manage('queue')),button(t('Members','用户管理'),()=>manage('members')))
   panel.append(node('h3',t('Achievements','我的成就')),node('p',r.stats.total+t(' submitted · ',' 条建议 · ')+r.stats.accepted+t(' accepted',' 条采纳')))
@@ -167,8 +159,201 @@ async function open(mode){
   panel.append(code,auth(true))
  }catch(e){panel.replaceChildren();showError(e)}
 }
+let privateView,poll,epoch=0
+const leave=()=>{epoch++;clearTimeout(poll);privateView?.dispose();privateView=null}
+dialog.addEventListener('close',leave)
+const textureWarn=t('Use a clear PNG, JPEG or WebP, 32–4096 px per side. The converted PNG must be under 5 MB.','请使用每边 32–4096 像素的 PNG、JPEG 或 WebP，转为 PNG 后不超过 5 MB。')
+const alerts={brief:t('Check the form, action, body part and image permission.','请检查形态、动作、部位和贴图授权。'),texture:textureWarn,size:textureWarn,missing:t('This version is unavailable.','找不到这个版本。'),rights:t('Confirm permission to share the textured model.','请确认允许公开带贴图的模型。'),duplicate_or_limit:t('Duplicate, or reached 3 active / 10 daily requests.','已提交相同内容，或达到同时 3 个、每天 10 个的上限。')}
+async function studio(path,body){
+ const res=await fetch('/api/studio/'+path,{cache:'no-store',...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})})
+ const r=await res.json()
+ if(!res.ok)throw Error(alerts[r.error]||errors[r.error]||t('Please retry later.','请稍后再试。'))
+ return r
+}
+const labels={
+ task:{new:['New model','新增模型'],variant:['Life stage or form','增加形态'],surface:['Texture or colour','修改贴图或颜色'],shape:['Anatomy or proportions','修改结构或比例'],pose:['Add a pose','增加静态姿态'],motion:['Add an animation','增加连续动作'],correction:['Correct an issue','修正现有问题']},
+ stage:{unspecified:['Unspecified','不限定'],hatchling:['Newborn or hatchling','新生或初孵'],juvenile:['Juvenile','幼年'],adult:['Adult','成年'],senior:['Older adult','老年']},
+ sex:{any:['Unspecified','不限定'],female:['Female','雌性'],male:['Male','雄性']},
+ reason:{reference:['New observation','补充观察记录'],anatomy:['Anatomical accuracy','解剖或比例偏差'],colour:['Colour or pattern','颜色或花纹差异'],behaviour:['Behaviour or movement','行为或动作差异'],other:['Other','其他原因']},
+ region:{full:['Whole animal','全身'],head:['Head','头部'],body:['Body','躯干'],limbs:['Limbs','四肢'],wings:['Wings','翅膀'],tail:['Tail','尾部'],custom:['Another part','自定义部位']},
+ view:{side:['Side','侧面'],front:['Front','正面'],dorsal:['Top','背面俯视'],detail:['Detail','局部特写'],uv:['UV map','UV 展开图']}
+}
+function choices(name,options,selected){
+ const box=node('label',name),input=node('select')
+ for(const [key,ls] of Object.entries(options))input.add(new Option(t(...ls),key))
+ if(selected)input.value=selected
+ box.append(input);return {box,input}
+}
+function consent(words){
+ const box=node('label','','consent'),input=node('input');input.type='checkbox';box.append(input,document.createTextNode(words));return {box,input}
+}
+function newDraft(kind,parent){
+ const fresh=kind==='add'
+ header(fresh?add:revise)
+ const name=field(t('Species name','物种名称'),80,fresh?'':parent?.subject||$('main').dataset.species)
+ name.input.readOnly=!fresh
+ const tasks={...labels.task};delete tasks.new
+ const task=choices(t('What to change','修改类型'),fresh?{new:labels.task.new}:tasks,'shape')
+ if(fresh){task.input.value='new';task.box.hidden=true}
+ const stage=choices(t('Life stage','生长阶段'),labels.stage),sex=choices(t('Sex','性别'),labels.sex)
+ const form=field(t('Form, age or seasonal variation','具体形态、年龄或季节变化'),120)
+ form.input.placeholder=t('e.g. adult in breeding plumage','例如，3 岁、繁殖羽、冬毛')
+ const reason=choices(t('Reason','提交原因'),labels.reason)
+ const action=field(t('Requested pose or movement','姿态或动作要求'),140)
+ const body=field(t('Your observations and intended change · 8–1000 characters','观察依据、期望效果和保留内容 · 8–1000 字'),1000,'',true)
+ const region=choices(t('Target area','作用部位'),labels.region),part=field(t('Name the part','具体部位'),70)
+ const view=choices(t('Texture view','贴图角度'),labels.view)
+ const upload=node('label',t('Your texture · optional','使用自己的贴图 · 可选')),file=node('input')
+ file.type='file';file.accept='image/png,image/jpeg,image/webp';upload.append(file)
+ const consentImage=consent(t('I have the right to use this image and allow it to be processed for this model.','我有权使用这张图，并允许工坊为本模型处理它。'))
+ const thumb=node('img','','upload-preview'),controls=node('div'),info=node('small')
+ let texture,revision=0,invalidFile=false
+ const reset=(keep=false)=>{invalidFile=false;revision++;texture=null;thumb.removeAttribute('src');controls.hidden=true;consentImage.input.checked=false;info.textContent=textureWarn;if(keep!==true)file.value=''}
+ controls.append(thumb,button(t('Remove image','移除贴图'),reset),view.box,consentImage.box)
+ reset()
+ file.onchange=async()=>{
+  const img=file.files?.[0];$('notice').textContent='';reset(true);if(!img)return
+  const n=revision
+  try{
+   if(!['image/png','image/jpeg','image/webp'].includes(img.type)||img.size>16*1024*1024)throw Error()
+   const bmp=await createImageBitmap(img)
+   try{
+    if(n!==revision)return
+    const c=node('canvas');c.width=bmp.width;c.height=bmp.height
+    if(Math.min(c.width,c.height)<32||Math.max(c.width,c.height)>4096)throw Error()
+    c.getContext('2d').drawImage(bmp,0,0)
+    const uri=c.toDataURL('image/png')
+    if(uri.length>6990530||!uri.startsWith('data:image/png;base64,'))throw Error()
+    texture=uri.split(',')[1];thumb.src=uri;controls.hidden=false;info.textContent=c.width+' × '+c.height+' px · '+Math.ceil(texture.length*0.75/1024)+' KB'
+   }finally{bmp.close()}
+  }catch{if(n===revision){reset();invalidFile=true;controls.hidden=false;info.textContent=t('Image not attached. ','贴图未添加。')+textureWarn;showError(Error(info.textContent))}}
+ }
+ const update=()=>{
+  const a=task.input.value
+  part.box.hidden=region.input.value!=='custom'
+  action.box.hidden=!['new','motion','pose','correction'].includes(a)
+  action.input.placeholder=a==='pose'?t('e.g. raised forefoot, head turned','例如，抬起右前足，回头望向左侧'):t('e.g. lower head, drink, lift head','例如，低头、喝水、抬头')
+  body.input.placeholder=a==='surface'?t('Explain how to apply the texture and what to preserve','说明贴图的范围及哪些原有花纹需要保留'):t('Describe what you observed, any references and what you expect','例如，幼体腿部应更短，保留原有斑纹和走路动作。可附参考来源。')
+ }
+ task.input.onchange=region.input.onchange=update;update()
+ const pair=(a,b)=>{const row=node('div','','studio-pair');row.append(a,b);return row}
+ const save=button(t('Queue private model','生成到个人资产'),async()=>{
+  if(invalidFile||file.files?.length&&!texture)throw Error(textureWarn)
+  const details={task:task.input.value,stage:stage.input.value,sex:sex.input.value,form:form.input.value,reason:reason.input.value,action:action.box.hidden?'':action.input.value,region:region.input.value,regionLabel:part.box.hidden?'':part.input.value,view:view.input.value,rights:consentImage.input.checked}
+  if(texture&&!details.rights)throw Error(t('Confirm permission to use the image.','请先确认贴图使用授权。'))
+  if((details.task==='variant'&&!details.form.trim())||(['motion','pose'].includes(details.task)&&!details.action.trim())||(details.region==='custom'&&!details.regionLabel.trim()))throw Error(alerts.brief)
+  const requested=await studio('request',{kind,subject:name.input.value,note:body.input.value,details,texture,parent:parent?.id})
+  await open('me');if(panel.querySelector('[data-order="'+requested.id+'"]')?.dataset.state!=='queued')return;$('notice').textContent=t('Queued. It is safe to close this page.','已排队，可以离开页面。完成后会在个人资产中通知你。')
+ },'cta')
+ panel.append(node('p',t('Only you can open the result. Applying to the library is a separate step.','生成结果仅你可见。预览满意后，再决定是否申请入库。')))
+ if(parent)panel.append(node('small',t('Based on your version ','基于你的版本 ')+parent.display_hash.slice(0,10)))
+ panel.append(name.box,task.box,pair(stage.box,sex.box),form.box,reason.box,action.box,region.box,part.box,body.box,upload,info,controls,node('p',t('The encrypted image is processed by the production service. Do not include personal data.','贴图加密保存，供制作服务处理。请勿上传含个人信息的图片。')),save,button(title,()=>open('me')))
+}
+const statuses={queued:['Queued','排队中'],building:['In production','制作中'],private:['Ready for preview','等待你预览'],declined:['Not accepted','未通过'],appealed:['In human review','人工复核中'],accepted:['In the collection','已入库'],failed:['Generation failed','生成失败']}
+function describe(row){
+ const spec=JSON.parse(row.brief)
+ return [t(...labels.task[spec.task]),spec.stage!=='unspecified'&&t(...labels.stage[spec.stage]),spec.sex!=='any'&&t(...labels.sex[spec.sex]),spec.form,t(...labels.reason[spec.reason]),spec.action,spec.regionLabel||t(...labels.region[spec.region]),row.texture_hash&&t(...labels.view[spec.view]),row.texture_hash&&t('Custom texture','自带贴图')].filter(Boolean).join(' · ')
+}
+async function review(row,human=false){
+ header(row.subject)
+ const session=epoch
+ const back=human?appeals:()=>open('me')
+ const id=row.id,stage=node('div','','personal-model'),status=node('p',t('Loading 3D…','载入模型中…'))
+ stage.tabIndex=0
+ panel.append(button(human?t('Appeals','申诉列表'):title,back),stage,status)
+ try{
+  const [{createViewer},r]=await Promise.all([import('/specimens/viewer.js?v=13'),studio('tracks?id='+id)])
+  if(session!==epoch)return
+  const tracks=Object.fromEntries(r.tracks.map(a=>[a.key,a]))
+  const select=choices(t('Animation','动作'),{'*':['Play all','全部串播'],...Object.fromEntries(r.tracks.map(a=>[a.key,[a.key.replaceAll('_',' '),a.label]]))})
+  const play=button('',()=>view.toggle())
+  let i=0,order
+  function cue(){
+   const x=r.tracks[i]
+   status.textContent=(i+1)+' / '+order.length+' · '+(cn?x.label:x.key.replaceAll('_',' '))
+   view.select(order[i],true,select.input.value==='*')
+  }
+  const view=privateView=createViewer(stage,({playing})=>play.textContent=playing?t('Pause','暂停'):t('Play','播放'),()=>status.textContent=t('Preview unavailable','预览不可用'),tracks,()=>{i=(i+1)%order.length;cue()})
+  const clips=await view.load('/api/studio/model?id='+id,id,()=>{})
+  if(!clips||session!==epoch)return
+  order=r.tracks.map(x=>clips.findIndex(c=>c.name===x.key))
+  select.input.onchange=()=>{i=Math.max(0,select.input.selectedIndex-1);cue()};cue()
+  panel.append(select.box,play,button(t('Reset view','视角复位'),()=>view.reset()),node('p',describe(row)),node('p',row.note),node('small',t('Version ','版本 ')+r.hash.slice(0,10)))
+  if(row.decision)panel.append(node('p',row.decision))
+  if(human){
+   panel.append(node('h3',t('Appeal','申诉内容')),node('p',row.appeal))
+   const feedback=field(t('Explain your decision · 5–300 characters','复核理由 · 5–300 字'),300,'',true)
+   panel.append(feedback.box)
+   for(const action of ['accept','reject'])panel.append(button(action==='accept'?t('Accept into library','通过并入库'):t('Uphold rejection','维持驳回'),async()=>{
+    await studio('decide',{id,action,reason:feedback.input.value});await appeals()
+   }))
+   return
+  }
+  panel.append(node('br'),button(t('Create another version','基于此版本修改'),()=>newDraft('revise',row)))
+  if(row.state==='private'){
+   const agreement=consent(t('I authorize inclusion in the collection and public display of this version, including its textures.','我确认有权将此版本及所含贴图纳入资产库并公开展示。'))
+   panel.append(node('p',t('Apply only after you have reviewed the form and animations. Originals and notes remain private.','请先检查形体和动作。申请后会自动审核，上传原图和说明不会公开。')),agreement.box,button(t('Apply to library','申请入库'),async()=>{
+    if(!agreement.input.checked)throw Error(alerts.rights)
+    const result=await studio('submit',{id,hash:r.hash,allowTexture:true})
+    await open('me');$('notice').textContent=result.decision
+   },'cta'))
+  }else if(row.state==='declined'&&!row.appeal){
+   const appeal=field(t('Why should a person reconsider? · 8–600 characters','请说明申诉依据 · 8–600 字'),600,'',true)
+   panel.append(appeal.box,node('p',t('The reviewer will see your version and notes.','人工复核人员可以查看此版本和说明。')),button(t('Request human review','申请人工复核'),async()=>{await studio('appeal',{id,reason:appeal.input.value});await open('me')}))
+  }
+  if(!row.seen)await studio('read',{id})
+ }catch(e){if(epoch===session)status.textContent=t('Preview unavailable. Please try again.','预览暂不可用，请稍后再试。')}
+}
+async function appeals(){
+ header(t('Appeals','模型申诉'))
+ const inbox=await studio('appeals')
+ panel.append(button(title,()=>open('me')))
+ if(!inbox.items.length)panel.append(node('p',t('No appeals.','暂无申诉。')))
+ for(const item of inbox.items){
+  const card=node('article')
+  card.append(node('h3',item.subject),node('p',item.appeal),button(t('Review','查看模型并复核'),()=>review(item,true)))
+  panel.append(card)
+ }
+}
+async function assets(active){
+ const container=node('section','','my-assets'),session=epoch
+ panel.append(container)
+ async function refresh(){
+  clearTimeout(poll)
+  if(session!==epoch)return
+  const data=await studio('mine')
+  if(session!==epoch)return
+  const {items,stats,admin}=data
+  container.replaceChildren(node('h3',t('My models','个人资产')),node('small',items.length+t(' versions · ',' 个版本 · ')+stats.n+t(' accepted',' 已入库')),node('br'))
+  if(active)container.append(button(add,()=>newDraft('add'),'cta'))
+  container.append(button(t('Refresh','刷新'),refresh))
+  if(admin&&active)container.append(button(t('Review appeals','处理申诉'),appeals))
+  $('account').classList.toggle('has-news',items.some(x=>!x.seen&&!['queued','building'].includes(x.state)))
+  if(!items.length)container.append(node('p',t('Your model requests and results appear here.','在图鉴中创建修改版，或从这里新增物种。生成进度和结果会显示在这里。')))
+  const waiting=items.some(a=>['queued','building','appealed'].includes(a.state))
+  if(waiting)container.append(node('p',t('Checks for updates every 20 seconds. You can return later.','每 20 秒自动刷新，也可以稍后回来查看。')))
+  for(const row of items){
+   const item=node('article'),unread=!row.seen&&!['queued','building'].includes(row.state)
+   item.dataset.order=row.id;item.dataset.state=row.state
+   item.append(node('small',new Date(row.updated).toLocaleString(cn?'zh-CN':'en-US')+' · '+(row.display_hash||row.id).slice(0,8)),node('h3',row.subject),node('strong',(unread?'● ':'')+t(...statuses[row.state]),'job-state'),node('p',describe(row)))
+   const desc=node('details');desc.append(node('summary',t('Request details','查看提交说明')),node('p',row.note));item.append(desc)
+   if(row.decision)item.append(node('p',row.decision))
+   if(row.display_hash)item.append(button(row.state==='declined'&&!row.appeal?t('Preview and appeal','预览与申诉'):t('Review model','查看模型与动作'),()=>review(row),'cta'))
+   if(unread)item.append(button(t('Mark read','标为已读'),async()=>{await studio('read',{id:row.id});await refresh()}))
+   container.append(item)
+  }
+  const awards=node('div','','award')
+  for(const [n,label,earned] of [[t('Maker','创作者'),t('First private model','完成首个个人模型'),items.some(x=>x.display_hash)],[t('Contributor','共建者'),t('First model accepted','首个模型入库'),stats.n>=1],[t('Explorer','多样性探索者'),t('3 species accepted','3 个物种入库'),stats.species>=3],[t('Curator','收藏家'),t('10 accepted versions','10 个版本入库'),stats.n>=10]]){
+   const card=node('div','',earned?'earned':'');card.append(node('strong',n),node('small',label),node('small',earned?t('Earned','已获得'):t('Locked','未获得')));awards.append(card)
+  }
+  container.append(node('h3',t('Model badges','模型徽章')),awards)
+  if(waiting)poll=setTimeout(()=>refresh().catch(showError),20000)
+ }
+ await refresh()
+}
 $('close').onclick=()=>dialog.close()
 $('account').onclick=()=>open('me');$('new').onclick=()=>open('add');$('revise').onclick=()=>open('revise')
 const mode=new URLSearchParams(location.search).get('panel')
 if(['me','add','revise'].includes(mode))open(mode)
+if(!mode)call('me').then(async me=>{if(me.registered){const {items}=await studio('mine');$('account').classList.toggle('has-news',items.some(x=>!x.seen&&!['queued','building'].includes(x.state)))}}).catch(()=>{})
 

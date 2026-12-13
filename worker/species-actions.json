@@ -322,5 +322,166 @@
       "label": "梳羽",
       "kind": "species"
     }
+  ],
+  "Flamingo_Greater": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "walk",
+      "label": "行走",
+      "kind": "base"
+    },
+    {
+      "key": "fly",
+      "label": "飞行",
+      "kind": "base"
+    },
+    {
+      "key": "filter",
+      "label": "滤食",
+      "kind": "base"
+    },
+    {
+      "key": "drink",
+      "label": "饮水",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "驱赶啄击",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "foraging_lift",
+      "label": "觅食抬头",
+      "kind": "species"
+    },
+    {
+      "key": "takeoff",
+      "label": "起飞",
+      "kind": "species"
+    },
+    {
+      "key": "land",
+      "label": "落地",
+      "kind": "species"
+    },
+    {
+      "key": "rest_leg",
+      "label": "单腿休息",
+      "kind": "species"
+    }
+  ],
+  "Frog_AmericanBull": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "crawl",
+      "label": "爬行",
+      "kind": "base"
+    },
+    {
+      "key": "jump",
+      "label": "跳跃",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "water",
+      "label": "补水机制",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "捕食扑击",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "launch",
+      "label": "蹬地起跳",
+      "kind": "species"
+    },
+    {
+      "key": "swim",
+      "label": "游泳",
+      "kind": "species"
+    },
+    {
+      "key": "throat",
+      "label": "咽部起伏",
+      "kind": "species"
+    }
+  ],
+  "Crocodile_Saltwater": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "walk",
+      "label": "行走",
+      "kind": "base"
+    },
+    {
+      "key": "surge",
+      "label": "快速移动",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "drink",
+      "label": "饮水",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "突袭咬合",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "breach",
+      "label": "跃出咬饵",
+      "kind": "species"
+    },
+    {
+      "key": "swim",
+      "label": "游泳",
+      "kind": "species"
+    },
+    {
+      "key": "dive",
+      "label": "下潜",
+      "kind": "species"
+    }
   ]
 }

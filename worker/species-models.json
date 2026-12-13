@@ -61,5 +61,32 @@
     "size": 4545996,
     "encryptedHash": "ddcc9c101db8e51d5a2aa2228a30dafb9883859afdb464ffdaebe86fe68f4bc8",
     "trackHash": "436ef1e990c01b1e76397a34e958efb14b65d5cf6541959f021c97febdfc3da5"
+  },
+  "Flamingo_Greater": {
+    "key": "Flamingo_Greater",
+    "name": "flamingo-greater",
+    "version": 6,
+    "hash": "3190e626cabbc5e3dce5d388a0595735ebcb10f5a9d6170a26e6eb518159d357",
+    "size": 3580384,
+    "encryptedHash": "e707d3d80a3d5a923b53d3228e424234adf6ffa562a30cf7210ef1327e0c291a",
+    "trackHash": "905975c7bef813fcf5a041393118ac454238c7bbd43129a0830b941a1b023796"
+  },
+  "Frog_AmericanBull": {
+    "key": "Frog_AmericanBull",
+    "name": "frog-americanbull",
+    "version": 5,
+    "hash": "3109f0d4cb8f9a7d145d77bf1aa3c1f2ab91ec91408520819b4f057ab795a255",
+    "size": 3202536,
+    "encryptedHash": "660f0645fc1efd124d1980125a6cb87f87817323b54648522f9171c157ee5421",
+    "trackHash": "e3f50934103eaa1e5fa3a67fb51c565cffca21682330b78290d93dab794609a4"
+  },
+  "Crocodile_Saltwater": {
+    "key": "Crocodile_Saltwater",
+    "name": "crocodile-saltwater",
+    "version": 4,
+    "hash": "747bd7158b38f60d3cfccd2758b83f0e31f0b8257ed316c469a3edc43ed88376",
+    "size": 3931804,
+    "encryptedHash": "54eb1e0019505394f9db35fecf61215690d876e40babc69c88129b7a01044991",
+    "trackHash": "207f3497b74b283ce2f7bc07544949b9370073309227f5e93f05824ea98edb5c"
   }
 }

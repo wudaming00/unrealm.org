@@ -13,3 +13,14 @@ Bilingual editorial site for an independent real-world exploration project. The 
 Media boundaries are part of the content: actual in-engine captures, an in-engine ocean development study, and a separate offline purple urchin exterior asset study. The site does not claim a finished product, live weather, surveyed ecology or global coverage.
 
 The public origin is configured at the top of `build.mjs`. `https://unrealm.org` is the verified public origin; its existing Sites binding and TLS certificate are active. Keep the same Site identity when publishing updates.
+
+## Member studio
+
+Run `node scripts/test-studio.mjs` under Node 22.22.2 or later. The test uses ephemeral keys, SQLite and an in-memory object store. Deploy schema migrations in order from `drizzle`. Supply the site's DB and BUCKET bindings and server secrets using the hosting environment. A local checkout does not contain customer submissions, signing credentials or production decryption keys.
+
+The authenticated studio accepts a new animal or a revision of an existing version. The brief records the life stage, sex, form, reason, anatomy, requested pose or animation, and optional user texture. An image is converted to PNG in the browser and wrapped with a fresh key before object storage. Each user may queue three active jobs and ten requests per day. A separately operated production service signs its requests. Requests are asynchronous and depend on worker availability.
+
+Owners preview the private result and decide whether to apply. The service checks the exact submitted version and the associated production assessment. Accepted versions and their event are recorded together in the library. A rejected submission may be referred to a different human reviewer. A collection entry does not automatically change these published pages. The public site is built from reviewed derivatives only. A browser receiving a display asset can retain a copy.
+
+For a release, commit the source and encrypted display artifacts to the public repository, run the verification workflow, then package the matching commit with the Sites build helper. Keep all keys, customer orders, source models and production workspaces outside the checkout.
+

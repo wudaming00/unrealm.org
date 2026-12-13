@@ -62,7 +62,7 @@ export function createViewer(host,changed,lost,tracks,advance){
  }
  function repaint(){dirty=true;wake()}
  orbit.addEventListener('change',repaint)
- document.addEventListener('visibilitychange',()=>{last=performance.now();wake()})
+ const visible=()=>{last=performance.now();wake()};document.addEventListener('visibilitychange',visible)
  function resize(){
   const w=host.clientWidth,h=host.clientHeight
   if(!w||!h)return
@@ -70,7 +70,7 @@ export function createViewer(host,changed,lost,tracks,advance){
   cam.left=-(cam.right=height*w/h/2);cam.bottom=-(cam.top=height/2)
   cam.updateProjectionMatrix();renderer.setSize(w,h,false);repaint()
  }
- new ResizeObserver(resize).observe(host)
+ const observer=new ResizeObserver(resize);observer.observe(host)
  function reset(){
   orbit.reset();cam.position.copy(rest);cam.zoom=1
   orbit.update();resize()
@@ -163,6 +163,6 @@ export function createViewer(host,changed,lost,tracks,advance){
   e.preventDefault();s.phi=T.MathUtils.clamp(s.phi,.01,Math.PI-.01)
   cam.position.setFromSpherical(s).add(orbit.target);orbit.update()
  })
- return {clear,load,select,toggle,seek,reset,zoom,test:()=>select(current,true,true)}
+ function dispose(){clear();observer.disconnect();document.removeEventListener("visibilitychange",visible);orbit.dispose();scene.environment?.dispose();renderer.dispose();canvas.remove()}
+ return {dispose,clear,load,select,toggle,seek,reset,zoom,test:()=>select(current,true,true)}
 }
-

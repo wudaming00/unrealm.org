@@ -131,5 +131,62 @@
     "link": "https://en.wikipedia.org/wiki/Common_ostrich",
     "ref": "https://commons.wikimedia.org/wiki/File:Common_Ostriches_(Struthio_camelus).webm",
     "seconds": 2.2
+  },
+  {
+    "key": "Flamingo_Greater",
+    "slug": "flamingo-greater",
+    "latin": "Phoenicopterus roseus",
+    "zh": "大红鹳",
+    "en": "Greater flamingo",
+    "group": "Bird",
+    "action": [
+      "Feeding and lifting the head",
+      "觅食抬头"
+    ],
+    "tip": [
+      "Trace the curve of the neck from the shoulders to the downturned tip of the bill as the head rises.",
+      "抬头时，从肩部沿着弯曲的颈部一直看到向下弯折的喙尖。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Greater_flamingo",
+    "ref": "https://commons.wikimedia.org/wiki/File:Phoenicopterus_roseus_feeding.ogv",
+    "seconds": 1.8
+  },
+  {
+    "key": "Frog_AmericanBull",
+    "slug": "frog-americanbull",
+    "latin": "Lithobates catesbeianus",
+    "zh": "美洲牛蛙",
+    "en": "American bullfrog",
+    "group": "Amphibian",
+    "action": [
+      "Takeoff",
+      "蹬地起跳"
+    ],
+    "tip": [
+      "The hind legs unfold from a deep crouch. Follow the ankle and toe tips through takeoff.",
+      "观察后肢从深屈到伸展的过程，尤其是离地瞬间的踝部和趾尖。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/American_bullfrog",
+    "ref": "https://commons.wikimedia.org/wiki/File:Frog1001.webm",
+    "seconds": 1.42
+  },
+  {
+    "key": "Crocodile_Saltwater",
+    "slug": "crocodile-saltwater",
+    "latin": "Crocodylus porosus",
+    "zh": "湾鳄",
+    "en": "Saltwater crocodile",
+    "group": "Reptile",
+    "action": [
+      "Upward lunge",
+      "跃出水面张口咬饵"
+    ],
+    "tip": [
+      "Follow the upper and lower jaws separately as the snout breaks the surface.",
+      "吻端跃出水面时，分别观察上颌与下颌的运动路径。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Saltwater_crocodile",
+    "ref": "https://commons.wikimedia.org/wiki/File:Jumping_crocodile_adelaide_river_australia.ogv",
+    "seconds": 1.5
   }
 ]

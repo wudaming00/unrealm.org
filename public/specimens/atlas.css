@@ -47,4 +47,14 @@
 .atlas #play{min-height:36px;min-width:36px;width:36px;padding:0}
 @media(max-width:700px){.atlas .stage{min-height:clamp(390px,98vw,510px)}.picker>label{display:none}.animation-controls{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));padding:8px 10px 6px}.select-motion{max-width:56%}#now{max-width:50%;font-size:.875rem}.select-motion select{font-size:.89rem}.atlas #loading{bottom:105px}.atlas #model,.atlas #still{inset:53px 2% 128px;width:96%;height:calc(100% - 181px)}.atlas .stage:after{bottom:126px}}
 @media(max-height:430px) and (orientation:landscape){.atlas .stage.large #loading,.atlas .stage.large .picker>label{display:none}.stage.large .animation-controls{display:flex;align-items:center;gap:14px;bottom:5px;padding:4px 10px}.stage.large .transport{flex:1;padding:0}.atlas .stage.large #model,.atlas .stage.large #still{height:calc(100% - 110px);bottom:55px}.stage.large:after{bottom:52px}}
+.atlas dialog [hidden]{display:none!important}.atlas dialog select{width:100%;font:inherit;background:#08191f;color:#e4f2f5;border:1px solid #526872;padding:12px;border-radius:8px;margin:8px 0;display:block}
+.studio-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.atlas dialog .consent{display:flex;align-items:flex-start;gap:10px;line-height:1.5;margin-bottom:14px}
+.atlas dialog .consent input{width:20px;height:20px;margin:2px 0;accent-color:#b8efcf;flex-shrink:0}
+.upload-preview{margin-top:12px;max-width:100%;max-height:180px;border-radius:10px;display:block}
+.personal-model{height:clamp(230px,38vh,400px);background:radial-gradient(ellipse at center,#426270,#0a1c24);border-radius:14px;overflow:hidden;position:relative;touch-action:none}
+.personal-model canvas{display:block;width:100%;height:100%}
+.my-assets{padding-bottom:20px;border-bottom:1px solid #3d555e;overflow-wrap:anywhere}.my-assets article{margin:12px 0}.job-state{color:var(--accent)}.my-assets details{margin:10px 0}
+
+#account.has-news::after{content:"";background:#ccff63;display:inline-block;width:9px;height:9px;box-shadow:0 0 0 2px #12242e;border-radius:50%}.atlas dialog #notice:not(:empty){position:sticky;bottom:-1px;line-height:1.4;padding:10px 0;border-top:1px solid #405762}.atlas dialog #panel{padding-bottom:16px}
 
