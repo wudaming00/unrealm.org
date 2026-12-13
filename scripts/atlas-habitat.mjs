@@ -327,6 +327,16 @@ export function makeFood(kind){
   const rng=seed(42)
   for(let i=0;i<10;i++)ell(g,i%3?0xe8d99f:0xf7aa67,rng()*.1-.05,rng()*.076-.038,rng()*.06-.03,.008,.009,.006)
  }
+ if(kind==='copepod'){
+  ell(g,0xffb279,0,0,0,.016,.009,.008)
+  ell(g,0x472b23,.011,.004,0,.003,.003,.006)
+  for(let i=0;i<4;i++)ell(g,0xec905c,-.016-.005*i,.001*i,0,.004,.005-.0008*i,.004)
+  for(const s of [-1,1]){
+   ell(g,0xffdb95,-.037,.004+.003*s,0,.008,.0017,.002).rotation.z=-s*.36
+   const arc=new T.QuadraticBezierCurve3(new V(.009,.003,0),new V(.029,.019*s,.004),new V(-.015,.036*s,.007))
+   put(g,new T.TubeGeometry(arc,9,.0012,5,false),mat(0xffdb95))
+  }
+ }
  if(kind==='detritus'){
   const o=seedBall();o.scale.setScalar(.27);o.position.y=.044;g.add(o)
  }
@@ -348,7 +358,9 @@ export function makeFood(kind){
 }
 export function diet(id,mode){
  if(id==='Aardvark')return 'termites'
- if(id==='Antelope_Nyala')return 'shrub'
+ if(id==='Antelope_Nyala'||id==='Antelope_Springbok')return 'shrub'
+ if(id==='Babirusa_NorthSulawesi')return 'fruit'
+ if(id==='Bannerfish_Schooling')return 'plankton'
  if(/Butterfly|Hummingbird/.test(id))return 'flower'
  if(/Anemone|Sunfish|Jelly|Flamingo|Ray$/.test(id))return 'plankton'
  if(/Manatee|Giraffe|Gorilla|MalaysianLeaf|Hawksbill/.test(id))return 'branch'
@@ -384,19 +396,21 @@ function makeShadow(){
 }
 
 // Interactive habitat objects tied to a movement rather than attached to the camera.
-function browseTree(){
+function browseTree(overhang=false){
  const tree=new T.Group(),rng=seed(13),wood=mat(0x624829,{flatShading:true})
  function limb(a,b,r,R){
   const v=b.clone().sub(a),o=put(tree,new T.CylinderGeometry(R,r,v.length(),7),wood)
   o.quaternion.setFromUnitVectors(new V(0,1,0),v.normalize())
   o.position.copy(a).lerp(b,.5);o.castShadow=true
  }
- const fork=new V(-.14,-.19,-.019)
- limb(new V(-.126,-1.06,-.052),fork,.031,.014)
+ const fork=overhang?new V(-.307,-.19,-.09):new V(-.14,-.19,-.019)
+ const foot=overhang?new V(-.32,-1,-.10):new V(-.126,-1.06,-.052)
+ limb(foot,fork,.031,.014)
  const fragments=[],colors=[],c=new T.Color()
  for(let i=0;i<13;i++){
   const end=new V(i===0?0:-.30+rng()*.265,rng()*.075-.05,rng()*.2-.1)
   if(i===0)end.set(0,0,0)
+  else if(overhang){end.x-=.062;end.z-=.055}
   const joint=end.clone().lerp(fork,.46);joint.y+=.063
   limb(fork,joint,.009,.006);limb(joint,end,.006,.002)
   for(let j=0;j<55;j++){
@@ -462,7 +476,13 @@ function bubbles(){
 export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,release,repaint,interact}){
  const mode=habitat(id,group),aquatic=submerged(mode),fallback=locate(root)
  let joints=fallback,contact=null
- const floor=new T.Group(),space=new T.Group(),shadow=makeShadow(),pool=pond(),kind=diet(id,mode),food=makeFood(kind)
+ const floor=new T.Group(),space=new T.Group(),shadow=makeShadow(),pool=pond()
+ const dietKind=diet(id,mode),meal=makeFood(dietKind)
+ const highBrowse=program.high_browse?browseTree(true):null
+ if(highBrowse){space.add(highBrowse);highBrowse.visible=false}
+ const prey=program.prey_lunge&&dietKind==='plankton'?makeFood('copepod'):null
+ if(prey){space.add(prey);prey.visible=false}
+ let kind=dietKind,food=meal
  const receiver=put(floor,new T.PlaneGeometry(4,4),new T.ShadowMaterial({opacity:.3,transparent:true,depthWrite:false}))
  receiver.receiveShadow=true;receiver.rotation.x=-Math.PI/2
  const leaf=makeFood('grass'),rays=new T.Raycaster()
@@ -489,7 +509,10 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  let clip='',flowX=0,flowZ=0
  let enabled=false,atSea=aquatic,activeMode=mode,slot='',dist=1,start=.32,level=0,initial=true,ratio=1
  const elephant=/Elephant/.test(id),high=/Gorilla|Giraffe/.test(id)
- const groundedMeal=kind==='termites'||kind==='shrub'||id==='Antelope_Sable'
+ const lip=root.getObjectByName('muzzle')
+ const groundedMeal=!aquatic&&(!!lip||kind==='termites'||kind==='shrub'||id==='Antelope_Sable')
+ const floatingMeal=aquatic&&lip&&kind==='plankton'
+ if(groundedMeal&&kind==='fruit')food.traverse(o=>{if(o.isMesh)o.castShadow=true})
  const origin=new V()
  function configureShadow(){
   const use=enabled&&!atSea
@@ -546,6 +569,14 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  }
  function setTrack(name,w,pose){
   dist=w;clip=name;slot=program[name]||'special'
+  // A high-reaching display has a different food source from the
+  // ground-feeding clip. Sample the highest lip position for its leaves.
+  const reaching=highBrowse&&name==='high_browse'
+  const hunting=prey&&name==='prey_lunge'
+  food.visible=false
+  kind=reaching?'canopy':hunting?'copepod':dietKind
+  food=reaching?highBrowse:hunting?prey:meal
+  if(reaching||hunting)slot='food'
   if(kind==='flower'&&name==='flower')slot='food'
   if(id==='Crocodile_Saltwater'&&name==='breach')slot='food'
   if(name==='peek'&&/Viper/.test(id))slot='water'
@@ -574,9 +605,8 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   if(!enabled||!['food','water'].includes(slot))return
   // Prefer the rig's explicit lip / tongue landmark over an estimated
   // silhouette, especially when the animal also has a moving jaw.
-  if(groundedMeal){
-   const mark=id==='Aardvark'?(slot==='food'?'tongue_tip':'nose_disc'):'muzzle'
-   contact=root.getObjectByName(mark)
+  if(groundedMeal||floatingMeal){
+   contact=id==='Aardvark'?root.getObjectByName(slot==='food'?'tongue_tip':'nose_disc'):lip
    joints=contact?[contact]:fallback
   }
   if(!calibrated.has(name)){
@@ -585,10 +615,12 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
    let best=Infinity,at=.32,chosen,off,center
    const fixed=atSea||high&&slot==='food'||id==='Penguin_African'&&slot==='food'
    try{
-    for(const t of fixed?[.32]:[.12,.2,.28,.34,.4,.48,.55,.62,.7,.78]){
+    const fixedFrame=hunting?.5:name==='plankton_snap'?.456:.32
+    const samples=reaching?[.4,.43,.453,.48,.50,.54,.59]:[.12,.2,.28,.34,.4,.48,.55,.62,.7,.78]
+    for(const t of fixed?[fixedFrame]:samples){
      pose(t)
      const q=sample(),z=q.y-root.position.y/w
-     const cost=z+Math.abs(t-.37)*.02
+     const cost=(reaching?-z:z)+Math.abs(t-(reaching?.453:.37))*.02
      if(cost<best){
       best=cost;chosen=q;at=t;off=q.clone().sub(joint())
       center=root.position.clone().divideScalar(w)
@@ -600,7 +632,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   const c=calibrated.get(name)
   start=c.at;pin.copy(c.chosen);aim.copy(c.off);origin.copy(c.center)
   heading.copy(pin)
-  if(groundedMeal)heading.sub(origin)
+  if(groundedMeal||floatingMeal)heading.sub(origin)
   heading.y=0;heading.normalize()
  }
  function joint(){
@@ -688,6 +720,36 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   const pickup=ease(start-.06,start+.08,t)
   const base=pin.clone()
   let scale=1
+  if(kind==='canopy'){
+   food.position.copy(pin)
+   food.position.x-=.012
+   food.position.y+=.011
+   food.scale.set(1,Math.max(.04,food.position.y-y),1)
+   return
+  }
+  if(floatingMeal){
+   // The mouth landmark on this fish is just above the opening.
+   const pull=ease(start-.14,start,t),chase=kind==='copepod'
+   food.position.copy(base).sub(origin).addScaledVector(root.position,1/dist)
+   food.position.addScaledVector(heading,chase?-.073+.17*t:.046).lerp(touch,pull)
+   food.position.y+=(chase?.024:.013)*Math.sin(t*tau*(chase?4:2))*(1-pull)
+   if(id==='Bannerfish_Schooling')food.position.y-=.0012/dist
+   food.rotation.y=chase?Math.atan2(-heading.z,heading.x):t*1.8
+   if(chase)food.rotation.z=.34*Math.sin(t*tau*6)
+   food.scale.setScalar(Math.max(.0001,1-ease(start-.055,start+.045,t)))
+   return
+  }
+  if(groundedMeal&&kind==='fruit'){
+   // Keep the fruit on the forest floor until the lip reaches it.
+   const radius=clamp((pin.y-y)*.58,.009,.041)
+   const bite=ease(start-.025,start+.043,t)
+   const size=radius*(1-ease(start,start+.047,t))
+   food.position.copy(base).setY(y+radius).addScaledVector(heading,-radius*.35)
+   food.position.lerp(touch,bite)
+   food.position.y-=.039*size/.049
+   food.scale.setScalar(Math.max(.0001,size/.049))
+   return
+  }
   if(kind==='termites'||kind==='shrub'){
    food.position.copy(pin).setY(y)
    food.rotation.y=Math.atan2(heading.x,heading.z)

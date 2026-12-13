@@ -39,12 +39,18 @@ const {frameSeconds}=await import('./atlas-viewer.mjs')
 for(const [key,mode,meal] of [
  ['Aardvark','plains','termites'],
  ['Antelope_Nyala','woods','shrub'],
- ['Antelope_Sable','plains','grass']
+ ['Antelope_Sable','plains','grass'],
+ ['Antelope_Springbok','plains','shrub'],
+ ['Babirusa_NorthSulawesi','woods','fruit'],
+ ['Bannerfish_Schooling','reef','plankton']
 ]){
- assert.equal(habitat(key,'Mammal'),mode,key+' habitat')
+ assert.equal(habitat(key,mode==='reef'?'Fish':'Mammal'),mode,key+' habitat')
  assert.equal(diet(key,mode),meal,key+' diet')
  const prop=makeFood(meal),bounds=new Box3().setFromObject(prop,true)
- assert.ok(!bounds.isEmpty()&&bounds.max.y>.04&&Math.abs(bounds.min.y)<.01,key+' grounded food')
+ assert.ok(!bounds.isEmpty(),key+' missing food')
+ if(meal==='plankton')assert.ok(bounds.max.y>0&&bounds.min.y<0,key+' drifting plankton')
+ else if(meal==='fruit')assert.ok(bounds.min.y<0&&bounds.max.y>.08,key+' fruit centre and leaf')
+ else assert.ok(bounds.max.y>.04&&Math.abs(bounds.min.y)<.01,key+' grounded food')
  if(meal==='termites')assert.ok(prop.userData.workers.children.length>0)
  prop.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})
 }

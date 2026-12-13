@@ -322,5 +322,32 @@
     "size": 4655584,
     "encryptedHash": "94c74fa5a6ed48572ad42bacd54d54488759c18726faa49665997bc5eafe7ed4",
     "trackHash": "30236ab8020f2308eb6488c16c1c0a0f52194292ec16086b9f3a79498b32fc64"
+  },
+  "Antelope_Springbok": {
+    "key": "Antelope_Springbok",
+    "name": "antelope-springbok",
+    "version": 1,
+    "hash": "078bc66a5c53f9a15a48ecd27f76a1fcd2af353e061fe434e93702f209d5181f",
+    "size": 5256004,
+    "encryptedHash": "a05830e27f7c02ff319aca5a1e7035d091c59a370d09138b8a7c8e89315f69d2",
+    "trackHash": "555bfe763ae1081b9d0fcf5f19d4ee98ed4c07db3495ef6cecd3ba868b631f8d"
+  },
+  "Babirusa_NorthSulawesi": {
+    "key": "Babirusa_NorthSulawesi",
+    "name": "babirusa-northsulawesi",
+    "version": 1,
+    "hash": "70046f98f473a4c68240b0246a7055e6f4d2267ab268ff1aab152a07482c4429",
+    "size": 6261540,
+    "encryptedHash": "63002dc625679950dfdfafad4f7ba40b4d79ff54177a2289809943ba22a80828",
+    "trackHash": "821be69e7f298213c532398a55ccf2d3b995be4881d453a53ce5d20fc8724ba9"
+  },
+  "Bannerfish_Schooling": {
+    "key": "Bannerfish_Schooling",
+    "name": "bannerfish-schooling",
+    "version": 1,
+    "hash": "03cfa846c8745b3a51c950102cf15b6ce12ed2d355226121405a1f053abd9c70",
+    "size": 3483492,
+    "encryptedHash": "80d474e6358601fe90cb6a39cc91b242a7f87359032358e55ec89077982db65d",
+    "trackHash": "e5e7ffa768aae09419c1ec0f575b2bfddc4b3c801584b8ad2a569bc4163581ae"
   }
 }

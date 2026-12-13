@@ -746,5 +746,77 @@
       "Both sexes grow horns, but mature bulls usually have longer, more strongly curved horns and a black coat. A bull may scrape the ground at a dung site with a forehoof.",
       "黑马羚雌雄都有角，成年雄羚的角通常更长、更弯，毛色也变为黑色。雄羚还会在粪堆附近用前蹄刨地留下痕迹。"
     ]
+  },
+  {
+    "key": "Antelope_Springbok",
+    "slug": "antelope-springbok",
+    "latin": "Antidorcas marsupialis",
+    "zh": "跳羚",
+    "en": "Springbok",
+    "group": "Mammal",
+    "tip": [
+      "Watch the white fan rise along the back as all four hooves leave the ground together.",
+      "弹跳时留意四蹄怎样一同离地，以及背中线的白毛如何竖成扇形。"
+    ],
+    "action": [
+      "alert rest",
+      "驻足听风"
+    ],
+    "link": "https://www.science.smith.edu/departments/biology/VHAYSSEN/msi/pdf/753_Antidorcas_marsupialis.pdf",
+    "ref": "https://commons.wikimedia.org/wiki/File:Springbok_Front_2019-07-24.jpg",
+    "seconds": 3.200000047683716,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A fold in the springbok’s skin conceals long white hairs along the back. During a display called pronking, the animal arches its back and raises these hairs into a fan as it leaps.",
+      "跳羚背部中线有一道皮褶，平时藏着长长的白毛。做连续的展示性弹跳时，跳羚拱起背，白毛随之竖成一把扇子。"
+    ]
+  },
+  {
+    "key": "Babirusa_NorthSulawesi",
+    "slug": "babirusa-northsulawesi",
+    "latin": "Babyrousa celebensis",
+    "zh": "西里伯斯鹿豚",
+    "en": "North Sulawesi babirusa",
+    "group": "Mammal",
+    "tip": [
+      "As the male chews, watch how only the outer pair of tusks moves with the lower jaw.",
+      "观察雄兽咀嚼时的两对獠牙，只有外侧的一对随下颌摆动。"
+    ],
+    "action": [
+      "forest walk",
+      "林下慢行"
+    ],
+    "link": "https://animals.sandiegozoo.org/animals/babirusa",
+    "ref": "https://www.draytonmanor.co.uk/animal-details/babirusa-1",
+    "seconds": 3.375,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A male North Sulawesi babirusa grows upper canines that pierce the skin of his snout and curl toward his forehead. In a contest, males may rear up and strike with their front hooves.",
+      "西里伯斯鹿豚雄兽的上犬齿穿出吻背皮肤，向额头弯曲。两雄相争时，有时会用后腿站起，以前蹄互拍。"
+    ]
+  },
+  {
+    "key": "Bannerfish_Schooling",
+    "slug": "bannerfish-schooling",
+    "latin": "Heniochus diphreutes",
+    "zh": "多棘马夫鱼",
+    "en": "Schooling bannerfish",
+    "group": "Fish",
+    "tip": [
+      "Trace the second dark band to the corner of the anal fin, then watch how the white pennant follows each turn.",
+      "沿第二道黑带看向臀鳍后下角，再留意转弯时白色背丝如何滞后飘转。"
+    ],
+    "action": [
+      "advance school",
+      "中层巡游"
+    ],
+    "link": "https://fishesofaustralia.net.au/Home/species/2412",
+    "ref": "https://commons.wikimedia.org/wiki/File:Heniochus_diphreutes_237289086.jpg",
+    "seconds": 2.9999999664723873,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Schooling bannerfish have a short snout and a rounded chest. Adults often gather above outer reef slopes to feed on zooplankton and can also pick parasites from other fish.",
+      "多棘马夫鱼的吻短，胸部轮廓圆润。成鱼常在外礁斜坡上方的水层中集群，摄食浮游动物，有时也会啄除其他鱼身上的寄生虫。"
+    ]
   }
 ]

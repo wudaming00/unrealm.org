@@ -1970,5 +1970,191 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Antelope_Springbok": [
+    {
+      "key": "alert_rest",
+      "label": "驻足听风",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "pace",
+      "label": "缓步巡视",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "gallop",
+      "label": "伸展疾驰",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "browse_leaves",
+      "label": "探颈啃叶",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "drink",
+      "label": "分腿俯身饮水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "horn_press",
+      "label": "低角顶推",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "dodge",
+      "label": "侧跃避险",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "pronk",
+      "label": "拱背竖毛连跳",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "proud_trot",
+      "label": "昂首高抬腿小跑",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "leg_tap",
+      "label": "伸颈摆前蹄求偶",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Babirusa_NorthSulawesi": [
+    {
+      "key": "listening",
+      "label": "站息听声",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "forest_walk",
+      "label": "林下慢行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "trot",
+      "label": "对角快跑",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "fruit_bite",
+      "label": "衔果咀嚼",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "pool_drink",
+      "label": "低吻连续饮水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "box_challenge",
+      "label": "雄性立身对拍",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "shy_retreat",
+      "label": "惊退避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "hoof_rake",
+      "label": "前蹄刨土觅食",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "scent_air",
+      "label": "昂鼻探气与颤颌",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "high_browse",
+      "label": "后足支撑高处采叶",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Bannerfish_Schooling": [
+    {
+      "key": "station_keep",
+      "label": "轻扇胸鳍悬停",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "advance_school",
+      "label": "中层巡游",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "catch_up",
+      "label": "摆尾加速追群",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "plankton_snap",
+      "label": "仰吻吸食浮游动物",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "gill_flush",
+      "label": "张口与鳃盖交替换水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "prey_lunge",
+      "label": "突袭游动的小猎物",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "break_away",
+      "label": "急弯下潜避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "school_merge",
+      "label": "侧倾并入鱼群",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "cleaning_pick",
+      "label": "侧身定点啄除寄生虫",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "reef_ascent",
+      "label": "贴礁仰游后展鳍减速",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }
