@@ -1,0 +1,371 @@
+{
+  "prefix": "/__unrealm_assets",
+  "files": {
+    "/404.html": {
+      "asset": "/__unrealm_assets/832f0d43298be7c05687e353cabb188fe5cbeb25d92017ea776c161df5807097.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "d6cc06f6c6825abc22c97e3a9bffb653ab447a316c1c130b069251a139893684"
+    },
+    "/app.js": {
+      "asset": "/__unrealm_assets/8a5e26359316b23035731d6609d2f96a4f01a00d4991e9909d1771752bfe4e2e.bin",
+      "type": "application/javascript; charset=utf-8",
+      "sha256": "42689429880feea9a275311647eedf0ecd7efb9b18792a72112118a892c66f66"
+    },
+    "/assets/earth-blue-marble-2048.webp": {
+      "asset": "/__unrealm_assets/5cc218c0b6d9cf808428ac78cc666d364ca84645f0bbdd97880e4ce0753646ff.bin",
+      "type": "image/webp",
+      "sha256": "7500638e470599d2a0e17a326b5c922e6e82eddc48f469ad245330c45c2222cc"
+    },
+    "/assets/knowledge-preview.jpg": {
+      "asset": "/__unrealm_assets/a6f98b3daecb2177cfe4f684183be6b2eab18b9628574335b635200ecc3fee92.bin",
+      "type": "image/jpeg",
+      "sha256": "7da76664d8567be31c31ad8e6ef1f398565b66e084101ff1a194b05ce4cabd6d"
+    },
+    "/assets/monterey-prototype.jpg": {
+      "asset": "/__unrealm_assets/d891b56235e695db4ebdafd42be08adbda58dabdfd820fe435577fd902753b7b.bin",
+      "type": "image/jpeg",
+      "sha256": "759265e22b1fb9e5394df74993348dc1fc413176a8e80ffc72f07a15547fa8f4"
+    },
+    "/assets/ocean-study-en.vtt": {
+      "asset": "/__unrealm_assets/bc24762b39d87dc556814893ede637e4f498516cbfaf5a5e00f6b055f6f969d0.bin",
+      "type": "text/vtt; charset=utf-8",
+      "sha256": "32462aace59712e7881e54fd969b0e29fa3293d42d944f719666f1aae30d4810"
+    },
+    "/assets/ocean-study-zh.vtt": {
+      "asset": "/__unrealm_assets/ab58b40cee785c3bd9064be97e967bae598095e73968645104d33ce6bdc39f53.bin",
+      "type": "text/vtt; charset=utf-8",
+      "sha256": "8a2834af978850d5c2e6ed25fd48f675feaf757bdb7e3d6a157cd790ac82dcf0"
+    },
+    "/assets/ocean-study.jpg": {
+      "asset": "/__unrealm_assets/12fb537752e47b18a5d4cfa4268216ee0214bfad0187542f6702f262382d4355.bin",
+      "type": "image/jpeg",
+      "sha256": "3c9fc96a58d6d3b01e499c2b64134cc51807ea0fb662f0bb69e5bf1a41e16d88"
+    },
+    "/assets/ocean-study.mp4": {
+      "asset": "/__unrealm_assets/c87dc4b530bd6bd63bcbce4ad90784e0c2dbc3aeb6d9be7e8674afa1f3abbc17.bin",
+      "type": "video/mp4",
+      "sha256": "d92701d858d5823dca906ba48703262477a9f751dea559550a5a4326ab57da88"
+    },
+    "/assets/og-unrealm.jpg": {
+      "asset": "/__unrealm_assets/1bfb22d0cce453d934661ffb167baa13373f487d9c0368f270565dc699d2aaa3.bin",
+      "type": "image/jpeg",
+      "sha256": "76781afd62bb0bdf8dc11ad93af5d6ccbc86ee9957b415dbe05fa986a87c877a"
+    },
+    "/assets/purple-urchin-study.webp": {
+      "asset": "/__unrealm_assets/2a7c367666a021a9a3c4428adcd4a7c7652070bbf5852572bea8d1833af9f40e.bin",
+      "type": "image/webp",
+      "sha256": "9db0818d8c127387c7ab47aea840171245f3dfa54905b1937b6a2796ab997eb1"
+    },
+    "/credits/index.html": {
+      "asset": "/__unrealm_assets/4f5b297fd98a50f3e4ce21fed4aa0b164512762c377e03c4c22704ec3bd16a21.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "d05506e0ddf1ed460187bd8ab8995443678120f34ffdaea76a0c942a1a66c883"
+    },
+    "/favicon.svg": {
+      "asset": "/__unrealm_assets/d4b972c150ae761c8a3e01cb8397cfba1cef62ecf39ddf342e4a399e03c587ad.bin",
+      "type": "image/svg+xml",
+      "sha256": "c7ceaa225835b167035a2e7c118166858a1bbae380cf18a48f239472dac325df"
+    },
+    "/globe.js": {
+      "asset": "/__unrealm_assets/11fae83a65e03b137f19d72ee7c8bc3aba8b069074926144b6b693226de21eaf.bin",
+      "type": "application/javascript; charset=utf-8",
+      "sha256": "2844b3bea8821eaec46bda7caa6923f892ada1c17551263ae53815f50899e9cb"
+    },
+    "/home-interactions.js": {
+      "asset": "/__unrealm_assets/1b902aefd22a7bc112875cbbf8dc51260506b6b608e5c904833610ad0ae14047.bin",
+      "type": "application/javascript; charset=utf-8",
+      "sha256": "72d3c725d37c17a4249655889fea22f03c4f25b9cf812d2d94da33c5621d3694"
+    },
+    "/home-v2.css": {
+      "asset": "/__unrealm_assets/c5127b6bdfb072491caca4f7586b076935ee2225ba0da91552bd87ed7e3f370a.bin",
+      "type": "text/css; charset=utf-8",
+      "sha256": "f4a31fa8d8716083c48071f9fc83f7f9087f13ed8d38e363933dd68cc425ad28"
+    },
+    "/index.html": {
+      "asset": "/__unrealm_assets/a3d5a2309725e5a242f333875f7dab518ebac0ebc347940af8aa2999c8d8a08c.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "d532e1ba4ff5f1a426b606eb491a8864b1a7ba8428b4edfd6e7bb096ee3fcbba"
+    },
+    "/media-sources.json": {
+      "asset": "/__unrealm_assets/6e14e79b5404654c668f8e75297984a6b741db3c267e57190754e715b789402f.bin",
+      "type": "application/json; charset=utf-8",
+      "sha256": "1ea90d425deddacc9b042c667508d5247ec09e890249e5fcca5bfed8bd155210"
+    },
+    "/robots.txt": {
+      "asset": "/__unrealm_assets/2b19d0ddab2fcdaac93fbdc355f9cc380d1375931216851dfdfad56e2c88b4d3.bin",
+      "type": "text/plain; charset=utf-8",
+      "sha256": "cc7f55e3a089169d05245364a002e5c74a39548e2b922268d649ef5eaf1ac98e"
+    },
+    "/sitemap.xml": {
+      "asset": "/__unrealm_assets/fb8476a740cc3226aa407d4a7b493f26a15c814f4551e67d55a3dad5883d8867.bin",
+      "type": "application/xml; charset=utf-8",
+      "sha256": "20bd2ab75b00d1d4bb2f9f30e3fe58cd643a069e611f98beb8f2d6cf93cb5ebf"
+    },
+    "/species/bear-eurasianbrown/index.html": {
+      "asset": "/__unrealm_assets/bf36a6d426ee7e4f14746816177d44dedf3388eb45e9ca859a488e3adaf8bf56.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "d103af73fc1ecbf48ff41daed3ca776d12d69a21b7464d0002b6d09d5c6f506f"
+    },
+    "/species/elephant-indian/index.html": {
+      "asset": "/__unrealm_assets/561753371fbb4b71d6220db29859a94effa77d28be56f0d46644fb2eb6c4df06.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "cfb529ee830e80241c8a921eced3aeb15cb0e9d05850806d454acf6715c72513"
+    },
+    "/species/gorilla-westernlowland/index.html": {
+      "asset": "/__unrealm_assets/971cf42871b8dc67296868bee901bd759329c60db3bd8d20a3736c9d24f4a293.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "b63d739c4fd15ffe0273b772279db4739cdc0d5087ed0e45231b1d56c9561c1f"
+    },
+    "/species/index.html": {
+      "asset": "/__unrealm_assets/95466705436c00c2442b45a8c8f863b85e5c8954ae49a1670b25299136f7e51e.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "b938baa9a036f7235dca912c71f9dec8469ddab64f6b17f78bce690ba87e5446"
+    },
+    "/species/lizard-komododragon/index.html": {
+      "asset": "/__unrealm_assets/a2833331bad9e1a509ead0e6ffef70e0e2452b8640552aa454ca140c1067993d.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "89ed726f50a7881507a78b4600f86a4b463c2a221d45ab1beb7f3d89f38d3efe"
+    },
+    "/species/ostrich-common/index.html": {
+      "asset": "/__unrealm_assets/00b49f9f679d6f36be53b7369969e0b64901200e61fdfb1c1103437d910ce5bf.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "09e25106d3c8e39c0d4133721deb15b043539d1ff37e868d453e7c7a28056844"
+    },
+    "/species/wolf-grey/index.html": {
+      "asset": "/__unrealm_assets/93ec83275e6d56a8b7c9d41cee4626ba4b2773734a6b282496db0fc83118f5aa.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "e3dffd39e579140373ebb972ab459b21352b2d1574cd1da03705688c175b349d"
+    },
+    "/species/zebra-plains/index.html": {
+      "asset": "/__unrealm_assets/e8bdedae56dcbe7f765be2b2d9fc1d8f1167542053527505ae19bbbe289a0df5.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "c2a1b5a9584b15b4b44f32b3e21873da19eaa5dbe4d2b368a7482a8c2b5513b7"
+    },
+    "/specimens/THREE-LICENSE.txt": {
+      "asset": "/__unrealm_assets/d93913c645a8eaef80213e3d819ae2922b9d11dd7c4a9c6ee898f8063651b29f.bin",
+      "type": "text/plain; charset=utf-8",
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    "/specimens/atlas.css": {
+      "asset": "/__unrealm_assets/1cbd368c335b7de3fe6d7a87da8225837072ad013d4cc869026fd00489bc3a6e.bin",
+      "type": "text/css; charset=utf-8",
+      "sha256": "b5ba9524c7a24e069509f57118a5164e0a2a0ce88e9937d914b0ee4a26a8b7f7"
+    },
+    "/specimens/atlas.js": {
+      "asset": "/__unrealm_assets/0d3956e5a3ebd839f333d449d3e416cd5612e8f5e4d886d7f13a367aafd13b9f.bin",
+      "type": "application/javascript; charset=utf-8",
+      "sha256": "c15091f148956f78633ae371d5838d62bd7a7dd96162d8765e88207d5fd76ba6"
+    },
+    "/specimens/bear-eurasianbrown.atlas": {
+      "asset": "/__unrealm_assets/965747979e613c3b000338a5ddcea8651eb291ebc6700c0df6cae1b247538746.bin",
+      "type": "application/octet-stream",
+      "sha256": "3502a23455c46b4a463e52056ed02c72e35aa0a21059d7a344daa4a053be2ff5"
+    },
+    "/specimens/bear-eurasianbrown.motion.json": {
+      "asset": "/__unrealm_assets/75e0b6fd3cf218dee9551bd738031015bbea3444fbb41c080eae96cc67a0a77e.bin",
+      "type": "application/json; charset=utf-8",
+      "sha256": "598609c82e20d243405911f2d0ae04856715da4aebd5fda521e53e36b53ce014"
+    },
+    "/specimens/bear-eurasianbrown.webp": {
+      "asset": "/__unrealm_assets/acb6445b894ecafd43a418648af5a6aa44da2c620e09a816a23a3a8fb8643440.bin",
+      "type": "image/webp",
+      "sha256": "3b4a5902984d88d09fa2ab7c86d1bf2900dc16f57b4fb711c0a98e4f1197c8e1"
+    },
+    "/specimens/elephant-indian.atlas": {
+      "asset": "/__unrealm_assets/121348b71f2e318f75094b5c8b845875214033a28e1ceeee7438b22376de3c57.bin",
+      "type": "application/octet-stream",
+      "sha256": "b631578c77ca76b9a5e19806e377fae39dfec8222ca2c39e65464a9e436f5886"
+    },
+    "/specimens/elephant-indian.motion.json": {
+      "asset": "/__unrealm_assets/9a4ee05fc4b72051c7aa26b537acd9a702f64833e889fcd6484dce2c481025b1.bin",
+      "type": "application/json; charset=utf-8",
+      "sha256": "36dbdcf4029a6dcdab4b336aad257bd0c1626c4cb3d0b45cc4110f849e65c6f6"
+    },
+    "/specimens/elephant-indian.webp": {
+      "asset": "/__unrealm_assets/0ae7c29f4ded5c71b2b505a481ba4cfb677ab4c72e5e7ad625d87582ee1cff68.bin",
+      "type": "image/webp",
+      "sha256": "16c0f7d242950c8af17dc8c66f783b779074489e8b72c367c10dfd4dde2cdc4b"
+    },
+    "/specimens/gorilla-westernlowland.atlas": {
+      "asset": "/__unrealm_assets/9116ea4c762c6b8c6ae164a287d99dd1259bcfb63a55602db270caf8cc036127.bin",
+      "type": "application/octet-stream",
+      "sha256": "bc65883dcbf674886f64496dd82dd9c0755b3c7da6d6697e969c61e73f818bd7"
+    },
+    "/specimens/gorilla-westernlowland.motion.json": {
+      "asset": "/__unrealm_assets/4b0f2f29373911655393a57eb8d1000eff8ce25632f4d205a584157cb10836e2.bin",
+      "type": "application/json; charset=utf-8",
+      "sha256": "ef75ecf740ea35b6299637f518681ee4a0144a34abec37f4ff0e41012df6c678"
+    },
+    "/specimens/gorilla-westernlowland.webp": {
+      "asset": "/__unrealm_assets/4fcac3c00969417c1dc1d02bc933773feab82c955bc6b882fe4d62993ffaaec1.bin",
+      "type": "image/webp",
+      "sha256": "ab1f4ecff2ecb0ada9eea51845a07324c35e792fb7ccf743a786579f3bbd1b63"
+    },
+    "/specimens/lizard-komododragon.atlas": {
+      "asset": "/__unrealm_assets/a94906e489f6247c02d25ceb7e4d64b18c2773be26584e45639a41abf65cbc02.bin",
+      "type": "application/octet-stream",
+      "sha256": "8a6a56d9a5b61faf79eb49ade5dd0153100fb364062e3924ae726be4462de50f"
+    },
+    "/specimens/lizard-komododragon.motion.json": {
+      "asset": "/__unrealm_assets/1e3d4a83f6846484e2a93899ce02153891ee27aaea93e2564153406977ff0803.bin",
+      "type": "application/json; charset=utf-8",
+      "sha256": "a5af30425b55a321107cc17de85ca65c7a29e16be2e90c4d906c255c7042551d"
+    },
+    "/specimens/lizard-komododragon.webp": {
+      "asset": "/__unrealm_assets/731af6669d67cc77a2152585fcf16ac85086dffc86b5a9667eb9e0acab588a5e.bin",
+      "type": "image/webp",
+      "sha256": "78cfbcafc4f10df7ed060840118e14d8fec3c3c26d7bec5e42106163da00a69c"
+    },
+    "/specimens/ostrich-common.atlas": {
+      "asset": "/__unrealm_assets/3b39fd90b7bcefa7340865bad0e491401995bfb481c4d477ce427688b418e34f.bin",
+      "type": "application/octet-stream",
+      "sha256": "ddcc9c101db8e51d5a2aa2228a30dafb9883859afdb464ffdaebe86fe68f4bc8"
+    },
+    "/specimens/ostrich-common.motion.json": {
+      "asset": "/__unrealm_assets/9acb31ad8a28ca448cb0bc8d5e865c1cb5efe22c90f21dc2c61c7c99dc54746a.bin",
+      "type": "application/json; charset=utf-8",
+      "sha256": "436ef1e990c01b1e76397a34e958efb14b65d5cf6541959f021c97febdfc3da5"
+    },
+    "/specimens/ostrich-common.webp": {
+      "asset": "/__unrealm_assets/028ebe8ae7be4d1a3472d23c6dd644499c9203b6a2d48d30b553609b043d2904.bin",
+      "type": "image/webp",
+      "sha256": "a4cd032d218c871ab87e03c76c4901765175fb37afe143e354d964419f650aa7"
+    },
+    "/specimens/viewer.js": {
+      "asset": "/__unrealm_assets/08ba64cbb98baf4574021fa24f138c3f4fbf87e93746cc40f68629ac574bc9cd.bin",
+      "type": "application/javascript; charset=utf-8",
+      "sha256": "86d5901bdd7ce3dccb7a28185231630ea0bd53ff74a9cdb2ab06536f69993099"
+    },
+    "/specimens/wolf-grey.atlas": {
+      "asset": "/__unrealm_assets/437a401a466ec5a3cb20ff574754b034ba4c0f3a7d7d7996377a3cd0e90f6301.bin",
+      "type": "application/octet-stream",
+      "sha256": "40f6ae13fc51bc1507ec28b8a720b9b6112670fd53433834d2b78e5530a203fe"
+    },
+    "/specimens/wolf-grey.motion.json": {
+      "asset": "/__unrealm_assets/84ea6dc82eb68116a7e55878f35c59d6813f44fd0776fbd188096740113d21f1.bin",
+      "type": "application/json; charset=utf-8",
+      "sha256": "93701912f44691031db11d2dc3fc1ee182c3b41f92456ba968234f6aada4a630"
+    },
+    "/specimens/wolf-grey.webp": {
+      "asset": "/__unrealm_assets/5531dfd6458262618cd472ddb8941bfc791d7dda822ff94a65016033b677ddab.bin",
+      "type": "image/webp",
+      "sha256": "337f6879af0b675459bce75f3240cac9da46fb535216201dd7dd96378a92e9b2"
+    },
+    "/specimens/zebra-plains.atlas": {
+      "asset": "/__unrealm_assets/8afde0a3183b983f142cdb5b85fc42abb27f0f3261bddc8e59a8548d16ffea5a.bin",
+      "type": "application/octet-stream",
+      "sha256": "8706e99e10239556a740f621cb46b7621241b712948f5383cc4b618fa07d6d25"
+    },
+    "/specimens/zebra-plains.motion.json": {
+      "asset": "/__unrealm_assets/df524ec06bbcf90ea9b55fc9889be447382b3488a97f04ab7ad2186f79c05142.bin",
+      "type": "application/json; charset=utf-8",
+      "sha256": "9bb20f5cb3f76a905e2d89c8791a9550b5af6e88bf7b4bea6d88a99be2a790a9"
+    },
+    "/specimens/zebra-plains.webp": {
+      "asset": "/__unrealm_assets/2cf3ce1a41d4295c1f9b982f7f56d8519a23544d21b25b31af45be2423c357f5.bin",
+      "type": "image/webp",
+      "sha256": "134b3011e94096885c52a09d6bc8069e0ea0667bca8c9d8627f9db7062ff99ff"
+    },
+    "/studies/monterey/index.html": {
+      "asset": "/__unrealm_assets/25021b8fafe2b34b41b7bf05f82b5ecdef51b6e28549a26b98a16b1439ce5be7.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "20637a4115f50cfc05dab46557ac03a763d730fe65e812317bd24caa859f33a0"
+    },
+    "/studies/purple-urchin/index.html": {
+      "asset": "/__unrealm_assets/760026123d43ae465699ee2617fff3e4ca60cf0093fcf5d45b93b78615b3bc26.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "2cf48d7b51598bd89b9e4eb3c33024cd0f3c25baa5eb3eba934a97a2d7b3ad04"
+    },
+    "/style.css": {
+      "asset": "/__unrealm_assets/2d09ca09a8caac0e540bd8d6188dbcc93bbc4de12924c282f67bb70b12a023c3.bin",
+      "type": "text/css; charset=utf-8",
+      "sha256": "4db1cd421d59d643188f39a070c31db36235bfcbcc02db9e5580460369e965e8"
+    },
+    "/zh/credits/index.html": {
+      "asset": "/__unrealm_assets/c1eef655fa4ba3b46c6688f504982ca8715e849a7ec47a81a2b24c0d7e079f36.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "0fbdf2a4c7cface642009a264184913240243bd7353d25c7ffc05625fe6cdbb6"
+    },
+    "/zh/index.html": {
+      "asset": "/__unrealm_assets/b3938b224a9b727947250fffda839aac40f24fd2274dda9b776fbd7f7a4fcd53.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "4ed583a4af2a66b6169489016bc8299bd46cbcfa7222441ac9570ebea3b4c100"
+    },
+    "/zh/species/bear-eurasianbrown/index.html": {
+      "asset": "/__unrealm_assets/1fa31155cd502c82da398ae4eaa06b5b18ab6e0e50e836353b8b667ab1652faf.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "e7cee1648c1980448ddb075005b4be1a964b8c30664b8b9e17f6dceaffc69d73"
+    },
+    "/zh/species/elephant-indian/index.html": {
+      "asset": "/__unrealm_assets/2f023b114bcc83e6897cc3b0ec513643544dc05c9857b657173f2be9a4161a36.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "d0ec6f03399b2bf9de2545cda2f5c0295eb74feb5ea49e9c1c3563d0619d3448"
+    },
+    "/zh/species/gorilla-westernlowland/index.html": {
+      "asset": "/__unrealm_assets/0647948869ffcc9e8a0b6de85c8c895a690df7879847b9c8c6d2f2652c3dcf03.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "7a3aee06505775c061fb61fc9cb4c645fcbb0c973eb6bc0fc44c707d3d661a14"
+    },
+    "/zh/species/index.html": {
+      "asset": "/__unrealm_assets/293975d4503b6f9771e3c9c5c6679f367593068b7625f6dee2a80904edf36a22.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "42bf399f59df6027cdc3cb24ae37f8fb18bcce887e2edcb0cabc68909919d6b9"
+    },
+    "/zh/species/lizard-komododragon/index.html": {
+      "asset": "/__unrealm_assets/69a60bba031f9607bf36e85c697b9ba2212f271f078c1b621ebb8c6ec2bce801.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "404a9846ed553d6a275a5879ba57c7d4a5050f96799df9e6105f31f2215cad1c"
+    },
+    "/zh/species/ostrich-common/index.html": {
+      "asset": "/__unrealm_assets/cc75c08a1e0bb692d281901915e6c9ecafe002cac58f499777c68e68bdd42349.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "2ee76254bdc58a9de1168015d14c0eba2aeb24d2d94b421e4353dcf99c2e7707"
+    },
+    "/zh/species/wolf-grey/index.html": {
+      "asset": "/__unrealm_assets/65ebc236e7491f332b783cc7a3af608e6483ef0a07c7860762f311926ede8114.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "94377572c28b1b0e899a53e5082a909601d80b45f61d57ffb7fa3ff8ecfcbbdb"
+    },
+    "/zh/species/zebra-plains/index.html": {
+      "asset": "/__unrealm_assets/cd5a6b3ef912e9b8102bd70d58e79d9a73d9aaaffe580b2f8d1e1fc3b5056f92.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "101dbef984c909d19eb817f316d9dfb22ed3a169776ba82033dd338d9d957379"
+    },
+    "/zh/studies/monterey/index.html": {
+      "asset": "/__unrealm_assets/ad3a469c0d73b4608ebe22b25f35236c97ff0eedd0854a014a8e564859544249.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "641a402cb95e1ec039d4bcf5e90f513f01e660a76447719d22ebccc270bbe067"
+    },
+    "/zh/studies/purple-urchin/index.html": {
+      "asset": "/__unrealm_assets/ed1ba3401a5c0cfa3fdb2dccdf4286df008dd564858af4da0c62792cea84c4da.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "5686b05c292129115a3a6efbf294bcb6d6314d9700d26af7a9e0abfd945aed0a"
+    }
+  },
+  "pages": {
+    "/credits/": "/credits/index.html",
+    "/": "/index.html",
+    "/species/bear-eurasianbrown/": "/species/bear-eurasianbrown/index.html",
+    "/species/elephant-indian/": "/species/elephant-indian/index.html",
+    "/species/gorilla-westernlowland/": "/species/gorilla-westernlowland/index.html",
+    "/species/": "/species/index.html",
+    "/species/lizard-komododragon/": "/species/lizard-komododragon/index.html",
+    "/species/ostrich-common/": "/species/ostrich-common/index.html",
+    "/species/wolf-grey/": "/species/wolf-grey/index.html",
+    "/species/zebra-plains/": "/species/zebra-plains/index.html",
+    "/studies/monterey/": "/studies/monterey/index.html",
+    "/studies/purple-urchin/": "/studies/purple-urchin/index.html",
+    "/zh/credits/": "/zh/credits/index.html",
+    "/zh/": "/zh/index.html",
+    "/zh/species/bear-eurasianbrown/": "/zh/species/bear-eurasianbrown/index.html",
+    "/zh/species/elephant-indian/": "/zh/species/elephant-indian/index.html",
+    "/zh/species/gorilla-westernlowland/": "/zh/species/gorilla-westernlowland/index.html",
+    "/zh/species/": "/zh/species/index.html",
+    "/zh/species/lizard-komododragon/": "/zh/species/lizard-komododragon/index.html",
+    "/zh/species/ostrich-common/": "/zh/species/ostrich-common/index.html",
+    "/zh/species/wolf-grey/": "/zh/species/wolf-grey/index.html",
+    "/zh/species/zebra-plains/": "/zh/species/zebra-plains/index.html",
+    "/zh/studies/monterey/": "/zh/studies/monterey/index.html",
+    "/zh/studies/purple-urchin/": "/zh/studies/purple-urchin/index.html"
+  }
+}

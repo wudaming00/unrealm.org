@@ -1,0 +1,65 @@
+{
+  "Zebra_Plains": {
+    "key": "Zebra_Plains",
+    "name": "zebra-plains",
+    "version": 7,
+    "hash": "327840fe99593405f5f03277909fef09313b62094f6fd928eddc515caf28b21e",
+    "size": 5117052,
+    "encryptedHash": "8706e99e10239556a740f621cb46b7621241b712948f5383cc4b618fa07d6d25",
+    "trackHash": "9bb20f5cb3f76a905e2d89c8791a9550b5af6e88bf7b4bea6d88a99be2a790a9"
+  },
+  "Lizard_KomodoDragon": {
+    "key": "Lizard_KomodoDragon",
+    "name": "lizard-komododragon",
+    "version": 6,
+    "hash": "869d4e458b8afe4eada74ecc51bdf304f7b8d78c9a0fd243aaef377e5a039603",
+    "size": 4395904,
+    "encryptedHash": "8a6a56d9a5b61faf79eb49ade5dd0153100fb364062e3924ae726be4462de50f",
+    "trackHash": "a5af30425b55a321107cc17de85ca65c7a29e16be2e90c4d906c255c7042551d"
+  },
+  "Elephant_Indian": {
+    "key": "Elephant_Indian",
+    "name": "elephant-indian",
+    "version": 10,
+    "hash": "41e613f4bcdab52bcef53f24e177f573d030a4b36896a9362ec48bcd75e56270",
+    "size": 6195512,
+    "encryptedHash": "b631578c77ca76b9a5e19806e377fae39dfec8222ca2c39e65464a9e436f5886",
+    "trackHash": "36dbdcf4029a6dcdab4b336aad257bd0c1626c4cb3d0b45cc4110f849e65c6f6"
+  },
+  "Wolf_Grey": {
+    "key": "Wolf_Grey",
+    "name": "wolf-grey",
+    "version": 7,
+    "hash": "d964fe4e014d328f36ad8c46aa5074e9cd2875f738b5d63d1a0d142db353f2bd",
+    "size": 11575540,
+    "encryptedHash": "40f6ae13fc51bc1507ec28b8a720b9b6112670fd53433834d2b78e5530a203fe",
+    "trackHash": "93701912f44691031db11d2dc3fc1ee182c3b41f92456ba968234f6aada4a630"
+  },
+  "Bear_EurasianBrown": {
+    "key": "Bear_EurasianBrown",
+    "name": "bear-eurasianbrown",
+    "version": 7,
+    "hash": "c1364665d1ebdf392db66ed8393c33a4ae4856d4428edfb6166fe84549b9e0c8",
+    "size": 19805128,
+    "encryptedHash": "3502a23455c46b4a463e52056ed02c72e35aa0a21059d7a344daa4a053be2ff5",
+    "trackHash": "598609c82e20d243405911f2d0ae04856715da4aebd5fda521e53e36b53ce014"
+  },
+  "Gorilla_WesternLowland": {
+    "key": "Gorilla_WesternLowland",
+    "name": "gorilla-westernlowland",
+    "version": 7,
+    "hash": "18f35e20df3cfeab9b985b3ec5bcfa4d989d062a73ba3a4523d258ca39523b31",
+    "size": 4517320,
+    "encryptedHash": "bc65883dcbf674886f64496dd82dd9c0755b3c7da6d6697e969c61e73f818bd7",
+    "trackHash": "ef75ecf740ea35b6299637f518681ee4a0144a34abec37f4ff0e41012df6c678"
+  },
+  "Ostrich_Common": {
+    "key": "Ostrich_Common",
+    "name": "ostrich-common",
+    "version": 6,
+    "hash": "a607880c7aaedf09820f8543be4f23bf0c33b3e3e6deaf8ae7583ccf74852534",
+    "size": 4545996,
+    "encryptedHash": "ddcc9c101db8e51d5a2aa2228a30dafb9883859afdb464ffdaebe86fe68f4bc8",
+    "trackHash": "436ef1e990c01b1e76397a34e958efb14b65d5cf6541959f021c97febdfc3da5"
+  }
+}

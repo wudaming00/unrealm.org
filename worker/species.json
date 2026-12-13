@@ -1,0 +1,135 @@
+[
+  {
+    "key": "Zebra_Plains",
+    "slug": "zebra-plains",
+    "latin": "Equus quagga",
+    "zh": "平原斑马",
+    "en": "Plains zebra",
+    "group": "Mammal",
+    "action": [
+      "Standing tail flick",
+      "驻足甩尾"
+    ],
+    "tip": [
+      "The body stays still. Follow the black tuft as the tail swings across the stripes and slips out of view.",
+      "身体几乎不动。沿着臀部条纹追踪尾端的黑色长毛，看它怎样甩到身体另一侧。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Plains_zebra",
+    "ref": "https://mixkit.co/free-stock-video/a-standing-zebra-4486/",
+    "seconds": 1.68
+  },
+  {
+    "key": "Lizard_KomodoDragon",
+    "slug": "lizard-komododragon",
+    "latin": "Varanus komodoensis",
+    "zh": "科莫多巨蜥",
+    "en": "Komodo dragon",
+    "group": "Reptile",
+    "action": [
+      "Tongue flick",
+      "低头吐信"
+    ],
+    "tip": [
+      "Look beneath the snout for the forked tongue. Compare its quick movement with the slower dip of the head.",
+      "留意吻端下方分叉的舌尖，对比它快速探出和头部缓缓下沉的节奏。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Komodo_dragon",
+    "ref": "https://commons.wikimedia.org/wiki/File:Varanus_komodoensis1.ogv",
+    "seconds": 1.67
+  },
+  {
+    "key": "Elephant_Indian",
+    "slug": "elephant-indian",
+    "latin": "Elephas maximus",
+    "zh": "亚洲象",
+    "en": "Asian elephant",
+    "group": "Mammal",
+    "action": [
+      "Walk and trunk swing",
+      "摆鼻迈步"
+    ],
+    "tip": [
+      "Watch the curl travel toward the tip of the trunk as the front foot takes weight.",
+      "前足承重时，观察象鼻弯曲的部位怎样逐渐移向鼻尖。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Asian_elephant",
+    "ref": "https://mixkit.co/free-stock-video/big-elephant-walking-in-a-meadow-3661/",
+    "seconds": 2.25
+  },
+  {
+    "key": "Wolf_Grey",
+    "slug": "wolf-grey",
+    "latin": "Canis lupus",
+    "zh": "灰狼",
+    "en": "Grey wolf",
+    "group": "Mammal",
+    "action": [
+      "Alert head turn",
+      "驻足转头警戒"
+    ],
+    "tip": [
+      "Watch the ears and the line from the shoulder to the muzzle as the wolf turns its head.",
+      "转头警戒时，留意双耳朝向和肩部到吻端的轮廓变化。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Wolf",
+    "ref": "https://www.usgs.gov/media/videos/wolves-glacier-national-park",
+    "seconds": 2.93
+  },
+  {
+    "key": "Bear_EurasianBrown",
+    "slug": "bear-eurasianbrown",
+    "latin": "Ursus arctos",
+    "zh": "棕熊",
+    "en": "Brown bear",
+    "group": "Mammal",
+    "action": [
+      "Sniffing step",
+      "低头嗅探迈步"
+    ],
+    "tip": [
+      "Follow the nose down toward the ground, then watch how the shoulders move over the planted paws.",
+      "先看鼻端如何接近地面，再看肩部怎样越过着地的前掌。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Brown_bear",
+    "ref": "https://mixkit.co/free-stock-video/young-brown-bear-walking-through-the-field-4073/",
+    "seconds": 2.2
+  },
+  {
+    "key": "Gorilla_WesternLowland",
+    "slug": "gorilla-westernlowland",
+    "latin": "Gorilla gorilla gorilla",
+    "zh": "西部低地大猩猩",
+    "en": "Western lowland gorilla",
+    "group": "Mammal",
+    "action": [
+      "Rise and reach",
+      "移步起身举臂"
+    ],
+    "tip": [
+      "Watch how the long forelimbs shift from supporting the body to reaching up.",
+      "观察修长的前肢怎样从支撑身体过渡到向上抬起。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Western_lowland_gorilla",
+    "ref": "https://mixkit.co/free-stock-video/gorilla-monkeys-at-a-safari-park-4177/",
+    "seconds": 1.52
+  },
+  {
+    "key": "Ostrich_Common",
+    "slug": "ostrich-common",
+    "latin": "Struthio camelus",
+    "zh": "鸵鸟",
+    "en": "Common ostrich",
+    "group": "Bird",
+    "action": [
+      "Walking with neck raised",
+      "行走抬颈"
+    ],
+    "tip": [
+      "Follow the head through a stride. Compare the small changes in neck angle with the sweep of each foot.",
+      "跟随头部走完一步，对比颈部角度的细微调整与双足的大幅移动。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Common_ostrich",
+    "ref": "https://commons.wikimedia.org/wiki/File:Common_Ostriches_(Struthio_camelus).webm",
+    "seconds": 2.2
+  }
+]

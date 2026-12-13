@@ -1,0 +1,326 @@
+{
+  "Elephant_Indian": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "walk",
+      "label": "行走",
+      "kind": "base"
+    },
+    {
+      "key": "fast_walk",
+      "label": "快速步态",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "drink",
+      "label": "饮水",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "冲撞或威吓",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "trunk_step",
+      "label": "摆鼻迈步",
+      "kind": "species"
+    },
+    {
+      "key": "ear_fan",
+      "label": "扇耳",
+      "kind": "species"
+    }
+  ],
+  "Zebra_Plains": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "walk",
+      "label": "行走",
+      "kind": "base"
+    },
+    {
+      "key": "run",
+      "label": "奔跑",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "drink",
+      "label": "饮水",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "后踢",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "tail_flick",
+      "label": "驻足甩尾",
+      "kind": "species"
+    },
+    {
+      "key": "dust_roll",
+      "label": "打滚除尘",
+      "kind": "species"
+    }
+  ],
+  "Lizard_KomodoDragon": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "walk",
+      "label": "行走",
+      "kind": "base"
+    },
+    {
+      "key": "run",
+      "label": "奔跑",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "drink",
+      "label": "饮水",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "突进咬合",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "tongue_flick",
+      "label": "吐信",
+      "kind": "species"
+    }
+  ],
+  "Wolf_Grey": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "walk",
+      "label": "行走",
+      "kind": "base"
+    },
+    {
+      "key": "run",
+      "label": "奔跑",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "drink",
+      "label": "饮水",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "扑咬",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "alert",
+      "label": "转头警戒",
+      "kind": "species"
+    },
+    {
+      "key": "howl",
+      "label": "嚎叫",
+      "kind": "species"
+    }
+  ],
+  "Bear_EurasianBrown": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "walk",
+      "label": "行走",
+      "kind": "base"
+    },
+    {
+      "key": "run",
+      "label": "奔跑",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "drink",
+      "label": "饮水",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "挥掌",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "sniff",
+      "label": "低头嗅探迈步",
+      "kind": "species"
+    },
+    {
+      "key": "dig",
+      "label": "刨掘",
+      "kind": "species"
+    }
+  ],
+  "Gorilla_WesternLowland": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "walk",
+      "label": "行走",
+      "kind": "base"
+    },
+    {
+      "key": "run",
+      "label": "奔跑",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "drink",
+      "label": "饮水",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "威吓冲锋",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "rise",
+      "label": "起身举臂",
+      "kind": "species"
+    },
+    {
+      "key": "chest_beat",
+      "label": "捶胸",
+      "kind": "species"
+    }
+  ],
+  "Ostrich_Common": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "walk",
+      "label": "行走",
+      "kind": "base"
+    },
+    {
+      "key": "run",
+      "label": "奔跑",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "drink",
+      "label": "饮水",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "前踢",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "neck_lift",
+      "label": "行走抬颈",
+      "kind": "species"
+    },
+    {
+      "key": "feather",
+      "label": "梳羽",
+      "kind": "species"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "project": "Unrealm",
+  "media": [
+    {
+      "file": "earth-blue-marble-2048.webp",
+      "kind": "historical NASA data texture for interactive website concept",
+      "credit": "NASA Earth Observatory",
+      "source": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/",
+      "data_period": "2004-04",
+      "notes": "Browser concept visualization; not Unrealm runtime, live weather or completed global coverage."
+    },
+    {
+      "file": "og-unrealm.jpg",
+      "kind": "rendered website concept preview",
+      "credit": "Unrealm interface; Earth imagery NASA Earth Observatory"
+    },
+    {
+      "file": "ocean-study.mp4",
+      "kind": "in-engine development study",
+      "recorded": "2026-10-23",
+      "sha256": "d92701d858d5823dca906ba48703262477a9f751dea559550a5a4326ab57da88",
+      "notes": "Original captured VFR timing. Teaching weather preset. No generated frames."
+    },
+    {
+      "file": "purple-urchin-study.webp",
+      "kind": "offline CPU exterior asset study",
+      "version": "v04",
+      "original_sha256": "41f3721b746d01609c951c90dbc87c5d826c16d5ee3f9c66bf08ecd66a1ffc37",
+      "notes": "Presentation format conversion of original PNG; separate from current runtime asset."
+    },
+    {
+      "file": "monterey-prototype.jpg",
+      "kind": "actual runtime prototype capture",
+      "notes": "Original full capture with attributions and candidate notices."
+    },
+    {
+      "file": "knowledge-preview.jpg",
+      "kind": "actual runtime knowledge-interface preview",
+      "notes": "Kelp source preview; kelp 3D model not bound in pictured scene."
+    }
+  ]
+}

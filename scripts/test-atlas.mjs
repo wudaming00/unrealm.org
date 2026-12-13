@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict'
+import {build} from 'esbuild'
+import {readFileSync,readdirSync} from 'node:fs'
+import {generateKeyPairSync,randomBytes} from 'node:crypto'
+import {pack} from './stage-atlas.mjs'
+const mod=await build({entryPoints:['worker/atlas.ts'],bundle:true,format:'esm',write:false,platform:'node'})
+const {openAtlas}=await import('data:text/javascript;base64,'+Buffer.from(mod.outputFiles[0].contents).toString('base64'))
+const kp=generateKeyPairSync('rsa',{modulusLength:3072})
+const secret=kp.privateKey.export({format:'der',type:'pkcs8'}).toString('base64')
+const pub=kp.publicKey.export({format:'der',type:'spki'})
+const raw=randomBytes(16384),wrapped=pack(raw,'test',pub)
+const open=(buf,slug)=>openAtlas(Uint8Array.from(buf).buffer,slug,secret)
+assert.deepEqual(Buffer.from(await open(wrapped,'test')),raw)
+await assert.rejects(()=>open(wrapped,'other'))
+wrapped[501]^=8
+await assert.rejects(()=>open(wrapped,'test'))
+const read=file=>JSON.parse(readFileSync(file))
+const species=read('worker/species.json'),models=read('worker/species-models.json'),actions=read('worker/species-actions.json')
+let count=0
+for (const {key,slug} of species){
+ const bytes=readFileSync('public/specimens/'+slug+'.atlas')
+ assert.equal(bytes.length,models[key].size+416)
+ assert.equal(bytes.toString('ascii',0,4),'URA1')
+ const paths=read('public/specimens/'+slug+'.motion.json')
+ assert.deepEqual(Object.keys(paths).sort(),actions[key].map(a=>a.key).sort())
+ for(const p of Object.values(paths))assert.ok(p.targets.length>1&&Number.isFinite(p.width)&&p.width>0)
+ for(const prefix of ['','zh/']){
+  const page=readFileSync('public/'+prefix+'species/'+slug+'/index.html','utf8')
+  assert.ok(page.includes('id="motion"')&&page.includes('value="*"'))
+  for(const a of actions[key])assert.ok(page.includes('value="'+a.key+'"'))
+ }
+ count+=actions[key].length
+}
+assert.ok(!readdirSync('public/specimens').some(n=>n.endsWith('.glb')))
+console.log('Authenticated decryption, tamper rejection and bilingual playback menus verified for',species.length,'species and',count,'actions')
+

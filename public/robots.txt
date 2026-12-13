@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /__unrealm_assets/
+
+Sitemap: https://unrealm.org/sitemap.xml
