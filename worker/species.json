@@ -674,5 +674,77 @@
       "This giant centipede shelters in damp leaf litter and rotting wood, where its flattened body fits into narrow gaps.",
       "秘鲁巨人蜈蚣常隐身在潮湿的落叶和朽木之间，扁平的身体便于它钻入狭缝。"
     ]
+  },
+  {
+    "key": "Aardvark",
+    "slug": "aardvark",
+    "latin": "Orycteropus afer",
+    "zh": "土豚",
+    "en": "Aardvark",
+    "group": "Mammal",
+    "tip": [
+      "Follow the snout as it sweeps close to the ground, then watch the four broad claws on each front foot rake backwards.",
+      "先看长吻如何贴地左右探查，再数一数每只前足向后刨土时露出的四枚宽爪。"
+    ],
+    "action": [
+      "alert rest",
+      "静立听声"
+    ],
+    "link": "https://animaldiversity.org/accounts/Orycteropus_afer/",
+    "ref": "https://allatkertialapitvany.hu/orokbefogadhato-allatok/fulike/",
+    "seconds": 3,
+    "photoOnly": true,
+    "naturalHistory": [
+      "An aardvark breaks into ant and termite nests with its spade-shaped claws and sweeps insects into its small mouth with a long, sticky tongue.",
+      "土豚用铲状的爪子破开蚁巢，伸出细长而黏的舌头，把蚂蚁和白蚁卷进小小的嘴里。"
+    ]
+  },
+  {
+    "key": "Antelope_Nyala",
+    "slug": "antelope-nyala",
+    "latin": "Tragelaphus angasii",
+    "zh": "安氏林羚",
+    "en": "Nyala",
+    "group": "Mammal",
+    "tip": [
+      "Follow the white ridge along the bull’s back as his tail lifts in display.",
+      "看雄兽翘起尾巴时，沿背脊延伸的白色长毛怎样立起来。"
+    ],
+    "action": [
+      "attend",
+      "驻足侧听"
+    ],
+    "link": "https://animaldiversity.org/accounts/Tragelaphus_angasii/",
+    "ref": "https://animaldiversity.org/collections/contributors/corel_cd/nyala/",
+    "seconds": 3.6000001095235348,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A male nyala carries spiralling horns and a long fringe beneath his chest and belly. When facing a rival he may raise his white dorsal crest and lift his tail.",
+      "雄性安氏林羚有螺旋形的角，胸腹下垂着一绺长毛。遇上对手时，它会竖起背脊上的白色长毛，翘起尾巴向对方展示。"
+    ]
+  },
+  {
+    "key": "Antelope_Sable",
+    "slug": "antelope-sable",
+    "latin": "Hippotragus niger",
+    "zh": "黑马羚",
+    "en": "Sable antelope",
+    "group": "Mammal",
+    "tip": [
+      "Watch how the ridged horns sweep over the upright mane as the bull lowers his head to feed.",
+      "留意雄羚低头取食时，带环棱的弯角如何从竖鬃上方向前划过。"
+    ],
+    "action": [
+      "savanna walk",
+      "四拍缓行"
+    ],
+    "link": "https://animaldiversity.org/accounts/Hippotragus_niger/",
+    "ref": "https://lex.dk/sabelantilope",
+    "seconds": 2.1333334110677242,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Both sexes grow horns, but mature bulls usually have longer, more strongly curved horns and a black coat. A bull may scrape the ground at a dung site with a forehoof.",
+      "黑马羚雌雄都有角，成年雄羚的角通常更长、更弯，毛色也变为黑色。雄羚还会在粪堆附近用前蹄刨地留下痕迹。"
+    ]
   }
 ]

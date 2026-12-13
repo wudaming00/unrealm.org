@@ -17,6 +17,8 @@ const biomes={
  sea:['#7ed4df','#3086aa','#175a7d','#092a45','#15415c','#0b323e','#6bacb5']
 }
 export function habitat(id,group){
+ if(id==='Antelope_Nyala')return 'woods'
+ if(id==='Aardvark')return 'plains'
  if(/Shark|Tuna|Sunfish|Jelly|Whale|Dolphin|Marlin|Manta/.test(id))return 'sea'
  if(group==='Fish'||/Anemone|Manatee|Ray$|Moray|Hawksbill|SeaTurtle|Octopus|Coral|Seadragon|Seahorse/.test(id))return 'reef'
  if(/Penguin|Puffin|SeaLion|Seal_|Walrus/.test(id))return 'coast'
@@ -253,8 +255,69 @@ function pond(){
  g.userData.rings=rings
  return g
 }
-function makeFood(kind){
+// Local +Z points away from the animal. The lowered edge of the mound
+// meets the tongue; the taller ridges stay behind that contact point.
+function termiteMound(g){
+ const rng=seed(742),pieces=[],c=new T.Color()
+ function clay(x,y,z,w,h,d,color){
+  const geo=new T.IcosahedronGeometry(1,1),p=geo.attributes.position,rgb=[]
+  c.set(color)
+  for(let i=0;i<p.count;i++){
+   const a=p.getX(i),b=p.getY(i),u=p.getZ(i)
+   const r=1+.09*Math.sin(6*a+3*u)*Math.cos(8*b)-.24*b
+   p.setXYZ(i,x+a*w*r,Math.max(0,y+b*h),z+u*d*r)
+   const shade=.84+.18*b+.07*Math.sin(11*a+14*u)
+   rgb.push(c.r*shade,c.g*shade,c.b*shade)
+  }
+  geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3));geo.computeVertexNormals()
+  pieces.push(geo)
+ }
+ clay(0,0,.049,.093,.044,.106,0xb16a3e)
+ for(let i=0;i<7;i++){
+  const a=i*2.4
+  clay(.037*Math.sin(a),.02,.098+.022*Math.cos(a),.026+rng()*.018,.048+rng()*.075,.032,0xc17a4c)
+ }
+ for(let i=0;i<26;i++){
+  const a=i*2.4,r=.07+rng()*.045,s=.005+rng()*.013
+  clay(r*Math.sin(a),0,.043+r*Math.cos(a),s,.78*s,1.23*s,i%2?0xbd7848:0x965131)
+ }
+ const mound=put(g,mergeGeometries(pieces),mat(0xffffff,{vertexColors:true,flatShading:true}))
+ pieces.forEach(o=>o.dispose());mound.castShadow=true;mound.receiveShadow=true
+ const hole=ell(g,0x46281e,0,.037,.001,.026,.005,.019)
+ hole.rotation.x=-.3
+ const workers=new T.Group();g.add(workers)
+ for(const [size,color,offset] of [[.004,0xeec887,0],[.0026,0x793f23,.005]]){
+  const parts=[]
+  for(let i=0;i<16;i++){
+   const a=i*2.4,r=.012+.006*Math.cos(i*2)+offset
+   parts.push(new T.SphereGeometry(size,6,4).scale(.64,.55,1).rotateY(a)
+    .translate(Math.sin(a)*r,.043+r*.3*Math.cos(a),Math.cos(a)*r))
+  }
+  put(workers,mergeGeometries(parts),mat(color));parts.forEach(o=>o.dispose())
+ }
+ g.userData.workers=workers
+}
+function browseShrub(g){
+ const stems=[],wood=mat(0x75512d)
+ for(let i=0;i<8;i++){
+  const x=.078*Math.sin(i*2.4),z=i===0?0:.101+.056*Math.cos(i*2.4)
+  const end=new V(x,i===0?.91:.54+.31*Math.sin(3.6*i),z)
+  const start=new V(x*.18,0,.083),axis=end.clone().sub(start)
+  const stem=new T.CylinderGeometry(.002,.008,axis.length(),7)
+  const mid=start.lerp(end,.5)
+  stem.applyQuaternion(new T.Quaternion().setFromUnitVectors(new V(0,1,0),axis.normalize()))
+  stems.push(stem.translate(mid.x,mid.y,mid.z))
+  const tuft=new T.Group();sprig(tuft,.108,'branch')
+  tuft.position.copy(end);tuft.rotation.z=.32*Math.sin(2*i)
+  g.add(tuft)
+ }
+ put(g,mergeGeometries(stems),wood);stems.forEach(o=>o.dispose())
+ g.traverse(o=>{if(o.isMesh)o.castShadow=true})
+}
+export function makeFood(kind){
  const g=new T.Group()
+ if(kind==='termites')termiteMound(g)
+ if(kind==='shrub')browseShrub(g)
  if(kind==='fish')fish(g)
  if(kind==='grass'||kind==='branch')sprig(g,.118,kind)
  if(kind==='bites'){
@@ -283,7 +346,9 @@ function makeFood(kind){
  }
  return g
 }
-function diet(id,mode){
+export function diet(id,mode){
+ if(id==='Aardvark')return 'termites'
+ if(id==='Antelope_Nyala')return 'shrub'
  if(/Butterfly|Hummingbird/.test(id))return 'flower'
  if(/Anemone|Sunfish|Jelly|Flamingo|Ray$/.test(id))return 'plankton'
  if(/Manatee|Giraffe|Gorilla|MalaysianLeaf|Hawksbill/.test(id))return 'branch'
@@ -395,7 +460,8 @@ function bubbles(){
 }
 
 export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,release,repaint,interact}){
- const mode=habitat(id,group),aquatic=submerged(mode),joints=locate(root)
+ const mode=habitat(id,group),aquatic=submerged(mode),fallback=locate(root)
+ let joints=fallback,contact=null
  const floor=new T.Group(),space=new T.Group(),shadow=makeShadow(),pool=pond(),kind=diet(id,mode),food=makeFood(kind)
  const receiver=put(floor,new T.PlaneGeometry(4,4),new T.ShadowMaterial({opacity:.3,transparent:true,depthWrite:false}))
  receiver.receiveShadow=true;receiver.rotation.x=-Math.PI/2
@@ -423,6 +489,8 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  let clip='',flowX=0,flowZ=0
  let enabled=false,atSea=aquatic,activeMode=mode,slot='',dist=1,start=.32,level=0,initial=true,ratio=1
  const elephant=/Elephant/.test(id),high=/Gorilla|Giraffe/.test(id)
+ const groundedMeal=kind==='termites'||kind==='shrub'||id==='Antelope_Sable'
+ const origin=new V()
  function configureShadow(){
   const use=enabled&&!atSea
   if(use!==renderer.shadowMap.enabled){
@@ -448,7 +516,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   if(!joints.length)return pos.set(-.27,-.045,0)
   joints.forEach(n=>pos.add(n.getWorldPosition(t)))
   pos.divideScalar(joints.length*dist)
-  if(elephant||kind==='flower')return pos
+  if(contact||elephant||kind==='flower')return pos
   // Estimate the outer edge of the mouth from nearby posed surface samples.
   const axis=pos.clone();axis.y=0
   if(!axis.lengthSq())axis.x=-1
@@ -504,24 +572,36 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   }
   configureShadow()
   if(!enabled||!['food','water'].includes(slot))return
+  // Prefer the rig's explicit lip / tongue landmark over an estimated
+  // silhouette, especially when the animal also has a moving jaw.
+  if(groundedMeal){
+   const mark=id==='Aardvark'?(slot==='food'?'tongue_tip':'nose_disc'):'muzzle'
+   contact=root.getObjectByName(mark)
+   joints=contact?[contact]:fallback
+  }
   if(!calibrated.has(name)){
    // The touch point is calculated only once per clip. The clip is restored
    // to its original time even for a mid-sequence scene switch or a seek.
-   let best=Infinity,at=.32,chosen,off
+   let best=Infinity,at=.32,chosen,off,center
    const fixed=atSea||high&&slot==='food'||id==='Penguin_African'&&slot==='food'
    try{
     for(const t of fixed?[.32]:[.12,.2,.28,.34,.4,.48,.55,.62,.7,.78]){
      pose(t)
      const q=sample(),z=q.y-root.position.y/w
      const cost=z+Math.abs(t-.37)*.02
-     if(cost<best){best=cost;chosen=q;at=t;off=q.clone().sub(joint())}
+     if(cost<best){
+      best=cost;chosen=q;at=t;off=q.clone().sub(joint())
+      center=root.position.clone().divideScalar(w)
+     }
     }
    }finally{pose(null)}
-   calibrated.set(name,{at,chosen,off})
+   calibrated.set(name,{at,chosen,off,center})
   }
   const c=calibrated.get(name)
-  start=c.at;pin.copy(c.chosen);aim.copy(c.off)
-  heading.copy(pin);heading.y=0;heading.normalize()
+  start=c.at;pin.copy(c.chosen);aim.copy(c.off);origin.copy(c.center)
+  heading.copy(pin)
+  if(groundedMeal)heading.sub(origin)
+  heading.y=0;heading.normalize()
  }
  function joint(){
   const q=new V()
@@ -589,6 +669,9 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   }
   if(!feeding&&!drinking)return
   touch.copy(joint()).add(aim)
+  // Contact coordinates are sampled at a particular pose. Compensate
+  // for the animated framing target so a rooted prop stays on the ground.
+  if(groundedMeal)pin.copy(calibrated.get(clip).chosen).sub(origin).addScaledVector(root.position,1/dist)
   if(drinking||marsh&&feeding){
    pool.position.set(pin.x,.001,pin.z)
    const r=mode==='litter'||mode==='canopy'?.32:coast?.68:1
@@ -605,10 +688,33 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   const pickup=ease(start-.06,start+.08,t)
   const base=pin.clone()
   let scale=1
+  if(kind==='termites'||kind==='shrub'){
+   food.position.copy(pin).setY(y)
+   food.rotation.y=Math.atan2(heading.x,heading.z)
+   if(kind==='termites'){
+    food.scale.set(1,clamp((pin.y-y)/.042,.55,1.6),1)
+    const insects=food.userData.workers
+    insects.position.x=.002*Math.sin(7*tau*t)
+    insects.scale.setScalar(1-.47*ease(.06,.004,touch.distanceTo(pin)))
+   }else{
+    const height=clamp((pin.y-y-.058)/.91,.065,.81)
+    food.scale.set(1,height,1)
+    for(const tuft of food.children)if(tuft.isGroup)tuft.scale.y=1/height
+    food.rotation.x=.025*Math.sin(3*tau*t)*ease(.09,.005,touch.distanceTo(pin))
+   }
+   return
+  }
   if(kind==='grass'){
    clumps.position.copy(base);clumps.position.y=y
    clumps.rotation.y=Math.atan2(heading.x,heading.z)+.46
    clumps.scale.setScalar(1.22-.23*pickup)
+   if(id==='Antelope_Sable'){
+    // Keep the grazed tuft near 14 cm in this metre-scale edition.
+    clumps.scale.y=.14/(.078*dist)
+    food.position.copy(base).setY(y)
+    food.scale.set(1,(.14-.04*pickup)/(.10*dist),1)
+    return
+   }
   }
   if(elephant){
    base.y=y;leaf.position.copy(base);leaf.scale.setScalar(.75+.45*(1-pickup))

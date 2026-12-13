@@ -16,7 +16,20 @@ wrapped[501]^=8
 await assert.rejects(()=>open(wrapped,'test'))
 const read=file=>JSON.parse(readFileSync(file))
 const species=read('worker/species.json'),models=read('worker/species-models.json'),actions=read('worker/species-actions.json')
-const {habitat}=await import('./atlas-habitat.mjs')
+const {habitat,diet,makeFood}=await import('./atlas-habitat.mjs')
+const {Box3}=await import('three')
+for(const [key,mode,meal] of [
+ ['Aardvark','plains','termites'],
+ ['Antelope_Nyala','woods','shrub'],
+ ['Antelope_Sable','plains','grass']
+]){
+ assert.equal(habitat(key,'Mammal'),mode,key+' habitat')
+ assert.equal(diet(key,mode),meal,key+' diet')
+ const prop=makeFood(meal),bounds=new Box3().setFromObject(prop,true)
+ assert.ok(!bounds.isEmpty()&&bounds.max.y>.04&&Math.abs(bounds.min.y)<.01,key+' grounded food')
+ if(meal==='termites')assert.ok(prop.userData.workers.children.length>0)
+ prop.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})
+}
 const examples={Elephant_Indian:'plains',Penguin_African:'coast',Wolf_Grey:'woods',Flamingo_Greater:'marsh',Insect_GiantMalaysianLeaf:'canopy',Centipede_AmazonianGiant:'litter',Shark_GreatHammerhead:'sea',Anemonefish_Clown:'reef'}
 for(const row of species)if(examples[row.key])assert.equal(habitat(row.key,row.group),examples[row.key])
 let count=0

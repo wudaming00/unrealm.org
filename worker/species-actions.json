@@ -1784,5 +1784,191 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Aardvark": [
+    {
+      "key": "alert_rest",
+      "label": "静立听声",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "walk_search",
+      "label": "低头缓行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "trot",
+      "label": "交替快跑",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "termite_probe",
+      "label": "伸舌舔食白蚁",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "sip",
+      "label": "俯吻饮水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "claw_parry",
+      "label": "抬身挥爪防御",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "recoil",
+      "label": "惊退闪避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "excavate",
+      "label": "交替掘洞",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "scent_sweep",
+      "label": "长吻循迹探嗅",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "soil_kick",
+      "label": "后足向后推土",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Antelope_Nyala": [
+    {
+      "key": "attend",
+      "label": "驻足侧听",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "walk",
+      "label": "林间缓行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "gallop",
+      "label": "疾驰",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "browse",
+      "label": "探枝采叶咀嚼",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "drink",
+      "label": "错步俯身饮水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "horn_feint",
+      "label": "压角前冲威吓",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "bound_aside",
+      "label": "侧跃避险",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "crest_display",
+      "label": "雄兽昂首翘尾竖鬣",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "ritual_march",
+      "label": "展鬣高步示威",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "fly_swat",
+      "label": "转耳甩尾驱虫",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Antelope_Sable": [
+    {
+      "key": "quiet_stand",
+      "label": "驻足拂尾",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "savanna_walk",
+      "label": "四拍缓行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "suspended_trot",
+      "label": "对角腾空快跑",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "crop_leaf",
+      "label": "低头扯食草叶",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "waterhole",
+      "label": "分蹄俯身饮水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "horn_sweep",
+      "label": "低头挑角反击",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "shy_bound",
+      "label": "侧后惊跳",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "dung_scrape",
+      "label": "前蹄刨地留标",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "court_lift",
+      "label": "求偶举前肢",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "scan_tufts",
+      "label": "昂首转耳警戒",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

@@ -295,5 +295,32 @@
     "size": 10449328,
     "encryptedHash": "4d2662da0e48fb74dbe92f8c768f122702eb140d688d33e1bce2cfcc3fb1c98c",
     "trackHash": "1ec374cd13fa816c0a345bd81f482a1853492cd84db7702495e377c44b793613"
+  },
+  "Aardvark": {
+    "key": "Aardvark",
+    "name": "aardvark",
+    "version": 1,
+    "hash": "d648198e71a4b86fb7ec47717ba8ea2ac92a7428cf1a8629036d1fd9e86392b1",
+    "size": 6410444,
+    "encryptedHash": "2a2598651476ef603b2aa1f8b5380c63996b8e66d7723d97adfca441ab0223d4",
+    "trackHash": "9887671ed7f36e6a3bd29a86b449d0454476240718db0b4087930604162ac6d8"
+  },
+  "Antelope_Nyala": {
+    "key": "Antelope_Nyala",
+    "name": "antelope-nyala",
+    "version": 1,
+    "hash": "8ad4e461c8a3c61b0222d8d38ce5a9f76641e806955bed2b8160308f53d7d341",
+    "size": 7730844,
+    "encryptedHash": "e5323f5dcad23c88d041d40bee031ba556c3833234da39603ff8607ec2bf139e",
+    "trackHash": "202f53c1cf186c3bb0967914a19c3e670dbd56979e8f069f43bf7f917e0c310f"
+  },
+  "Antelope_Sable": {
+    "key": "Antelope_Sable",
+    "name": "antelope-sable",
+    "version": 1,
+    "hash": "2b2391fdf83876869713e209ddabb0822767cec0793e778dc3e441682dc285ff",
+    "size": 4655584,
+    "encryptedHash": "94c74fa5a6ed48572ad42bacd54d54488759c18726faa49665997bc5eafe7ed4",
+    "trackHash": "30236ab8020f2308eb6488c16c1c0a0f52194292ec16086b9f3a79498b32fc64"
   }
 }
