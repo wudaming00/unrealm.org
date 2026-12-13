@@ -589,7 +589,8 @@
     "/specimens/beaver-eurasian.atlas": {
       "asset": "/__unrealm_assets/0c80fc208a7126183c62efb812ced2b8a52cd0b2e1a4423ec62915df74ce30ac.bin",
       "type": "application/octet-stream",
-      "sha256": "0488fbd2b60b61715fcb62e31e1dd9593d5640a10581811d4f6ea8bf5cc8c95b"
+      "sha256": "0488fbd2b60b61715fcb62e31e1dd9593d5640a10581811d4f6ea8bf5cc8c95b",
+      "commit": "269646d02b3884ffcf3a59003ea3bb4e29c821b4"
     },
     "/specimens/beaver-eurasian.motion.json": {
       "asset": "/__unrealm_assets/d3c68c54a2d6bdbc3f0d375f12d09e01d3db6989803aa735618c67be00390acc.bin",
@@ -634,7 +635,8 @@
     "/specimens/binturong.atlas": {
       "asset": "/__unrealm_assets/5a4988f9afb4fae0f3dad77e92cc6aa0f7302e6c36451a8cf056842378d82238.bin",
       "type": "application/octet-stream",
-      "sha256": "153cb64d7f033e733f636a0ed2b4e14a16bbe07c6532fad2351fb581aa64fe61"
+      "sha256": "153cb64d7f033e733f636a0ed2b4e14a16bbe07c6532fad2351fb581aa64fe61",
+      "commit": "269646d02b3884ffcf3a59003ea3bb4e29c821b4"
     },
     "/specimens/binturong.motion.json": {
       "asset": "/__unrealm_assets/9db7afde940c41b3cadf2f851d76fceee2323baf3abd80360818824af75f7082.bin",
@@ -649,7 +651,8 @@
     "/specimens/bison-european.atlas": {
       "asset": "/__unrealm_assets/678dd97e596aded3275ff4edbb0fc78d85b0597c5ae2828019d0828975a97797.bin",
       "type": "application/octet-stream",
-      "sha256": "35b94af6ef60685ca07bb23fcef63ae59d1e8a8f4f25fe5e3b0ce2c69c6e47b9"
+      "sha256": "35b94af6ef60685ca07bb23fcef63ae59d1e8a8f4f25fe5e3b0ce2c69c6e47b9",
+      "commit": "269646d02b3884ffcf3a59003ea3bb4e29c821b4"
     },
     "/specimens/bison-european.motion.json": {
       "asset": "/__unrealm_assets/b9e5f67029788fd40b15081d0c5d60b1b31304c8257c1f7e90598e904569bea4.bin",

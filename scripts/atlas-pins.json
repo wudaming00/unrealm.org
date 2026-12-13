@@ -1,0 +1,14 @@
+{
+  "beaver-eurasian": {
+    "sha256": "0488fbd2b60b61715fcb62e31e1dd9593d5640a10581811d4f6ea8bf5cc8c95b",
+    "commit": "269646d02b3884ffcf3a59003ea3bb4e29c821b4"
+  },
+  "binturong": {
+    "sha256": "153cb64d7f033e733f636a0ed2b4e14a16bbe07c6532fad2351fb581aa64fe61",
+    "commit": "269646d02b3884ffcf3a59003ea3bb4e29c821b4"
+  },
+  "bison-european": {
+    "sha256": "35b94af6ef60685ca07bb23fcef63ae59d1e8a8f4f25fe5e3b0ce2c69c6e47b9",
+    "commit": "269646d02b3884ffcf3a59003ea3bb4e29c821b4"
+  }
+}

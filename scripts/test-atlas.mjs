@@ -4,7 +4,7 @@ import {readFileSync,readdirSync} from 'node:fs'
 import {generateKeyPairSync,randomBytes} from 'node:crypto'
 import {pack} from './stage-atlas.mjs'
 const mod=await build({entryPoints:['worker/atlas.ts'],bundle:true,format:'esm',write:false,platform:'node'})
-const {openAtlas}=await import('data:text/javascript;base64,'+Buffer.from(mod.outputFiles[0].contents).toString('base64'))
+const {openAtlas,repositoryBytes,atlasResponse}=await import('data:text/javascript;base64,'+Buffer.from(mod.outputFiles[0].contents).toString('base64'))
 const kp=generateKeyPairSync('rsa',{modulusLength:3072})
 const secret=kp.privateKey.export({format:'der',type:'pkcs8'}).toString('base64')
 const pub=kp.publicKey.export({format:'der',type:'spki'})
@@ -17,6 +17,45 @@ await assert.rejects(()=>open(wrapped,'test'))
 const read=file=>JSON.parse(readFileSync(file))
 const species=read('worker/species.json'),models=read('worker/species-models.json'),actions=read('worker/species-actions.json')
 const taxa=read('scripts/atlas-taxa.json')
+// The network path is only used for the immutable published ciphertext.
+// Exercise the same checks against a local fixture on CI.
+{
+ const original=globalThis.fetch
+ const pins=read('scripts/atlas-pins.json')
+ const files=read('worker/asset-manifest.json').files
+ const entries=Object.values(models).filter(m=>files['/specimens/'+m.name+'.atlas']?.commit)
+ for(const m of entries){
+  const pin=pins[m.name],entry=files['/specimens/'+m.name+'.atlas']
+  assert.equal(entry.commit,pin.commit)
+  assert.equal(m.encryptedHash,pin.sha256)
+ }
+ assert.ok(entries.length>0)
+ const m=entries[0],slug=m.name,entry=files['/specimens/'+slug+'.atlas']
+ const file=readFileSync('public/specimens/'+slug+'.atlas')
+ const readBytes=()=>repositoryBytes(slug,entry.commit,m.size,m.encryptedHash)
+ let fetched=0
+ try{
+  globalThis.fetch=async(url,opts)=>{
+   assert.equal(url,'https://raw.githubusercontent.com/wudaming00/unrealm.org/'+entry.commit+'/public/specimens/'+slug+'.atlas')
+   assert.equal(opts.redirect,'manual')
+   assert.equal(opts.headers,undefined)
+   fetched++
+   return new Response(file)
+  }
+  const head=await atlasResponse(new Request('https://unrealm.org/specimens/'+slug+'.glb',{method:'HEAD'}),{},slug,entry)
+  assert.equal(head.status,200)
+  assert.equal(fetched,0)
+  assert.ok(file.equals(Buffer.from(await readBytes())))
+  assert.equal(fetched,1)
+  file[400]^=1
+  await assert.rejects(readBytes)
+  globalThis.fetch=async()=>new Response(file.subarray(0,530))
+  await assert.rejects(readBytes)
+  globalThis.fetch=async()=>new Response(null,{status:302})
+  await assert.rejects(readBytes)
+  assert.equal((await atlasResponse(new Request('https://unrealm.org/'),{ATLAS_UNWRAP_V1:'unused'},slug,entry)).status,503)
+ }finally{globalThis.fetch=original}
+}
 assert.deepEqual(Object.keys(taxa).sort(),species.map(s=>s.key).sort())
 const actualSpecies=new Set(Object.values(taxa).map(t=>t.species)).size
 assert.equal(taxa.Bear_Grizzly.rank,'subspecies')

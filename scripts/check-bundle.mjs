@@ -26,7 +26,11 @@ for(const file of authored){
  const entry=manifest.files[relative];
  assert(!!entry,`Missing asset map entry: ${file}`);
  const output=path.join('dist/client','.'+entry.asset);
- assert(statSync(output).isFile()&&hash(file)===hash(output),`Build changed authored file: ${file}`);
+ if(entry.commit){
+  const pin=JSON.parse(readFileSync('scripts/atlas-pins.json','utf8'))[path.basename(file,'.atlas')];
+  assert(/^\/specimens\/[a-z0-9-]+\.atlas$/.test(relative)&&pin?.commit===entry.commit
+   &&pin.sha256===entry.sha256&&hash(file)===pin.sha256&&!existsSync(output),`Invalid encrypted reference: ${file}`);
+ }else assert(statSync(output).isFile()&&hash(file)===hash(output),`Build changed authored file: ${file}`);
  assert(!existsSync(path.join('dist/client',relative)),`Original public asset path remains: ${relative}`);
  assert(entry.asset.startsWith('/__unrealm_assets/')&&entry.asset.endsWith('.bin'),`Non-opaque asset target: ${relative}`);
 }

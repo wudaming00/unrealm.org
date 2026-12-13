@@ -28,6 +28,10 @@ for(const route of ["/","/zh/?nonce=qa","/assets/ocean-study.mp4?x=a%2Fb&x=c","/
 for(const [route,entry] of Object.entries(manifest.files)){
  if(route.endsWith("/index.html"))continue;
  const response=await request(TARGET,route);
+ if(entry.commit){
+  assert(route.endsWith(".atlas")&&response.status===404,"Remote ciphertext unexpectedly served: "+route);
+  continue;
+ }
  assert(response.status===(route==="/404.html"?404:200)&&hash(response.body)===entry.sha256,"Public asset changed: "+route);
  assert(response.headers["content-type"]===entry.type,"Wrong original MIME: "+route);
  if(route!=="/404.html")assert(!response.headers["x-robots-tag"],"Normal asset accidentally noindexed: "+route);
