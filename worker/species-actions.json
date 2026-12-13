@@ -1424,5 +1424,179 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Shark_GreatHammerhead": [
+    {
+      "key": "coasting_descent",
+      "label": "缓降滑行休息",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "bluewater_cruise",
+      "label": "摆尾巡游",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "sprint_ascent",
+      "label": "加速上冲",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "gulp_and_swallow",
+      "label": "收颌吞咽",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "ram_ventilation",
+      "label": "迎流张口过鳃换水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "lunge_and_bite",
+      "label": "俯冲突咬",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "breakaway_turn",
+      "label": "折身急转避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "rolled_swim",
+      "label": "侧倾借背鳍巡游",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "bottom_scan",
+      "label": "贴底摆头探查",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Elephant_AfricanSavannah": [
+    {
+      "key": "quiet_stand",
+      "label": "静立换重",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "measured_walk",
+      "label": "稳步前行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "brisk_stride",
+      "label": "快步奔行",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "grass_gather",
+      "label": "拢草卷送入口",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "draw_water",
+      "label": "吸水举鼻注入口中",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "ear_threat",
+      "label": "张耳前冲威吓",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "step_away",
+      "label": "收鼻后撤",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "wind_scent",
+      "label": "扬鼻探嗅",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "cooling_fan",
+      "label": "双耳扇风散热",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "flank_swish",
+      "label": "甩尾驱虫",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Insect_GiantMalaysianLeaf": [
+    {
+      "key": "rest",
+      "label": "静伏与触角轻探",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "amble",
+      "label": "交替探步",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "brisk_walk",
+      "label": "加快换足",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "leaf_feed",
+      "label": "侧首啃叶",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "dew_sip",
+      "label": "低头探饮露滴",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "mantle_guard",
+      "label": "前足护头（防御替代）",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "reverse_escape",
+      "label": "后退避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "leaf_sway",
+      "label": "拟叶随风摇摆",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "test_foothold",
+      "label": "前足展叶试探落点",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

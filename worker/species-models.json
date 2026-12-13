@@ -241,5 +241,32 @@
     "size": 3021016,
     "encryptedHash": "b06d73ccfa8a01031b6cc0b809e09f79f422962c828b9c1440a83ca68627b39c",
     "trackHash": "9475f563c95bc4f6685fa42d6fe51745394f9fa54da7289a2fca68b35cc24e48"
+  },
+  "Shark_GreatHammerhead": {
+    "key": "Shark_GreatHammerhead",
+    "name": "shark-greathammerhead",
+    "version": 1,
+    "hash": "dd45032ac41a541789e6d64d9c3949291a28a85818c257c92dbcbb9476e48813",
+    "size": 3345648,
+    "encryptedHash": "e5cebf938da0f6b29d35f201d93fe09dd5d8556efed35c8daae4cde3f8e57c29",
+    "trackHash": "c78dcb23fe5bcdba96fde108ebdcbb7a993821bc2695c13b4092a520572bd4e1"
+  },
+  "Elephant_AfricanSavannah": {
+    "key": "Elephant_AfricanSavannah",
+    "name": "elephant-africansavannah",
+    "version": 1,
+    "hash": "2f9cc894a6ef9473b9ecbd69390ba32c613904c32921fb44a3335658d4d5f49c",
+    "size": 6185632,
+    "encryptedHash": "5b98dd252138fe30a20b47ced5a2ed75af76575a4efe5d035b0cabd44f60035b",
+    "trackHash": "da37fbce169380011037cb0e5aa57c4490321c4d9f5e6991897f273aeef9c637"
+  },
+  "Insect_GiantMalaysianLeaf": {
+    "key": "Insect_GiantMalaysianLeaf",
+    "name": "insect-giantmalaysianleaf",
+    "version": 1,
+    "hash": "8e2645582cae821770dbb5e740212802600913149ce1062a120e74d4794935aa",
+    "size": 2650004,
+    "encryptedHash": "bd9028fd88ee691b3f4693d8a3a0490da3d6b379de09be49d2094b04b921817d",
+    "trackHash": "776a9b2283441e0599fdac6fb362808b7dcff1ce250d1e522db275b3fdecf4e3"
   }
 }

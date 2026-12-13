@@ -530,5 +530,77 @@
       "Each African penguin has its own pattern of black spots below a single curved chest band. Stiff flippers drive it through the water while the legs and tail help it steer.",
       "南非企鹅的白胸上有一道弧形黑带，带下的斑点排列因个体而异。潜游时，它靠坚挺的鳍肢推进，用后肢和短尾调整方向。"
     ]
+  },
+  {
+    "key": "Shark_GreatHammerhead",
+    "slug": "shark-greathammerhead",
+    "latin": "Sphyrna mokarran",
+    "zh": "无沟双髻鲨",
+    "en": "Great Hammerhead Shark",
+    "group": "Fish",
+    "tip": [
+      "Follow the outer ends of the hammer as the shark banks, then watch the longer upper lobe of the tail sweep past.",
+      "看它侧倾时锤形头部两端的高低变化，再留意尾鳍更长的上叶怎样横扫。"
+    ],
+    "action": [
+      "bluewater cruise",
+      "摆尾巡游"
+    ],
+    "link": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-hammerhead/",
+    "ref": "https://australian.museum/learn/animals/fishes/great-hammerhead-sphyrna-mokarran/",
+    "seconds": 4.400000061839819,
+    "photoOnly": true,
+    "naturalHistory": [
+      "An adult great hammerhead has a shallow notch in the middle of its nearly straight forehead. Pores under the broad head help it sense the electric fields of rays hidden in sand.",
+      "成年的无沟双髻鲨头部前缘近乎平直，正中有一道浅凹。宽头下方的感受孔能帮助它探测藏在沙里的鳐类发出的微弱电信号。"
+    ]
+  },
+  {
+    "key": "Elephant_AfricanSavannah",
+    "slug": "elephant-africansavannah",
+    "latin": "Loxodonta africana",
+    "zh": "非洲草原象",
+    "en": "African savanna elephant",
+    "group": "Mammal",
+    "tip": [
+      "Follow the swing of the trunk between the tusks and watch how the outer edge of each ear lags behind its base.",
+      "留意长鼻怎样从两根象牙之间摆过，以及每次扇耳时耳缘怎样稍迟于耳根转动。"
+    ],
+    "action": [
+      "measured walk",
+      "稳步前行"
+    ],
+    "link": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+    "ref": "https://commons.wikimedia.org/wiki/File:Savanna_Elephant_(Loxodonta_africana)_big_bull_..._(52720114575).jpg",
+    "seconds": 3.5000000782310963,
+    "photoOnly": true,
+    "naturalHistory": [
+      "An African savanna elephant uses its muscular trunk both to breathe and to pick things up. Its broad, triangular ears help it shed heat.",
+      "非洲草原象用肌肉发达的长鼻呼吸和拾取物体。它那宽大、近三角形的耳朵还可以帮助身体散热。"
+    ]
+  },
+  {
+    "key": "Insect_GiantMalaysianLeaf",
+    "slug": "insect-giantmalaysianleaf",
+    "latin": "Phyllium giganteum",
+    "zh": "马来西亚巨人叶䗛",
+    "en": "Giant Malaysian leaf insect",
+    "group": "Insect",
+    "tip": [
+      "Watch how the broad flanges on the forelegs change the outline around the head when the insect draws them in.",
+      "留意前足收拢时，腿节两侧的宽大片状突起怎样遮住头部轮廓。"
+    ],
+    "action": [
+      "amble",
+      "交替探步"
+    ],
+    "link": "https://www.tokyo-zoo.net/en/tama/encyclopedia/giant-leaf-insect/index.html",
+    "ref": "https://fractiondinstant.fr/phyllium-giganteum/",
+    "seconds": 4,
+    "photoOnly": true,
+    "naturalHistory": [
+      "The yellow-green adults resemble leaves and reach about 10 cm in length. Females can reproduce without mating, dropping dark eggs from the branches.",
+      "黄绿色成虫体长约十厘米，外形酷似一片树叶。雌虫无需交配也能繁殖，产下的深色卵会从枝头落下。"
+    ]
   }
 ]
