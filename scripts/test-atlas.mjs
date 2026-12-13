@@ -18,6 +18,12 @@ const read=file=>JSON.parse(readFileSync(file))
 const species=read('worker/species.json'),models=read('worker/species-models.json'),actions=read('worker/species-actions.json')
 let count=0
 for (const {key,slug,photoOnly} of species){
+ if(photoOnly){
+  const slots=['rest','locomotion','fast','food','water','attack','evade','special']
+  const order=actions[key].map(item=>slots.indexOf(item.slot))
+  assert.deepEqual([...new Set(order)],slots.map((_,i)=>i),slug+' missing behaviour or first play order')
+  assert.deepEqual(order,[...order].sort((a,b)=>a-b),slug+' playlist sequence')
+ }
  const bytes=readFileSync('public/specimens/'+slug+'.atlas')
  assert.equal(bytes.length,models[key].size+416)
  assert.equal(bytes.toString('ascii',0,4),'URA1')
@@ -32,7 +38,8 @@ for (const {key,slug,photoOnly} of species){
   assert.equal(page.includes(photoText),!!photoOnly,slug+' photo reference mismatch')
   assert.equal(page.includes(motionText),!photoOnly,slug+' video reference mismatch')
   assert.match(page,/<p class="biology">[^<]{8,}<\/p>/,slug+' missing species information')
-  for(const a of actions[key])assert.ok(page.includes('value="'+a.key+'"'))
+  const playOrder=[...page.matchAll(/<option value="([a-z0-9_]+)"/g)].map(m=>m[1])
+  assert.deepEqual(playOrder,actions[key].map(t=>t.key),slug+' page order')
  }
  count+=actions[key].length
 }

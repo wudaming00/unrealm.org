@@ -132,9 +132,9 @@
       "sha256": "90fbbe0d365d09e3fa0b11d94196d8a4eca57422a10e3b0aa4f7582252dbaec4"
     },
     "/species/beetle-goliath/index.html": {
-      "asset": "/__unrealm_assets/7c4e01dd1d6a303eb565438a96da4f2d8e6c9d16dcfece062e3c5f68309c035b.bin",
+      "asset": "/__unrealm_assets/6a67dba43afe3ff47b9aed47d2aac574757120ac123cd525d2611e85dfeb807b.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "73494b168484e88ae048d7dd5c9a7a4eb9648a97940fa1a129850fac5b8293d4"
+      "sha256": "076b36b63a43ecbe88fadcd4239b032b034dfc19da1abe8a6f3715abb12c583b"
     },
     "/species/beetle-sacredscarab/index.html": {
       "asset": "/__unrealm_assets/517c09fcf30c825b51538a1a60e6ae108d0e077c17ab04fdb37d1cf39f6134dd.bin",
@@ -182,9 +182,9 @@
       "sha256": "24d46224167b21fa21985cc86bd6a1100253e13eeb4bf05b6c844130d03dee9d"
     },
     "/species/lion-african/index.html": {
-      "asset": "/__unrealm_assets/88b02bec9ce922eeeb31fcacbbcbb5ebdea1136a1d344cbaa273482a85b5e0bb.bin",
+      "asset": "/__unrealm_assets/c358ffbc407a88a90fd2173c7b2ee0193c89310b28865ad4a90ce3a817cf3424.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "0b011c91a4268c0c260557233d0c529309a314e64afe82af5ce9128cb3f61b67"
+      "sha256": "88a3998568bb0ffca22673d75078b2935f43bdf82bf6ca42effc914faee601d2"
     },
     "/species/lizard-komododragon/index.html": {
       "asset": "/__unrealm_assets/01959662cb961632547c36bdf0cba77b318b6928b9bcf6e5eba384cd0f7502c7.bin",
@@ -202,9 +202,9 @@
       "sha256": "ba5d37d5dc5bee61da02b113c83a342be9fcf125824d7babe94ed4a899851085"
     },
     "/species/tuna-pacificbluefin/index.html": {
-      "asset": "/__unrealm_assets/d5d925e232963b6da0d52bef7beed698c857caefffd37f265d2dc1636d5294dd.bin",
+      "asset": "/__unrealm_assets/114230bc9914f8b4b79bf4669ead784ed65812d94f135d2168b4553a992bd734.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "a08ca94fd7f20194a169216ada6ecab0a093091a5ec3de95801ef583cb4c81ff"
+      "sha256": "dc571333f9178264609e496726b64ad85ca14f77274d310688610087afa028d9"
     },
     "/species/turtle-hawksbill/index.html": {
       "asset": "/__unrealm_assets/43327a8c2c554cca716c1aa535e9c7102868ad69aa7abd9e4dd96227f9969126.bin",
@@ -662,9 +662,9 @@
       "sha256": "1e46a10cc5e440936d51af0a4440c1c11a1e3c557edfaa3ccde4ce5f8237993a"
     },
     "/zh/species/beetle-goliath/index.html": {
-      "asset": "/__unrealm_assets/e8c1029021f28d6ad26f481c88764811ddee1ff6203072172cc73c418c393d21.bin",
+      "asset": "/__unrealm_assets/3f47f26afea360fb3767bd059e2c99af87ea9aae573f479710dfa6bc54fe4c95.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "ffc797986c8f27c4c969a8b7c3fd7717c714b31c975d8551239833622d0e620b"
+      "sha256": "824151ae65196b6b73984a0f2d9b6c42293bb82daea5400ebc9396e886bc341a"
     },
     "/zh/species/beetle-sacredscarab/index.html": {
       "asset": "/__unrealm_assets/f7f659397cd46953a655b6c32c2613ef6a603cce1af0d33d38f6dfed6b04dc31.bin",
@@ -712,9 +712,9 @@
       "sha256": "e12ebd4c8e83913336a1d87aaf77d07410ed0c037cead907334848918127754d"
     },
     "/zh/species/lion-african/index.html": {
-      "asset": "/__unrealm_assets/fc2a87e591223b0e01d1810fe12844053c25ea94c41384519842479ffa6a343d.bin",
+      "asset": "/__unrealm_assets/17def7bdd1d2b9114318f016171fe8a4e34a3f1a5725ed3604ed04dae66b7733.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "a817bb5c9560122ab74764c0f9c79331409e7e3ac60dcd6a38d677c420e13812"
+      "sha256": "9eb16bb0a3293aadb9dca44e0fcc658316d6d647f851aa0b6cb03a681736f666"
     },
     "/zh/species/lizard-komododragon/index.html": {
       "asset": "/__unrealm_assets/212c37641229853d64c63f443a1cfb668f5a36c2f8e319941dc1a804fb18bc80.bin",
@@ -732,9 +732,9 @@
       "sha256": "f6c72ac04f4db519cb4ececb3322f4c4e7b8bba4abc57f6b64e35395651dad4c"
     },
     "/zh/species/tuna-pacificbluefin/index.html": {
-      "asset": "/__unrealm_assets/557b6218d9ca0c2dffff06c491f5abcd958b8fb9c453c2efb50223b79b144453.bin",
+      "asset": "/__unrealm_assets/a566c5dd4a4ec5a8b51845695e31d073221be58d148e1e161e5ce8b91b02c768.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "d8f4b2b0591a21e339649950807eb785a95b9692329a23238024e46397f78fa2"
+      "sha256": "0d1dfc074f0736465fbc4b8aaffec76dec90f95c848dfccc4277626532ba3d85"
     },
     "/zh/species/turtle-hawksbill/index.html": {
       "asset": "/__unrealm_assets/9f8726751c7f9946b9c7b503e82dff6a2b613a55bfd7d89297dba0172cd33f28.bin",

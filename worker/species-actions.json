@@ -1011,205 +1011,244 @@
   ],
   "Beetle_Goliath": [
     {
-      "key": "ambling",
-      "label": "交替支撑缓行",
-      "kind": "base"
-    },
-    {
       "key": "resting",
       "label": "停驻试触",
-      "kind": "base"
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "ambling",
+      "label": "交替支撑缓行",
+      "kind": "base",
+      "slot": "locomotion"
     },
     {
       "key": "hurried_stride",
       "label": "抬身快步",
-      "kind": "base"
+      "kind": "base",
+      "slot": "fast"
     },
     {
       "key": "fruit_feeding",
       "label": "俯身刮食熟果",
-      "kind": "base"
+      "kind": "base",
+      "slot": "food"
     },
     {
       "key": "moisture_sip",
       "label": "低伏吸取表面水分",
-      "kind": "base"
+      "kind": "base",
+      "slot": "water"
     },
     {
       "key": "horn_lift",
       "label": "压角前顶上挑",
-      "kind": "base"
+      "kind": "base",
+      "slot": "attack"
     },
     {
       "key": "retreat",
       "label": "收触角斜退避让",
-      "kind": "base"
+      "kind": "base",
+      "slot": "evade"
     },
     {
       "key": "fan_display",
       "label": "张合鳃叶触角",
-      "kind": "species"
+      "kind": "species",
+      "slot": "special"
     },
     {
       "key": "foreleg_probe",
       "label": "前足探抓树皮",
-      "kind": "species"
+      "kind": "species",
+      "slot": "special"
     },
     {
       "key": "horn_guard",
       "label": "叉角侧摆护位",
-      "kind": "species"
+      "kind": "species",
+      "slot": "special"
     }
   ],
   "Lynx_Eurasian": [
     {
       "key": "alert_rest",
       "label": "站立休息与缓慢呼吸",
-      "kind": "base"
+      "kind": "base",
+      "slot": "rest"
     },
     {
       "key": "forest_walk",
       "label": "林间四拍缓行",
-      "kind": "base"
+      "kind": "base",
+      "slot": "locomotion"
     },
     {
       "key": "spring_trot",
       "label": "腾空对角快跑",
-      "kind": "base"
+      "kind": "base",
+      "slot": "fast"
     },
     {
       "key": "tear_and_chew",
       "label": "俯身咬取与仰头咀嚼",
-      "kind": "base"
+      "kind": "base",
+      "slot": "food"
     },
     {
       "key": "lap_water",
       "label": "屈肘低头舔水",
-      "kind": "base"
+      "kind": "base",
+      "slot": "water"
     },
     {
       "key": "forepaw_strike",
       "label": "压肩突袭与前掌拍击",
-      "kind": "base"
+      "kind": "base",
+      "slot": "attack"
     },
     {
       "key": "side_bound",
       "label": "收身侧后方跳避",
-      "kind": "base"
+      "kind": "base",
+      "slot": "evade"
     },
     {
       "key": "ear_triangulation",
       "label": "转动耳簇循声探查",
-      "kind": "species"
+      "kind": "species",
+      "slot": "special"
     },
     {
       "key": "snow_stalk",
       "label": "伏身雪地高抬掌潜行",
-      "kind": "species"
+      "kind": "species",
+      "slot": "special"
     },
     {
       "key": "territorial_call",
       "label": "举颏张口领地呼叫",
-      "kind": "species"
+      "kind": "species",
+      "slot": "special"
     }
   ],
   "Tuna_PacificBluefin": [
     {
-      "key": "bluewater_cruise",
-      "label": "尾柄巡游",
-      "kind": "base"
-    },
-    {
       "key": "coast",
       "label": "展鳍缓滑",
-      "kind": "base"
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "bluewater_cruise",
+      "label": "尾柄巡游",
+      "kind": "base",
+      "slot": "locomotion"
     },
     {
       "key": "drive",
       "label": "收鳍加速",
-      "kind": "base"
+      "kind": "base",
+      "slot": "fast"
     },
     {
       "key": "engulf",
       "label": "吞食与咽送",
-      "kind": "base"
+      "kind": "base",
+      "slot": "food"
     },
     {
       "key": "flow",
       "label": "张口迎流换鳃水",
-      "kind": "base"
+      "kind": "base",
+      "slot": "water"
     },
     {
       "key": "intercept",
       "label": "斜上截击",
-      "kind": "base"
+      "kind": "base",
+      "slot": "attack"
     },
     {
       "key": "slip",
       "label": "折向急避",
-      "kind": "base"
+      "kind": "base",
+      "slot": "evade"
     },
     {
       "key": "sounding",
       "label": "折鳍潜降",
-      "kind": "species"
+      "kind": "species",
+      "slot": "special"
     },
     {
       "key": "shoal_bank",
       "label": "侧倾绕群",
-      "kind": "species"
+      "kind": "species",
+      "slot": "special"
     },
     {
       "key": "upwell",
       "label": "深层上浮滑行",
-      "kind": "species"
+      "kind": "species",
+      "slot": "special"
     }
   ],
   "Lion_African": [
     {
-      "key": "amble",
-      "label": "巡视慢行",
-      "kind": "base"
-    },
-    {
       "key": "lookout",
       "label": "驻足环顾",
-      "kind": "base"
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "amble",
+      "label": "巡视慢行",
+      "kind": "base",
+      "slot": "locomotion"
     },
     {
       "key": "bound",
       "label": "疾驰",
-      "kind": "base"
+      "kind": "base",
+      "slot": "fast"
     },
     {
       "key": "tear_and_chew",
       "label": "咬住撕扯后咀嚼",
-      "kind": "base"
+      "kind": "base",
+      "slot": "food"
     },
     {
       "key": "lap",
       "label": "伏身舔水",
-      "kind": "base"
+      "kind": "base",
+      "slot": "water"
     },
     {
       "key": "paw_strike",
       "label": "前扑挥掌",
-      "kind": "base"
+      "kind": "base",
+      "slot": "attack"
     },
     {
       "key": "sidestep",
       "label": "侧闪退避",
-      "kind": "base"
+      "kind": "base",
+      "slot": "evade"
     },
     {
       "key": "roar",
       "label": "昂首长吼",
-      "kind": "species"
+      "kind": "species",
+      "slot": "special"
     },
     {
       "key": "mane_shake",
       "label": "甩头抖鬃",
-      "kind": "species"
+      "kind": "species",
+      "slot": "special"
     }
   ]
 }
