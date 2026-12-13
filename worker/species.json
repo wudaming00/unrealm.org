@@ -302,5 +302,81 @@
     "link": "https://en.wikipedia.org/wiki/Pterois_volitans",
     "ref": "https://commons.wikimedia.org/wiki/File:Pterois_volitans_-_redlion_fish_-_aug_29_2016.webm",
     "seconds": 2.57
+  },
+  {
+    "key": "018_Ocean_Sunfish",
+    "slug": "018-ocean-sunfish",
+    "latin": "Mola mola",
+    "zh": "翻车鱼",
+    "en": "Ocean sunfish",
+    "group": "Fish",
+    "action": [
+      "Fin strokes and glide",
+      "胸鳍划水与悬停"
+    ],
+    "tip": [
+      "Compare the tall dorsal fin with its counterpart below the body during the glide.",
+      "滑行时，对比身体上方高耸的背鳍和下方臀鳍的摆动。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Ocean_sunfish",
+    "ref": "https://commons.wikimedia.org/wiki/File:Ocean_sunfish_-_2014_11_08.ogv",
+    "seconds": 2.57
+  },
+  {
+    "key": "030_Blacktip_Reef_Shark",
+    "slug": "030-blacktip-reef-shark",
+    "latin": "Carcharhinus melanopterus",
+    "zh": "黑鳍礁鲨",
+    "en": "Blacktip reef shark",
+    "group": "Fish",
+    "action": [
+      "Banked turn",
+      "上仰转弯"
+    ],
+    "tip": [
+      "Track the dark tip of the dorsal fin as the shark banks into a turn.",
+      "转弯时盯住背鳍的黑色尖端，观察身体侧倾和尾部摆动的先后顺序。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Blacktip_reef_shark",
+    "ref": "https://commons.wikimedia.org/wiki/File:Carcharhinus_melanopterus2010.ogv",
+    "seconds": 1.47
+  },
+  {
+    "key": "035_Spotted_Eagle_Ray",
+    "slug": "035-spotted-eagle-ray",
+    "latin": "Aetobatus narinari",
+    "zh": "斑点鹰鳐",
+    "en": "Spotted eagle ray",
+    "group": "Fish",
+    "action": [
+      "Gliding over a reef",
+      "拍翼掠礁"
+    ],
+    "tip": [
+      "Follow the wave along the spotted pectoral fins from the front edge to the tips.",
+      "顺着斑点密布的胸鳍，观察起伏怎样从前缘传向鳍尖。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Spotted_eagle_ray",
+    "ref": "https://commons.wikimedia.org/wiki/File:Spotted_eagle_ray_(Aetobatus_narinari)_in_the_Caribbean.webm",
+    "seconds": 2.57
+  },
+  {
+    "key": "040_Giant_Moray_Eel",
+    "slug": "040-giant-moray-eel",
+    "latin": "Gymnothorax javanicus",
+    "zh": "巨型海鳗",
+    "en": "Giant moray",
+    "group": "Fish",
+    "action": [
+      "Emerging from cover",
+      "从珊瑚间探出"
+    ],
+    "tip": [
+      "Watch the angle of the head change as the long body emerges from a gap in the reef.",
+      "观察细长的身体从礁石间探出时，头部与躯干的夹角怎样变化。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Giant_moray",
+    "ref": "https://commons.wikimedia.org/wiki/File:Gymnothorax_javanicus_(by_night).webm",
+    "seconds": 1.47
   }
 ]

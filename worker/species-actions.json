@@ -805,5 +805,208 @@
       "label": "围拢猎物",
       "kind": "species"
     }
+  ],
+  "018_Ocean_Sunfish": [
+    {
+      "key": "hover",
+      "label": "悬停",
+      "kind": "base"
+    },
+    {
+      "key": "cruise",
+      "label": "巡游",
+      "kind": "base"
+    },
+    {
+      "key": "surge",
+      "label": "快速移动",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "water",
+      "label": "补水机制",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "捕食咬合",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "scull",
+      "label": "划鳍悬停",
+      "kind": "species"
+    },
+    {
+      "key": "turn",
+      "label": "转向",
+      "kind": "species"
+    },
+    {
+      "key": "bask",
+      "label": "侧身晒背",
+      "kind": "species"
+    }
+  ],
+  "030_Blacktip_Reef_Shark": [
+    {
+      "key": "slow_cruise",
+      "label": "低速巡游",
+      "kind": "base"
+    },
+    {
+      "key": "cruise",
+      "label": "巡游",
+      "kind": "base"
+    },
+    {
+      "key": "surge",
+      "label": "快速移动",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "water",
+      "label": "补水机制",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "突进咬合",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "bank",
+      "label": "上仰转弯",
+      "kind": "species"
+    },
+    {
+      "key": "turn",
+      "label": "转向",
+      "kind": "species"
+    }
+  ],
+  "035_Spotted_Eagle_Ray": [
+    {
+      "key": "glide",
+      "label": "滑行",
+      "kind": "base"
+    },
+    {
+      "key": "cruise",
+      "label": "巡游",
+      "kind": "base"
+    },
+    {
+      "key": "surge",
+      "label": "快速移动",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "water",
+      "label": "补水机制",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "捕食或防御动作",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "flap",
+      "label": "拍翼掠礁",
+      "kind": "species"
+    },
+    {
+      "key": "turn",
+      "label": "转向",
+      "kind": "species"
+    },
+    {
+      "key": "forage",
+      "label": "底栖觅食",
+      "kind": "species"
+    }
+  ],
+  "040_Giant_Moray_Eel": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "swim",
+      "label": "游泳",
+      "kind": "base"
+    },
+    {
+      "key": "surge",
+      "label": "快速移动",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "water",
+      "label": "补水机制",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "咬合",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "emerge",
+      "label": "从礁间探出",
+      "kind": "species"
+    },
+    {
+      "key": "ventilate",
+      "label": "张口通水",
+      "kind": "species"
+    },
+    {
+      "key": "turn",
+      "label": "转向",
+      "kind": "species"
+    }
   ]
 }

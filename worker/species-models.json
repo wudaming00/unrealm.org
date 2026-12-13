@@ -142,5 +142,41 @@
     "size": 4158456,
     "encryptedHash": "feea0f3e11a09641976662a5c5e5c6a14fae0edd658af3999578530033aa24a5",
     "trackHash": "65e7a3b00b71e9c19d1a37c0036578e830423748e28156059e0c7c722f99280c"
+  },
+  "018_Ocean_Sunfish": {
+    "key": "018_Ocean_Sunfish",
+    "name": "018-ocean-sunfish",
+    "version": 4,
+    "hash": "3cb0addc566c238226dedd38147504480b84c6833b7408ad4b386295a6474637",
+    "size": 3128132,
+    "encryptedHash": "f0e94438f04d5cc084a4d7883253ae958df26c581e1c6b913fb954bd392fdf42",
+    "trackHash": "811fb2447bf2af337d0dc0388cb8c327c5ec54943adb6c734a93b57374761477"
+  },
+  "030_Blacktip_Reef_Shark": {
+    "key": "030_Blacktip_Reef_Shark",
+    "name": "030-blacktip-reef-shark",
+    "version": 4,
+    "hash": "60ac12a9da9f86248b1cc815809fddad213459d2fcb327d90f1141f5d09e1451",
+    "size": 2424204,
+    "encryptedHash": "f2871c118253cf6e2871257b76a4f662cc1aed1ecbfcde221e366f3190095093",
+    "trackHash": "46419bbe469641d88b2b249d3cd78a1ed26cd8da0764cc85236d90bc1d51211f"
+  },
+  "035_Spotted_Eagle_Ray": {
+    "key": "035_Spotted_Eagle_Ray",
+    "name": "035-spotted-eagle-ray",
+    "version": 5,
+    "hash": "a4b162a908612fdc99f41d20133009df7dae727295103428a2b59f67a862d6df",
+    "size": 3268272,
+    "encryptedHash": "f62fe0da8f42fd786a62117cba84a19bcafcd3cf56a298d5813823e8cdc65ddf",
+    "trackHash": "3e941de51a0e43c32126cae616aadc6e43190bf658a48c28abc6e7ba7f3d1015"
+  },
+  "040_Giant_Moray_Eel": {
+    "key": "040_Giant_Moray_Eel",
+    "name": "040-giant-moray-eel",
+    "version": 4,
+    "hash": "caea65ea8b9431a71a015cb0ff51d774584a86eb10c19c53b829eb711f22e019",
+    "size": 3549352,
+    "encryptedHash": "046d1bc74b689a48c53dc81750ba2a0486f3cf3a477187a1a2890687786b9f9f",
+    "trackHash": "a0be92ca4a47b008301cf7cebdcb7a1146e1b075ff1641f6347269393d6d0979"
   }
 }
