@@ -97,79 +97,109 @@
       "sha256": "cc7f55e3a089169d05245364a002e5c74a39548e2b922268d649ef5eaf1ac98e"
     },
     "/sitemap.xml": {
-      "asset": "/__unrealm_assets/c1902b5bbea29bcd9436543791d0261defcbdf9e9b68b6a9c28444480363ed09.bin",
+      "asset": "/__unrealm_assets/fd2838da853e6db7cd694dbc5019405071f723258c78436bc44b19cdb1722240.bin",
       "type": "application/xml; charset=utf-8",
-      "sha256": "86ced419a81ad7adc570a5ee8978160145ebb1743e386ad4d80bd5bf75dded31"
+      "sha256": "a5caf1d67165539cdc8e39c9abcd47c51edc9c74abb704a2d9f0067ce6c44d05"
+    },
+    "/species/014-red-lionfish/index.html": {
+      "asset": "/__unrealm_assets/b084aef18c89a128f7a7d4ff6fb3a21ec67576c2aba955262831be8eae249c4c.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "7482fe528fb4b4850d78b1b6fb53ce370061bb65aa5d44dcb2e80725acb82abd"
     },
     "/species/bear-eurasianbrown/index.html": {
-      "asset": "/__unrealm_assets/658fa24a7f78c437cfcd791286a4fea4ef7b88929f75e70c57ad64ed983fe58d.bin",
+      "asset": "/__unrealm_assets/2f0fda341a43b7db63c322894d670dfcca78b7fbbe685c117bab5b72d2af57bc.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "5ee9464c265566cbb8cd87abc10178b3bf67173601f2e52ec38573f984a1fcf9"
+      "sha256": "b8b8fe39a23532b3cbbb8836bb70df135f25dbcd09aabb323ce8b4d9ef176ca3"
     },
     "/species/beetle-sacredscarab/index.html": {
-      "asset": "/__unrealm_assets/72f721afc3bba4ff420e3c66380653079edac10be1376215421413ca8bbaa06a.bin",
+      "asset": "/__unrealm_assets/36d873c3466593b27cc1243cfb2c32065cad4694a647648eb9267c8ec6d7127b.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "03f874a74dd9c5b7b1c040f98d1b6db2065c1ddff5aebd1f62d443903e3441d1"
+      "sha256": "974795fe831a46e47523e78a004df4b5c354121171e887a3b4f0b93f962133b3"
     },
     "/species/butterfly-monarch/index.html": {
-      "asset": "/__unrealm_assets/0404a8182093dc85fe0eed2240ae1e4f5295dc6ab9fd548e96a064a443a0b2aa.bin",
+      "asset": "/__unrealm_assets/ddd6f5091fe14ad71cc94fa3f16bec4aa7facecea8f811fa49c4241ce7fae67b.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "77e5fd6a359e98974ff7c41b7986528b66e131056e7f9ba8eb2993aee9402a85"
+      "sha256": "82886a98f58eeeaf9251b900401ec4be1fbc88345ce04212416fc92b913047b2"
     },
     "/species/crocodile-saltwater/index.html": {
-      "asset": "/__unrealm_assets/6085cdc4c690f85cc85b7a18eb80ffd3025140d664644b53d0fb558541d2aa0c.bin",
+      "asset": "/__unrealm_assets/898070b287e8a84d05178fde38c2cd47799035e287948852928e38b72796e861.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "1313fbc4955de6ee9f0968f7055136ac6823f7bdd73a5b4d5f30cec235b0000a"
+      "sha256": "863ae579a22caa50cfae1dfe9f5cbeb580586562247426db12614dd2ec0e9d75"
     },
     "/species/elephant-indian/index.html": {
-      "asset": "/__unrealm_assets/a556b13e77b7bfb5080b503276b814451ce753dda420afaf6fd0298268d7c123.bin",
+      "asset": "/__unrealm_assets/94e8d1fd32017fed2ede5067cadda4f64388ecefc3d86ac0e6928729326de508.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "fa1d993c703a52b423b2a6c467d9e610caa6d5db573d8229b560bee5f4042948"
+      "sha256": "60995052951355f45082d21ef768447447546fc786590c73af08caf7d95ed830"
     },
     "/species/flamingo-greater/index.html": {
-      "asset": "/__unrealm_assets/8ddd424eb594d6107bd72fc3b5cbb1c37666d357b82a1f1ef32910a17febfd7f.bin",
+      "asset": "/__unrealm_assets/1a7380156876064cc8ef3ca1dffb3a860be6d72066ed304ddb8ce6bf54bd731f.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "99f72067dc60b0da315a75bc94495bd806a07c11a6735dddac708ecdaea4f515"
+      "sha256": "9b9d6387447dee98920256dc7de88cd753e75bc6cebe48c92f9a9f0e84821567"
     },
     "/species/frog-americanbull/index.html": {
-      "asset": "/__unrealm_assets/ed92f3e2f1d10c95b8e6ef05a25a74aca7fb50121c95b7d0098c19f308ef9685.bin",
+      "asset": "/__unrealm_assets/07a3991de2745851c6c278111f83c4e89c5770cfa47e0a37348dff680a41e700.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "45a484e9572cee2888ffddd76b6126e521ac8f48da99217f08e6479ea75e634b"
+      "sha256": "6a3e5a2da93443dfe68a5e714df0d40155f1f71fd59f7e8b2335469489ee5aeb"
     },
     "/species/gorilla-westernlowland/index.html": {
-      "asset": "/__unrealm_assets/f87ea363b12798937678d1d5c6a5bedb0a5b4511642318c66d2bacba99aaba3f.bin",
+      "asset": "/__unrealm_assets/650a4e91189dc84c309c290b8755d35018e56df128efe9792c408299a3120d6c.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "fb9faf8c5da815f7d07f3649e08efe50461f46ed31755a10db2a3079dcf831e4"
+      "sha256": "5039bd1325f1887a5554df3be38fff26fcfac81a672e4bb7a0f61202c526db91"
     },
     "/species/index.html": {
-      "asset": "/__unrealm_assets/3dce05e8fbf13041fb42c74ca0b6c34001a8afbe1875e00acd6b069c7467c02a.bin",
+      "asset": "/__unrealm_assets/6ec35d57d79b31c863aa414047797b27bcd380cc2c85c21a6273ca1ea1d7f1e8.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "1b0daf0990186ef2e003249b4d84f30d8ffb00d1918a11d2f302bf99e4d5be08"
+      "sha256": "1e207878925177743ebcd8e1db328776b46fb4fe344fdc5edf018e6c7d6bf93e"
     },
     "/species/jelly-moon/index.html": {
-      "asset": "/__unrealm_assets/9f4b4fe53a224f8cd99b9d6cda0d78e1dc8e6274047808f87347eaf50f375fb1.bin",
+      "asset": "/__unrealm_assets/7bcf92614192f0ca99ea2e7603476be0aeefe1ac13e2ddb9e3aae50bcfb0b6f2.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "013354645313dd6e9610f06be9493ab5644a783cb28524d998ead17f6046cb70"
+      "sha256": "3fe9ccfd667725800e5ac577f901571b0544eec4aef027cb2fb1e8ad4193c480"
     },
     "/species/lizard-komododragon/index.html": {
-      "asset": "/__unrealm_assets/dfc41ef3fb2aed68dd84a602c4e813b01d8b1d4c4e3dcb707e732b7dc981077f.bin",
+      "asset": "/__unrealm_assets/6b355d1880210a7080f201bac093c5b482bf81c991800665c0138b421c81738a.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "dac5d226486a64310b4c81d008e6d05ddb49b39becd38455d63858eaf7dc2940"
+      "sha256": "c412cc6093777e7df06c9b939abb7b9357b5a1be926798a503012e7431749169"
     },
     "/species/ostrich-common/index.html": {
-      "asset": "/__unrealm_assets/7607b0d7501ff5a003cb7e0dd64c45e80f216b995f5a148b103bf3ab4c98edee.bin",
+      "asset": "/__unrealm_assets/7d94c497259714563243a3001b701d285aea335290b1a6d705e87d2a12978ffd.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "f9bb79dfd6ac9535275e634bd37eaaa63ee71a2c1958eed2c23b4e4af6cc20f5"
+      "sha256": "99ac2b7568be817f00d15dc9d1b6ffc45a701b5668fe433c45861ae24173f5de"
+    },
+    "/species/turtle-hawksbill/index.html": {
+      "asset": "/__unrealm_assets/f937da5314bec4e0112b454d4011cbc5df2989acf5aa2b8f44bfe57cef81f94e.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "d6737c687685a0c412e88dc5bcdc91b3c56d87c8a24b445d172a55715046c142"
+    },
+    "/species/viper-easternbrown/index.html": {
+      "asset": "/__unrealm_assets/9ecd18ef116599c56fa0ac1540a5e7c2adde33895fdc28992ce6e654157a32b5.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "72048efe444ff19c99a362f46d07a0ce4b7df2579da21efe4091cac0e042432d"
     },
     "/species/wolf-grey/index.html": {
-      "asset": "/__unrealm_assets/3092eb5f053ee3536eae905e00a66bd218b45ead172f4c382f8afcb9f668c4ba.bin",
+      "asset": "/__unrealm_assets/2177058421c8f34baf1f468f110c8c8f1372284e601761a9e7a7bf8ef7ffa646.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "fcf935367e66c4fc127411e3a2fb613e9f3638ffb8eaf7435834a523fc7664cf"
+      "sha256": "0b9c2adcf9d398e58405f2377c4e518b815c834fbab7f7fe9babd04082760159"
     },
     "/species/zebra-plains/index.html": {
-      "asset": "/__unrealm_assets/9b82591045a61f1cef1804be14b26e55be35562d07e9951bd0e0a7438f778af2.bin",
+      "asset": "/__unrealm_assets/8af209496b6ad44cf960313a5d740bff6f92416876c58140f2b6176ca3abb269.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "a4501a5e6f3a8e7e29701430592063e16dafa0bf476cec755b9265bb62e09feb"
+      "sha256": "56b8f548f56a16818b18c655af3a95fe5bd116b16b15aaf15eb763a3132adfba"
+    },
+    "/specimens/014-red-lionfish.atlas": {
+      "asset": "/__unrealm_assets/8a7725b205777d4f0e311aa72ba81d89972fcca98758a130d321a8a55436d990.bin",
+      "type": "application/octet-stream",
+      "sha256": "feea0f3e11a09641976662a5c5e5c6a14fae0edd658af3999578530033aa24a5"
+    },
+    "/specimens/014-red-lionfish.motion.json": {
+      "asset": "/__unrealm_assets/6d8e7a49af4499af24be46dbdc5ea3cdeff219480b44e045413f97a65740b171.bin",
+      "type": "application/json; charset=utf-8",
+      "sha256": "65e7a3b00b71e9c19d1a37c0036578e830423748e28156059e0c7c722f99280c"
+    },
+    "/specimens/014-red-lionfish.webp": {
+      "asset": "/__unrealm_assets/a3364ac162bcbcca468ead8473d5af5fcb27bc342fcabba9a850427b68c43458.bin",
+      "type": "image/webp",
+      "sha256": "22f04baa85aef7a724fef1633ff183861e4ea3d715b58328865c7f4db28496f8"
     },
     "/specimens/THREE-LICENSE.txt": {
       "asset": "/__unrealm_assets/d93913c645a8eaef80213e3d819ae2922b9d11dd7c4a9c6ee898f8063651b29f.bin",
@@ -182,9 +212,9 @@
       "sha256": "0384f7f89bfdc190a740e7916379d66aec33d975860c9ae8f8f69e6d09b31552"
     },
     "/specimens/atlas.js": {
-      "asset": "/__unrealm_assets/1a696f674ac0663748b4b0fee2ad71551021d0971978d12bddab46623217201f.bin",
+      "asset": "/__unrealm_assets/12d895fd07728d5f7e18e3368562ba51b8f22a13568f4c77d0f6f8b2bcbbcc28.bin",
       "type": "application/javascript; charset=utf-8",
-      "sha256": "e8765cffa9d1bfde1b5dd04cb020eefa1a78c5ccb6da31354262ae2e239e486c"
+      "sha256": "734e7e800a5d4852830139d681e9c8ec7c8cdf58efa174f9d957722f8342dc52"
     },
     "/specimens/bear-eurasianbrown.atlas": {
       "asset": "/__unrealm_assets/965747979e613c3b000338a5ddcea8651eb291ebc6700c0df6cae1b247538746.bin",
@@ -351,10 +381,40 @@
       "type": "image/webp",
       "sha256": "a4cd032d218c871ab87e03c76c4901765175fb37afe143e354d964419f650aa7"
     },
+    "/specimens/turtle-hawksbill.atlas": {
+      "asset": "/__unrealm_assets/c06bdb75b600f033ba2d8d29123a10a3a12ec8c88f9bcc484a4dde9012289187.bin",
+      "type": "application/octet-stream",
+      "sha256": "9baf67d9e2512245a50c1a4685b4bf74103f1c4581e379fb66eb8f9e20ce85b7"
+    },
+    "/specimens/turtle-hawksbill.motion.json": {
+      "asset": "/__unrealm_assets/44fef5cdcb95c535bbfc1c8f48d431da7a74d42b6d474c56c3e176736efad1e0.bin",
+      "type": "application/json; charset=utf-8",
+      "sha256": "281b15a77416f2bdc3e260614612ecacca6f31da7d31379c84c98d102e49e6ba"
+    },
+    "/specimens/turtle-hawksbill.webp": {
+      "asset": "/__unrealm_assets/18ce0e63a0d812fc1a84be74f07f4209e383abef27a1dce8f4d9d9a63ab692c0.bin",
+      "type": "image/webp",
+      "sha256": "f6701a340bca663b101aa00a227a5da8994eb15ff4c5520b2a0388b7ef3d5faf"
+    },
     "/specimens/viewer.js": {
       "asset": "/__unrealm_assets/6d8e06899f1a97e536de1b459d3cc7ed0440a12c77150989b889cd05809ba0a2.bin",
       "type": "application/javascript; charset=utf-8",
       "sha256": "ed908b3517ae93e561c5739118d9a2422d1321d482d5b6d580ddbf7b15b7661e"
+    },
+    "/specimens/viper-easternbrown.atlas": {
+      "asset": "/__unrealm_assets/cd335c69f96968e7ac31dbf490a6970a3066fc453d3a3221c394bcf2e0775644.bin",
+      "type": "application/octet-stream",
+      "sha256": "a5718474d9af959c43eef18577e7534bb9b3dc5dc0748bb0e6fda52e79faac19"
+    },
+    "/specimens/viper-easternbrown.motion.json": {
+      "asset": "/__unrealm_assets/b3e605c5954411fca9dafd9901deee3fe7057e1e7a5ce7d7e9805cf5fb1b141d.bin",
+      "type": "application/json; charset=utf-8",
+      "sha256": "fb3092f1392ef3710434fe8f4b7fb24e14e3f551a4506f4295a7bc6c76ad817c"
+    },
+    "/specimens/viper-easternbrown.webp": {
+      "asset": "/__unrealm_assets/f354102b539f864baaae4dd737728f70498206082c247c15f5e6f29f838b5fdf.bin",
+      "type": "image/webp",
+      "sha256": "83aeb189ceb48cc9634627e326eac54d309875e6cbf88bedb5ae869b17d8d256"
     },
     "/specimens/wolf-grey.atlas": {
       "asset": "/__unrealm_assets/437a401a466ec5a3cb20ff574754b034ba4c0f3a7d7d7996377a3cd0e90f6301.bin",
@@ -411,75 +471,90 @@
       "type": "text/html; charset=utf-8",
       "sha256": "4ed583a4af2a66b6169489016bc8299bd46cbcfa7222441ac9570ebea3b4c100"
     },
-    "/zh/species/bear-eurasianbrown/index.html": {
-      "asset": "/__unrealm_assets/a49f8fd1be17b86eb6775dee83144ae0b541f153a377099112631efeb7fd18a6.bin",
+    "/zh/species/014-red-lionfish/index.html": {
+      "asset": "/__unrealm_assets/b3accaaa625cb244e4bdb7ae958db524aa77a707cada6a623663bbf408ea0578.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "16bcbdc3c543512e051d33129b336adea91a528b7a021ab92d73b2430312ead4"
+      "sha256": "9736de5461c8f311e7902a606a64d59f42e92f0fb8b96f864b486b722ab4fb48"
+    },
+    "/zh/species/bear-eurasianbrown/index.html": {
+      "asset": "/__unrealm_assets/1415820241463107e4a4955d8d6f4a5c56e77d13551cbf4b550bbce7a8ef7221.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "747972b925462a1801b8d10a7c7c80b5df732e68a7eea1afabad7e3dda873d84"
     },
     "/zh/species/beetle-sacredscarab/index.html": {
-      "asset": "/__unrealm_assets/bed5c63649ef269115d10de4fa0f43e28a36d0727d217e76a3fdcb275aadc2a9.bin",
+      "asset": "/__unrealm_assets/4db45a6fa3a24834eb6d2119fff5d3e57a6e4af3ca985f9e38d6c8c6c1895806.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "53f313ba064159c3b556aa77320cbd153a0154ab092db76e59ace3bf50b5070b"
+      "sha256": "e71d248edddb71670692aeedd323d7c3da9b02fe8001e0ce2febc3ef160a6f2a"
     },
     "/zh/species/butterfly-monarch/index.html": {
-      "asset": "/__unrealm_assets/abc76477960b391bd2ee752c82957348cecbddd22b3241bc13718ef993cea6a2.bin",
+      "asset": "/__unrealm_assets/47c787e5fd076376161e1aab36a0a1b6cbf557568f635f7c297a7cd78eac1428.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "4155f0776bf4ca9a5265696057447fd2e3de5f63cfe63abb65e6a2b4454d8459"
+      "sha256": "f14c738c358dacb44a105f006c7f7708d56d97ccf1e9d348006978b9b0f6cdfe"
     },
     "/zh/species/crocodile-saltwater/index.html": {
-      "asset": "/__unrealm_assets/79c2a3a6224e5d32dfffef81c0f5d1970be856638e88ebfac37a0ba979164425.bin",
+      "asset": "/__unrealm_assets/f608043cddabf46f702f5b2975785fe47ff6acfc6e03cc445eb48683c4ab5823.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "86f7616e0507559fb0422638d2b25cd3636707b9a3d6ee399a27e15e7db93ddb"
+      "sha256": "f0c23b9572500971c754e1418801ddd2364597f6ee9f1939899c7ea44e452384"
     },
     "/zh/species/elephant-indian/index.html": {
-      "asset": "/__unrealm_assets/b3bb93f40ad5d81c92bd8d94e535cc01f1819ffb5f4a9150208a16c07d4c5b3e.bin",
+      "asset": "/__unrealm_assets/a5e839098c49de40a526c77aab1a710c5fc9e9606f42d20c4e9199370f395a09.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "d8831a0d3535bec9440b60a44f28b27f9c6c8a31916dcc52e98369a8854cd38e"
+      "sha256": "ec2bad4427f6de9743d40cea4461047cfeecb87d873c3f95e2448922adc4111e"
     },
     "/zh/species/flamingo-greater/index.html": {
-      "asset": "/__unrealm_assets/0db843413e8da169b76996b95180ba755c56b95cf282c766b986b98fdb989ff1.bin",
+      "asset": "/__unrealm_assets/1834d320a6dc18c50fbcf85f548ef0ddcede8c1dd2520735b03c5fc28c679ba0.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "7f19965237be93d54d04577d6846dd382e31a0ba01b4182a91471446ab596ca8"
+      "sha256": "ca65458e4f7fe2751b34dc16659a96a7e2c276d53f2cdd86d0128645126eef7c"
     },
     "/zh/species/frog-americanbull/index.html": {
-      "asset": "/__unrealm_assets/12eb0f1f5902b0c99cc33bfa059e04ac24df939a81e2a851d224cc5410038551.bin",
+      "asset": "/__unrealm_assets/85b55ad786bbd6b725403f540bd3aba03549f6ddbdce43177202dfde88ffdb5b.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "08ca97eadb9522e37fb819c28f61a294c5928f8f1a2658c791fff7c7f1451e7d"
+      "sha256": "25e697c0be22b994f453f2d11aee8c6430e78e62d43716d79b152bbe1db76eed"
     },
     "/zh/species/gorilla-westernlowland/index.html": {
-      "asset": "/__unrealm_assets/b0a17fcd5502e5a099e1045b0ee302a24e2b3d934a41e4dd4cdaf0737aa3d3f3.bin",
+      "asset": "/__unrealm_assets/75d65a69658f3361a2d0b6dada18cff818858c1792f76001cacff0f24affae39.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "6b8c8488a397d388b7c5b20f81564fe79960cd85814939e4c47d7e66e63c18c0"
+      "sha256": "e72cae6b66e6be7aab4d397be7332908d9a8bbe5a1d82c727aa73f80f9d900de"
     },
     "/zh/species/index.html": {
-      "asset": "/__unrealm_assets/da001059ebfa13898b8279e36004a6703099f431ab10cc0c3d43324df0c6c12e.bin",
+      "asset": "/__unrealm_assets/d0257ac431204113461521e4e29ccb4e2136fe5c1a671733822bb262a92f06e8.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "c5fb565fe91c09205969bbe31694c7d751278aeedc3c31bebb49e3796208a3d1"
+      "sha256": "8dbd1db0c2bba14feb7458b3d2b2bc04e7e4c4c312b470c758d787a838cfcae4"
     },
     "/zh/species/jelly-moon/index.html": {
-      "asset": "/__unrealm_assets/392339c0fd9b142f1b20f9ba8ecba1bb4b9918f3ae1c7034abe28f96055afe58.bin",
+      "asset": "/__unrealm_assets/8317ea3233ba3619ab10009e8bf7e9397f0fe969aef7c75d057835f68a94e37e.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "774e9265fe490a03a7af4560f5dcfad7ab732f5b546e8e30bfa922537d15235a"
+      "sha256": "6bc912dc2d188671bc81d857c4c490e87d226e4afb36913864eccb4e44922862"
     },
     "/zh/species/lizard-komododragon/index.html": {
-      "asset": "/__unrealm_assets/92a81e7770e62db1206361974f838c25120fbb8cb47c66bb2bb820681d35bad3.bin",
+      "asset": "/__unrealm_assets/b8f0bbbf57bd66f5ceef61206dc361e8b8eb811a5fbce493c4aed4a24143905e.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "4c1dd68850a8d717a4b8dfeda1895ce208edec08107f0885d4ffed8bf2f617b7"
+      "sha256": "be31b59e1b3738b5cfb35f2d803b07706ad134c75da6ebcde266b89e3836fb82"
     },
     "/zh/species/ostrich-common/index.html": {
-      "asset": "/__unrealm_assets/9c042a020a32367195bf145ee191467878ea84d1b8987e8a269052e7850e8a60.bin",
+      "asset": "/__unrealm_assets/a8f1c432d7b40426361ecb57847e917bc62b7970972c9ab711f0944816c15f5d.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "ec02dd4c345905fab5de5d7ab89a5470ecfaeb0284c3606f095c535b92a7ead9"
+      "sha256": "bc8d4ada8f6be1a93d31b9e70c0eb49ba3e1975614580cbec70ab0bbe4675bc0"
+    },
+    "/zh/species/turtle-hawksbill/index.html": {
+      "asset": "/__unrealm_assets/a04f3ac1511c65c6a42c179be8f217f6d40f302c9be4be0aef2c12c7757288aa.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "545bf12e8901a10280679a70af85d9d69f71bedf3a9b74a7da982070559c3441"
+    },
+    "/zh/species/viper-easternbrown/index.html": {
+      "asset": "/__unrealm_assets/e115cfb4891f72b24a893dbe72278d29a3c482f4d78af77cdd597d3fdb7126cd.bin",
+      "type": "text/html; charset=utf-8",
+      "sha256": "60d62d095331549b317ee294d56731b139be9df5103a81bd92d047acc7542f73"
     },
     "/zh/species/wolf-grey/index.html": {
-      "asset": "/__unrealm_assets/772e6a8c474e4f2376cb52d8b9e3ec0b27a72d5e16bedbba692b14bded963ea1.bin",
+      "asset": "/__unrealm_assets/3e6c28e683020cf01bd9543b99b74261656d3900ef7ed3ba2c4be6bcec284307.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "6bddf92b5feba9c7944a0de241f223bf5c22c19ba7c873d22dd8e063150fc611"
+      "sha256": "e372bf7e35fc7c69792137de56cce8f0cffdc1676eccf995b847b3747f9480fd"
     },
     "/zh/species/zebra-plains/index.html": {
-      "asset": "/__unrealm_assets/9ebb5518d2e9911cd328d8e81d0070e80aa719ea06db792a39fecdc883dddec9.bin",
+      "asset": "/__unrealm_assets/a4b5c522d014f67069fb3bd4a2c4842548b8c0a0840492087c72e1b69ec3044a.bin",
       "type": "text/html; charset=utf-8",
-      "sha256": "b25a9ab48919ad54b15b814e19b0174cbf0d7b6a5574ff3f5f78c48889d62e01"
+      "sha256": "b780991a3d9d9f703fbeafaf15d1dc02fb3bc552810dedabf5774cbee72106ec"
     },
     "/zh/studies/monterey/index.html": {
       "asset": "/__unrealm_assets/ad3a469c0d73b4608ebe22b25f35236c97ff0eedd0854a014a8e564859544249.bin",
@@ -495,6 +570,7 @@
   "pages": {
     "/credits/": "/credits/index.html",
     "/": "/index.html",
+    "/species/014-red-lionfish/": "/species/014-red-lionfish/index.html",
     "/species/bear-eurasianbrown/": "/species/bear-eurasianbrown/index.html",
     "/species/beetle-sacredscarab/": "/species/beetle-sacredscarab/index.html",
     "/species/butterfly-monarch/": "/species/butterfly-monarch/index.html",
@@ -507,12 +583,15 @@
     "/species/jelly-moon/": "/species/jelly-moon/index.html",
     "/species/lizard-komododragon/": "/species/lizard-komododragon/index.html",
     "/species/ostrich-common/": "/species/ostrich-common/index.html",
+    "/species/turtle-hawksbill/": "/species/turtle-hawksbill/index.html",
+    "/species/viper-easternbrown/": "/species/viper-easternbrown/index.html",
     "/species/wolf-grey/": "/species/wolf-grey/index.html",
     "/species/zebra-plains/": "/species/zebra-plains/index.html",
     "/studies/monterey/": "/studies/monterey/index.html",
     "/studies/purple-urchin/": "/studies/purple-urchin/index.html",
     "/zh/credits/": "/zh/credits/index.html",
     "/zh/": "/zh/index.html",
+    "/zh/species/014-red-lionfish/": "/zh/species/014-red-lionfish/index.html",
     "/zh/species/bear-eurasianbrown/": "/zh/species/bear-eurasianbrown/index.html",
     "/zh/species/beetle-sacredscarab/": "/zh/species/beetle-sacredscarab/index.html",
     "/zh/species/butterfly-monarch/": "/zh/species/butterfly-monarch/index.html",
@@ -525,6 +604,8 @@
     "/zh/species/jelly-moon/": "/zh/species/jelly-moon/index.html",
     "/zh/species/lizard-komododragon/": "/zh/species/lizard-komododragon/index.html",
     "/zh/species/ostrich-common/": "/zh/species/ostrich-common/index.html",
+    "/zh/species/turtle-hawksbill/": "/zh/species/turtle-hawksbill/index.html",
+    "/zh/species/viper-easternbrown/": "/zh/species/viper-easternbrown/index.html",
     "/zh/species/wolf-grey/": "/zh/species/wolf-grey/index.html",
     "/zh/species/zebra-plains/": "/zh/species/zebra-plains/index.html",
     "/zh/studies/monterey/": "/zh/studies/monterey/index.html",

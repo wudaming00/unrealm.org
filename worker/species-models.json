@@ -115,5 +115,32 @@
     "size": 6024372,
     "encryptedHash": "dda9a255506fb7e837afaf34daad41d61810ab4ffd8907ca9d3e6ee60eac0650",
     "trackHash": "81bf0e907a90bd4c31f81b1423135c9ca96c8ce5e48bb931108e1af0f991715c"
+  },
+  "Turtle_Hawksbill": {
+    "key": "Turtle_Hawksbill",
+    "name": "turtle-hawksbill",
+    "version": 7,
+    "hash": "79fff288630028cf1d1b7f438353235f63f1f09515665826afe7c69c5aa578ee",
+    "size": 3035044,
+    "encryptedHash": "9baf67d9e2512245a50c1a4685b4bf74103f1c4581e379fb66eb8f9e20ce85b7",
+    "trackHash": "281b15a77416f2bdc3e260614612ecacca6f31da7d31379c84c98d102e49e6ba"
+  },
+  "Viper_EasternBrown": {
+    "key": "Viper_EasternBrown",
+    "name": "viper-easternbrown",
+    "version": 3,
+    "hash": "587b8997e4de39eb786b43224c860bf5dcf3c80caefb748286dc175f25e6c96b",
+    "size": 5752868,
+    "encryptedHash": "a5718474d9af959c43eef18577e7534bb9b3dc5dc0748bb0e6fda52e79faac19",
+    "trackHash": "fb3092f1392ef3710434fe8f4b7fb24e14e3f551a4506f4295a7bc6c76ad817c"
+  },
+  "014_Red_Lionfish": {
+    "key": "014_Red_Lionfish",
+    "name": "014-red-lionfish",
+    "version": 5,
+    "hash": "4f929ab1634300e79177eb4e978b98d713abf17236cc53ad27c15958cacf3c60",
+    "size": 4158456,
+    "encryptedHash": "feea0f3e11a09641976662a5c5e5c6a14fae0edd658af3999578530033aa24a5",
+    "trackHash": "65e7a3b00b71e9c19d1a37c0036578e830423748e28156059e0c7c722f99280c"
   }
 }

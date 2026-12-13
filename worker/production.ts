@@ -185,9 +185,14 @@ export async function workshop(req:Request,env:any){
  const get=(k:string)=>q('SELECT * FROM studio_orders WHERE id=? AND member=?',k,uid).first()
  if(req.method==='GET'){
   if(path==='mine'){
-   const items=(await q('SELECT id,kind,subject,note,brief,texture_hash,state,display_hash,created,updated,decision,appeal,seen FROM studio_orders WHERE member=? ORDER BY updated DESC LIMIT 100',uid).all()).results
+   const page=Math.min(10000,Math.max(0,Math.trunc(Number(url.searchParams.get('page'))||0)))
+   const batch=(await q(`SELECT id,kind,subject,note,brief,texture_hash,state,display_hash,created,updated,decision,appeal,seen,source_hash,
+    (SELECT count(*) FROM studio_orders prior WHERE prior.member=o.member AND prior.subject=o.subject AND prior.rowid<=o.rowid) edition
+    FROM studio_orders o WHERE member=? ORDER BY updated DESC,rowid DESC LIMIT 21 OFFSET ?`,uid,page*20).all()).results
+   const items=batch.slice(0,20)
    const stats=await q("SELECT count(*) n,count(DISTINCT subject) species FROM studio_orders WHERE member=? AND state='accepted'",uid).first()
-   return json({items,stats,admin})
+   const totals=await q("SELECT count(*) total,count(display_hash) built,sum(CASE WHEN seen=0 AND state NOT IN ('building','queued') THEN 1 ELSE 0 END) unread FROM studio_orders WHERE member=?",uid).first()
+   return json({items,stats,admin,page,more:batch.length>20,totals})
   }
   if(path==='appeals'&&admin&&me.status==='active')return json({items:(await q("SELECT id,subject,note,brief,texture_hash,appeal,decision,updated FROM studio_orders WHERE state='appealed' AND member<>? ORDER BY updated LIMIT 50",uid).all()).results})
   if(['model','tracks'].includes(path)){
@@ -260,7 +265,7 @@ export async function workshop(req:Request,env:any){
  if(data.hash!==row.display_hash)return error('invalid',409)
  if(manual&&b.action==='accept'){
   const c=JSON.parse(row.checks)
-  if(screen({...row,checks:JSON.stringify({...c,shape:true,motion:true})}))return error('invalid',409)
+  if(screen({...row,checks:JSON.stringify({...c,shape:true,motion:true,changed:true})}))return error('invalid',409)
  }
  const reason=manual?(b.action==='reject'?text(b.reason):null):screen(row)
  const next=reason?'declined':'accepted'

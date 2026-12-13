@@ -318,32 +318,36 @@ async function appeals(){
 async function assets(active){
  const container=node('section','','my-assets'),session=epoch
  panel.append(container)
+ let page=0
  async function refresh(){
   clearTimeout(poll)
   if(session!==epoch)return
-  const data=await studio('mine')
+  const data=await studio('mine?page='+page)
   if(session!==epoch)return
   const {items,stats,admin}=data
-  container.replaceChildren(node('h3',t('My models','个人资产')),node('small',items.length+t(' versions · ',' 个版本 · ')+stats.n+t(' accepted',' 已入库')),node('br'))
+  container.replaceChildren(node('h3',t('My models','个人资产')),node('small',data.totals.total+t(' versions · ',' 个版本 · ')+stats.n+t(' accepted',' 已入库')),node('br'))
   if(active)container.append(button(add,()=>newDraft('add'),'cta'))
   container.append(button(t('Refresh','刷新'),refresh))
   if(admin&&active)container.append(button(t('Review appeals','处理申诉'),appeals))
-  $('account').classList.toggle('has-news',items.some(x=>!x.seen&&!['queued','building'].includes(x.state)))
+  $('account').classList.toggle('has-news',data.totals.unread>0)
   if(!items.length)container.append(node('p',t('Your model requests and results appear here.','在图鉴中创建修改版，或从这里新增物种。生成进度和结果会显示在这里。')))
   const waiting=items.some(a=>['queued','building','appealed'].includes(a.state))
   if(waiting)container.append(node('p',t('Checks for updates every 20 seconds. You can return later.','每 20 秒自动刷新，也可以稍后回来查看。')))
   for(const row of items){
    const item=node('article'),unread=!row.seen&&!['queued','building'].includes(row.state)
    item.dataset.order=row.id;item.dataset.state=row.state
-   item.append(node('small',new Date(row.updated).toLocaleString(cn?'zh-CN':'en-US')+' · '+(row.display_hash||row.id).slice(0,8)),node('h3',row.subject),node('strong',(unread?'● ':'')+t(...statuses[row.state]),'job-state'),node('p',describe(row)))
-   const desc=node('details');desc.append(node('summary',t('Request details','查看提交说明')),node('p',row.note));item.append(desc)
+   item.append(node('small',new Date(row.updated).toLocaleString(cn?'zh-CN':'en-US')+' · v'+row.edition+' · '+(row.display_hash||row.id).slice(0,8)),node('h3',row.subject),node('strong',(unread?'● ':'')+t(...statuses[row.state]),'job-state'),node('p',describe(row)))
+   const desc=node('details');desc.append(node('summary',t('Request details','查看提交说明')),node('p',row.note));if(row.source_hash)desc.append(node('small',t('Parent version ','来源版本 ')+row.source_hash.slice(0,10)));item.append(desc)
    if(row.decision)item.append(node('p',row.decision))
    if(row.display_hash)item.append(button(row.state==='declined'&&!row.appeal?t('Preview and appeal','预览与申诉'):t('Review model','查看模型与动作'),()=>review(row),'cta'))
    if(unread)item.append(button(t('Mark read','标为已读'),async()=>{await studio('read',{id:row.id});await refresh()}))
    container.append(item)
   }
+  const changePage=async next=>{page=next;await refresh();dialog.scrollTop=0}
+  if(page)container.append(button(t('Previous','上一页'),()=>changePage(page-1)))
+  if(data.more)container.append(button(t('Next','下一页'),()=>changePage(page+1)))
   const awards=node('div','','award')
-  for(const [n,label,earned] of [[t('Maker','创作者'),t('First private model','完成首个个人模型'),items.some(x=>x.display_hash)],[t('Contributor','共建者'),t('First model accepted','首个模型入库'),stats.n>=1],[t('Explorer','多样性探索者'),t('3 species accepted','3 个物种入库'),stats.species>=3],[t('Curator','收藏家'),t('10 accepted versions','10 个版本入库'),stats.n>=10]]){
+  for(const [n,label,earned] of [[t('Maker','创作者'),t('First private model','完成首个个人模型'),data.totals.built>0],[t('Contributor','共建者'),t('First model accepted','首个模型入库'),stats.n>=1],[t('Explorer','多样性探索者'),t('3 species accepted','3 个物种入库'),stats.species>=3],[t('Curator','收藏家'),t('10 accepted versions','10 个版本入库'),stats.n>=10]]){
    const card=node('div','',earned?'earned':'');card.append(node('strong',n),node('small',label),node('small',earned?t('Earned','已获得'):t('Locked','未获得')));awards.append(card)
   }
   container.append(node('h3',t('Model badges','模型徽章')),awards)
@@ -355,5 +359,5 @@ $('close').onclick=()=>dialog.close()
 $('account').onclick=()=>open('me');$('new').onclick=()=>open('add');$('revise').onclick=()=>open('revise')
 const mode=new URLSearchParams(location.search).get('panel')
 if(['me','add','revise'].includes(mode))open(mode)
-if(!mode)call('me').then(async me=>{if(me.registered){const {items}=await studio('mine');$('account').classList.toggle('has-news',items.some(x=>!x.seen&&!['queued','building'].includes(x.state)))}}).catch(()=>{})
+if(!mode)call('me').then(async me=>{if(me.registered){const {totals}=await studio('mine');$('account').classList.toggle('has-news',totals.unread>0)}}).catch(()=>{})
 

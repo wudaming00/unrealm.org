@@ -649,5 +649,161 @@
       "label": "口腕转运",
       "kind": "species"
     }
+  ],
+  "Turtle_Hawksbill": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "swim",
+      "label": "游泳",
+      "kind": "base"
+    },
+    {
+      "key": "surge",
+      "label": "快速移动",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "water",
+      "label": "补水机制",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "咬击",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "paddle",
+      "label": "交替划鳍",
+      "kind": "species"
+    },
+    {
+      "key": "dive",
+      "label": "下潜",
+      "kind": "species"
+    },
+    {
+      "key": "surface",
+      "label": "上浮换气",
+      "kind": "species"
+    }
+  ],
+  "Viper_EasternBrown": [
+    {
+      "key": "idle",
+      "label": "待机",
+      "kind": "base"
+    },
+    {
+      "key": "slither",
+      "label": "爬行",
+      "kind": "base"
+    },
+    {
+      "key": "fast_slither",
+      "label": "快速爬行",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "drink",
+      "label": "饮水",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "突袭",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "peek",
+      "label": "池缘探头",
+      "kind": "species"
+    },
+    {
+      "key": "tongue_flick",
+      "label": "吐信",
+      "kind": "species"
+    },
+    {
+      "key": "coil",
+      "label": "盘曲",
+      "kind": "species"
+    }
+  ],
+  "014_Red_Lionfish": [
+    {
+      "key": "hover",
+      "label": "悬停",
+      "kind": "base"
+    },
+    {
+      "key": "cruise",
+      "label": "巡游",
+      "kind": "base"
+    },
+    {
+      "key": "surge",
+      "label": "快速移动",
+      "kind": "base"
+    },
+    {
+      "key": "feed",
+      "label": "取食并吞咽",
+      "kind": "base"
+    },
+    {
+      "key": "water",
+      "label": "补水机制",
+      "kind": "base"
+    },
+    {
+      "key": "attack",
+      "label": "捕食突击",
+      "kind": "base"
+    },
+    {
+      "key": "evade",
+      "label": "躲避",
+      "kind": "base"
+    },
+    {
+      "key": "spread",
+      "label": "展鳍悬游",
+      "kind": "species"
+    },
+    {
+      "key": "turn",
+      "label": "转向",
+      "kind": "species"
+    },
+    {
+      "key": "herd",
+      "label": "围拢猎物",
+      "kind": "species"
+    }
   ]
 }

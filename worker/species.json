@@ -245,5 +245,62 @@
     "link": "https://en.wikipedia.org/wiki/Aurelia_aurita",
     "ref": "https://commons.wikimedia.org/wiki/File:Aurelia_aurita-Moon_jellyfish.ogv",
     "seconds": 2.67
+  },
+  {
+    "key": "Turtle_Hawksbill",
+    "slug": "turtle-hawksbill",
+    "latin": "Eretmochelys imbricata",
+    "zh": "玳瑁",
+    "en": "Hawksbill sea turtle",
+    "group": "Reptile",
+    "action": [
+      "Reef swim",
+      "礁间交替划鳍"
+    ],
+    "tip": [
+      "Follow the leading edge of a front flipper as it pitches and sweeps past the shell.",
+      "沿着前鳍的前缘观察，看看它如何改变倾角，再向甲壳两侧划过。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Hawksbill_sea_turtle",
+    "ref": "https://commons.wikimedia.org/wiki/File:Hawksbill_sea_turtle_at_Koh_Tao,_Thailand.ogv",
+    "seconds": 2.4
+  },
+  {
+    "key": "Viper_EasternBrown",
+    "slug": "viper-easternbrown",
+    "latin": "Pseudonaja textilis",
+    "zh": "东部拟眼镜蛇",
+    "en": "Eastern brown snake",
+    "group": "Reptile",
+    "action": [
+      "Exploring a ledge",
+      "沿池缘探头"
+    ],
+    "tip": [
+      "Follow the bend behind the head and compare it with the broad curves of the body farther back.",
+      "观察头后方的弯曲，与更靠后的躯干形成的宽弧作比较。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Eastern_brown_snake",
+    "ref": "https://commons.wikimedia.org/wiki/File:Eastern_Brown_Snake_(Pseudonaja_textilis)_compilation.webm",
+    "seconds": 2.4
+  },
+  {
+    "key": "014_Red_Lionfish",
+    "slug": "014-red-lionfish",
+    "latin": "Pterois volitans",
+    "zh": "红蓑鲉",
+    "en": "Red lionfish",
+    "group": "Fish",
+    "action": [
+      "Hover with fins spread",
+      "展鳍悬游"
+    ],
+    "tip": [
+      "Look between the rays of the fan-shaped pectoral fins while the body hovers.",
+      "鱼身悬停时，观察扇形胸鳍各鳍条之间的距离和鳍膜起伏。"
+    ],
+    "link": "https://en.wikipedia.org/wiki/Pterois_volitans",
+    "ref": "https://commons.wikimedia.org/wiki/File:Pterois_volitans_-_redlion_fish_-_aug_29_2016.webm",
+    "seconds": 2.57
   }
 ]
