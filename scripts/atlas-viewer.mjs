@@ -6,6 +6,11 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 
 import {makeHabitat} from './atlas-habitat.mjs'
 const V=T.Vector3
+// A queued animation frame can predate select() or resume(). Three.js
+// treats negative time at the start of a LoopOnce clip as its reverse end.
+export function frameSeconds(now,last){
+ return T.MathUtils.clamp((now-last)/1000,0,.08)
+}
 function release(root){
  if(!root)return
  const textures=new Set()
@@ -56,7 +61,7 @@ export function createViewer(host,changed,lost,tracks,advance,world=null){
  function tick(now){
   tickId=0
   if(!root||document.hidden)return
-  const dt=Math.min(.08,(now-last)/1000);last=now
+  const dt=frameSeconds(now,last);last=Math.max(last,now)
   if(playing&&action){mixer.update(dt);state();dirty=true}
   const moving=orbit.update()
   if(dirty||moving){draw();dirty=false}

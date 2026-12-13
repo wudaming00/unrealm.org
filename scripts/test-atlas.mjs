@@ -17,7 +17,25 @@ await assert.rejects(()=>open(wrapped,'test'))
 const read=file=>JSON.parse(readFileSync(file))
 const species=read('worker/species.json'),models=read('worker/species-models.json'),actions=read('worker/species-actions.json')
 const {habitat,diet,makeFood}=await import('./atlas-habitat.mjs')
-const {Box3}=await import('three')
+const {AnimationClip,AnimationMixer,Box3,LoopOnce,Object3D}=await import('three')
+const {frameSeconds}=await import('./atlas-viewer.mjs')
+// A stale frame immediately after opening the model must not skip the
+// first playlist item. A real forward endpoint must still fire exactly once.
+{
+ const mixer=new AnimationMixer(new Object3D())
+ const action=mixer.clipAction(new AnimationClip('rest',.1,[]))
+ action.setLoop(LoopOnce,1);action.clampWhenFinished=true;action.play()
+ const finished=[]
+ mixer.addEventListener('finished',e=>finished.push(e.direction))
+ mixer.update(frameSeconds(997,1000))
+ assert.equal(action.time,0)
+ assert.deepEqual(finished,[])
+ mixer.update(frameSeconds(1030,1000))
+ assert.equal(action.time,.03)
+ assert.equal(frameSeconds(2000,1030),.08)
+ mixer.update(frameSeconds(2000,1030))
+ assert.deepEqual(finished,[1])
+}
 for(const [key,mode,meal] of [
  ['Aardvark','plains','termites'],
  ['Antelope_Nyala','woods','shrub'],

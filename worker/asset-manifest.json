@@ -797,9 +797,9 @@
       "sha256": "f6701a340bca663b101aa00a227a5da8994eb15ff4c5520b2a0388b7ef3d5faf"
     },
     "/specimens/viewer.js": {
-      "asset": "/__unrealm_assets/da7d632207083c965a36a5953e6553bd3ef73c29c5293988d24e3888da3e9895.bin",
+      "asset": "/__unrealm_assets/d9b5287c8dfe50fd5f12843da1b11e3305b3c8a3a62a8b365ade1038088c1e19.bin",
       "type": "application/javascript; charset=utf-8",
-      "sha256": "87085b23ac5d9d76bd32867456111d927c8625bb881841081c6a3cf58d9ae959"
+      "sha256": "f9683f809b500420e5b4d2750fdc025a6f9d997dbd0e618c75a2da26f9be19e8"
     },
     "/specimens/viper-easternbrown.atlas": {
       "asset": "/__unrealm_assets/cd335c69f96968e7ac31dbf490a6970a3066fc453d3a3221c394bcf2e0775644.bin",
