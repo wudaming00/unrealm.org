@@ -4,6 +4,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 
+import {makeHabitat} from './atlas-habitat.mjs'
 const V=T.Vector3
 function release(root){
  if(!root)return
@@ -18,7 +19,8 @@ function release(root){
  textures.forEach(t=>{t.dispose();t.source?.data?.close?.()})
  root.removeFromParent()
 }
-export function createViewer(host,changed,lost,tracks,advance){
+export function createViewer(host,changed,lost,tracks,advance,world=null){
+ let habitat=null,inScene=!!world?.enabled,animal=""
  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
  renderer.outputColorSpace=T.SRGBColorSpace
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2))
@@ -57,8 +59,21 @@ export function createViewer(host,changed,lost,tracks,advance){
   const dt=Math.min(.08,(now-last)/1000);last=now
   if(playing&&action){mixer.update(dt);state();dirty=true}
   const moving=orbit.update()
-  if(dirty||moving){renderer.render(scene,cam);dirty=false}
+  if(dirty||moving){draw();dirty=false}
   if(playing||moving)wake()
+ }
+ function disableScene(){
+  inScene=false
+  try{habitat?.dispose()}catch{}
+  habitat=null;scene.background=null;key.castShadow=false;renderer.shadowMap.enabled=false
+  world?.unavailable()
+ }
+ function draw(){
+  if(inScene&&action){
+   try{habitat?.update(action.time/clips[current].duration);renderer.render(scene,cam);return}
+   catch{disableScene()}
+  }
+  renderer.render(scene,cam)
  }
  function repaint(){dirty=true;wake()}
  orbit.addEventListener('change',repaint)
@@ -66,8 +81,13 @@ export function createViewer(host,changed,lost,tracks,advance){
  function resize(){
   const w=host.clientWidth,h=host.clientHeight
   if(!w||!h)return
-  const height=Math.max(sizeX*h/w,sizeY)*1.04
-  cam.left=-(cam.right=height*w/h/2);cam.bottom=-(cam.top=height/2)
+  const landscape=h<=430&&host.closest('.large')&&w>h
+  const top=world?(landscape?42:52):0,bottom=world?(landscape?61:w<540?119:126):0
+  const usable=Math.max(h*.43,h-top-bottom)
+  const cy=(top+usable*.5)/h
+  const height=Math.max(sizeX*h/w,sizeY*h/usable)*(world?1.075:1.04)
+  cam.left=-(cam.right=height*w/h/2);cam.top=height*cy;cam.bottom=cam.top-height
+  if(inScene)try{habitat?.background(w,h)}catch{disableScene()}
   cam.updateProjectionMatrix();renderer.setSize(w,h,false);repaint()
  }
  const observer=new ResizeObserver(resize);observer.observe(host)
@@ -88,8 +108,27 @@ export function createViewer(host,changed,lost,tracks,advance){
   stamp++;signal?.abort();signal=null;playing=false;once=false;current=0
   if(tickId)cancelAnimationFrame(tickId);tickId=0
   mixer?.stopAllAction();if(root)mixer?.uncacheRoot(root)
-  release(root);root=mixer=action=null;clips=[]
+  habitat?.dispose();habitat=null;release(root);root=mixer=action=null;clips=[]
   renderer.clear();renderer.renderLists.dispose();canvas.hidden=true
+ }
+ function locateProps(){
+  if(!inScene||!action||!world)return
+  try{
+  if(!habitat){
+   habitat=makeHabitat({scene,root,renderer,sun:key,cam,id:animal,group:world.group,program:world.slots,release,repaint,interact:world.interact})
+   habitat.switchTo(true,host.clientWidth,host.clientHeight)
+  }
+  const clip=clips[current],save=action.time
+  habitat.setTrack(clip.name,tracks[clip.name].width,t=>{
+   action.time=t===null?save:clip.duration*t;mixer.update(0);place()
+  })
+  }catch{disableScene()}
+ }
+ function environment(on){
+  if(!world||on===inScene)return
+  inScene=on
+  try{habitat?.switchTo(on,host.clientWidth,host.clientHeight);locateProps()}catch{disableScene()}
+  last=performance.now();repaint()
  }
  function select(index,autoplay=true,one=false){
   if(!clips[index])return
@@ -99,7 +138,7 @@ export function createViewer(host,changed,lost,tracks,advance){
   sizeX=width;sizeY=width*0.82
   resize()
   action.setLoop(one?T.LoopOnce:T.LoopRepeat,one?1:Infinity);action.clampWhenFinished=one
-  action.play();mixer.update(0);last=performance.now()
+  action.play();mixer.update(0);place();locateProps();last=performance.now()
   state();repaint()
  }
  async function load(url,id,progress){
@@ -125,9 +164,10 @@ export function createViewer(host,changed,lost,tracks,advance){
    const ended=action
    queueMicrotask(()=>{if(own===stamp&&once&&ended===action)advance() })
   })
+  animal=id
   if(clips.length)select(0,false)
   measure()
-  renderer.render(scene,cam);canvas.hidden=false
+  draw();canvas.hidden=false
   return clips.map((c,i)=>({name:c.name||'动作 '+(i+1),duration:c.duration}))
  }
  function zoom(amount){
@@ -164,5 +204,5 @@ export function createViewer(host,changed,lost,tracks,advance){
   cam.position.setFromSpherical(s).add(orbit.target);orbit.update()
  })
  function dispose(){clear();observer.disconnect();document.removeEventListener("visibilitychange",visible);orbit.dispose();scene.environment?.dispose();renderer.dispose();canvas.remove()}
- return {dispose,clear,load,select,toggle,seek,reset,zoom,test:()=>select(current,true,true)}
+ return {dispose,clear,load,select,environment,toggle,seek,reset,zoom,test:()=>select(current,true,true)}
 }

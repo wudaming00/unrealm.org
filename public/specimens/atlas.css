@@ -41,7 +41,7 @@
 .atlas #clock{min-width:3.25em;font-variant-numeric:tabular-nums;text-align:right}
 .atlas #play{min-height:36px;min-width:36px;width:36px;padding:0}
 @media(max-width:700px){.atlas .stage{min-height:clamp(390px,98vw,510px)}.picker>label{display:none}.animation-controls{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));padding:8px 10px 6px}.select-motion{max-width:56%}#now{max-width:50%;font-size:.875rem}.select-motion select{font-size:.89rem}.atlas #loading{bottom:105px}.atlas #model,.atlas #still{inset:53px 2% 128px;width:96%;height:calc(100% - 181px)}.atlas .stage:after{bottom:126px}}
-@media(max-height:430px) and (orientation:landscape){.atlas .stage.large #loading,.atlas .stage.large .picker>label{display:none}.stage.large .animation-controls{display:flex;align-items:center;gap:14px;bottom:5px;padding:4px 10px}.stage.large .transport{flex:1;padding:0}.atlas .stage.large #model,.atlas .stage.large #still{height:calc(100% - 110px);bottom:55px}.stage.large:after{bottom:52px}}
+@media(max-height:430px) and (orientation:landscape){.atlas .stage.large #loading,.atlas .stage.large .picker>label{display:none}.stage.large .animation-controls{display:flex;align-items:center;gap:14px;bottom:5px;padding:4px 10px}.stage.large .transport{flex:1;padding:0}.atlas .stage.large #still{height:calc(100% - 110px);bottom:55px}.stage.large:after{bottom:52px}}
 .atlas dialog [hidden]{display:none!important}.atlas dialog select{width:100%;font:inherit;background:#08191f;color:#e4f2f5;border:1px solid #526872;padding:12px;border-radius:8px;margin:8px 0;display:block}
 .studio-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .atlas dialog .consent{display:flex;align-items:flex-start;gap:10px;line-height:1.5;margin-bottom:14px}
@@ -240,4 +240,43 @@
 @media(min-width:900px){.atlas .display-pane{position:relative}}
 
 .atlas{min-height:100dvh}
-
+/* Full-bleed habitat. Controls sit above the WebGL surface even in landscape. */
+.atlas .stage #model{inset:0;width:100%;height:100%;z-index:0}
+.atlas .stage .tools,.atlas .stage #loading,.atlas .stage .model-status,.atlas .stage .animation-controls{z-index:2}
+.atlas .stage.interactive:after{display:none}
+.atlas .interactive .model-status{left:202px;top:25px;font-size:12px;opacity:.8}
+.atlas .in-habitat .model-status{color:white;text-shadow:0 1px 4px #0a141d}
+.atlas .habitat-tools,.atlas .encounters{position:absolute;display:flex;align-items:center;gap:4px;z-index:3}
+.atlas .habitat-tools{left:15px;top:14px;padding:3px;background:#0a222ece;box-shadow:0 1px 6px #0a1d2114;border-radius:30px}
+.atlas .habitat-tools button,.atlas .encounters button{color:#fff;line-height:1.15;gap:6px;min-height:35px;padding:6px 13px;font-size:.88rem;font-weight:550}
+.atlas .habitat-tools button[aria-pressed=true]{color:#132827;background:#f1f6ed}
+.atlas .habitat-tools button:hover,.atlas .encounters button:hover{box-shadow:inset 0 0 0 1px #f4feed}
+.atlas .stage svg{flex-shrink:0}
+.atlas .habitat-tools svg,.atlas .encounters svg{width:17px;height:17px}
+.atlas .stage .tools button{background:#f6faf4e8;color:#0b242b;box-shadow:0 1px 5px #07181724}
+.atlas .encounters{right:16px;bottom:119px;gap:7px}
+.atlas .encounters button{background:#102b32db;font-weight:600;box-shadow:0 1px 7px #142c2a28}
+.atlas .encounters button[aria-pressed=true]{background:#d9fc7b;color:#172c28}
+.atlas .in-habitat #loading{bottom:125px;left:18px;padding:3px 8px;border-radius:8px;transform:none;max-width:49%;width:auto;color:#fff;background:#122e3269;font-size:.79rem}
+.atlas .stage .animation-controls{backdrop-filter:blur(14px)}
+.atlas .stage.in-habitat .animation-controls{background:#081d25ed}
+@media(max-width:1020px){.atlas .stage.interactive .model-status{display:none}}
+@media(max-width:700px){
+ .atlas .habitat-tools{top:9px;left:9px}
+ .atlas .habitat-tools button,.atlas .encounters button{min-height:34px;font-size:.83rem;padding-inline:11px;gap:4px}
+ .atlas .encounters{right:9px;bottom:max(102px,calc(env(safe-area-inset-bottom) + 94px))}
+ .atlas .in-habitat #loading{left:10px;bottom:max(105px,calc(env(safe-area-inset-bottom) + 97px));font-size:.74rem}
+ .atlas .tools{top:9px;right:9px}
+}
+@media(max-width:390px){.atlas .in-habitat #loading{font-size:.69rem;padding:4px 5px}}
+@media(max-width:349px){.atlas .in-habitat #loading{display:none}}
+@media(max-height:440px) and (orientation:landscape){
+ .atlas .stage.large .encounters{left:50%;right:auto;top:9px;bottom:auto;transform:translateX(-50%)}
+ .atlas .stage.large .model-status,.atlas .stage.large #loading{display:none}
+}
+.atlas .stage.interactive:not(.in-habitat){background:#e1e7de}
+@media(max-width:590px) and (max-height:440px) and (orientation:landscape){
+ .atlas .stage.large .habitat-tools svg,.atlas .stage.large .encounters svg{display:none}
+ .atlas .stage.large .encounters{left:53%}
+ .atlas .stage.large .encounters button,.atlas .stage.large .habitat-tools button{padding-inline:8px}
+}

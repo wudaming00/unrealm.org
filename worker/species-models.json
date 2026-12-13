@@ -268,5 +268,32 @@
     "size": 2650004,
     "encryptedHash": "bd9028fd88ee691b3f4693d8a3a0490da3d6b379de09be49d2094b04b921817d",
     "trackHash": "776a9b2283441e0599fdac6fb362808b7dcff1ce250d1e522db275b3fdecf4e3"
+  },
+  "Giraffe_Reticulated": {
+    "key": "Giraffe_Reticulated",
+    "name": "giraffe-reticulated",
+    "version": 1,
+    "hash": "d69b4522d7be1c267beb3e26509650c9dfd1b6b72fece0b93691650c5dd1dfa8",
+    "size": 4230692,
+    "encryptedHash": "b66c5567a0e35238598795b3952e2cc0758bfe23702b9b4c7f4ad3afdd6d8e26",
+    "trackHash": "1a5216e337f59a0c9450f33d655a6b25f5fd47dbf8e31cba9a6834f5ca26d8db"
+  },
+  "Manatee_WestIndian": {
+    "key": "Manatee_WestIndian",
+    "name": "manatee-westindian",
+    "version": 1,
+    "hash": "cf74c3337e338a6e7d20ce87eeb9c42881947aa215e470ca5db338fd0a6c4d00",
+    "size": 4205096,
+    "encryptedHash": "a01bcc35f00a9bbaa6b9f6cf448fff4ea095ad94267d293814e2f3197a762a58",
+    "trackHash": "252dc8a9ea0d7b379f8b674f32e6472ea6ba07c735354bb163984ccf5e4cfbf8"
+  },
+  "Centipede_AmazonianGiant": {
+    "key": "Centipede_AmazonianGiant",
+    "name": "centipede-amazoniangiant",
+    "version": 1,
+    "hash": "7583f0113c1dad391463cfff9c8543e918043eda72206831155e6cf860071595",
+    "size": 10449328,
+    "encryptedHash": "4d2662da0e48fb74dbe92f8c768f122702eb140d688d33e1bce2cfcc3fb1c98c",
+    "trackHash": "1ec374cd13fa816c0a345bd81f482a1853492cd84db7702495e377c44b793613"
   }
 }

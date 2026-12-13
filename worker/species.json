@@ -602,5 +602,77 @@
       "The yellow-green adults resemble leaves and reach about 10 cm in length. Females can reproduce without mating, dropping dark eggs from the branches.",
       "黄绿色成虫体长约十厘米，外形酷似一片树叶。雌虫无需交配也能繁殖，产下的深色卵会从枝头落下。"
     ]
+  },
+  {
+    "key": "Giraffe_Reticulated",
+    "slug": "giraffe-reticulated",
+    "latin": "Giraffa reticulata",
+    "zh": "网纹长颈鹿",
+    "en": "Reticulated giraffe",
+    "group": "Mammal",
+    "tip": [
+      "Follow the hooves on one side as the hind hoof lifts just ahead of the forehoof.",
+      "慢走时留意同侧两蹄，后蹄比前蹄稍早抬起。"
+    ],
+    "action": [
+      "amble",
+      "同侧慢步"
+    ],
+    "link": "https://denverzoo.org/animals/reticulated-giraffe/",
+    "ref": "https://commons.wikimedia.org/wiki/File:Flickr_-_Rainbirder_-_Reticulated_Giraffe_drinking.jpg",
+    "seconds": 3.3333332538604736,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Narrow bands of cream separate the large brown polygons on a reticulated giraffe. Its flexible tongue and fleshy lips strip leaves from thorny branches.",
+      "细窄的乳白色条带将网纹长颈鹿身上的棕色大斑块隔成多边形。它用灵活的长舌和厚实的嘴唇从带刺的枝条上捋下叶片。"
+    ]
+  },
+  {
+    "key": "Manatee_WestIndian",
+    "slug": "manatee-westindian",
+    "latin": "Trichechus manatus",
+    "zh": "西印度海牛",
+    "en": "West Indian manatee",
+    "group": "Mammal",
+    "tip": [
+      "Follow the bend along the back to see how the broad, round tail sweeps up and down.",
+      "顺着背部的弯曲往后看，留意宽圆的尾桨如何上下摆动。"
+    ],
+    "action": [
+      "cruise",
+      "缓游摆尾"
+    ],
+    "link": "https://animaldiversity.org/accounts/Trichechus_manatus/",
+    "ref": "https://reefguide.org/pixhtml/westindianmanatee1.html",
+    "seconds": 5,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A West Indian manatee can use the two halves of its flexible upper lip to gather seagrass and draw it into its mouth.",
+      "西印度海牛的上唇分成灵活的左右两瓣，能把海草拢在一起送入口中。"
+    ]
+  },
+  {
+    "key": "Centipede_AmazonianGiant",
+    "slug": "centipede-amazoniangiant",
+    "latin": "Scolopendra gigantea",
+    "zh": "秘鲁巨人蜈蚣",
+    "en": "Amazonian giant centipede",
+    "group": "Arthropod",
+    "tip": [
+      "Follow the rippling rows of walking legs and watch how the much longer last pair lifts clear of the ground.",
+      "顺着两排步足的起伏往后看，最后一对足格外长，行走时会抬离地面。"
+    ],
+    "action": [
+      "amble",
+      "波步慢行"
+    ],
+    "link": "https://animaldiversity.org/accounts/Scolopendra_gigantea/",
+    "ref": "https://eliecergutierrez.com/uploads/5/6/6/6/56664089/molinari_et_al_2005_predation_bats_scolopendra.pdf",
+    "seconds": 2.4000000953674316,
+    "photoOnly": true,
+    "naturalHistory": [
+      "This giant centipede shelters in damp leaf litter and rotting wood, where its flattened body fits into narrow gaps.",
+      "秘鲁巨人蜈蚣常隐身在潮湿的落叶和朽木之间，扁平的身体便于它钻入狭缝。"
+    ]
   }
 ]

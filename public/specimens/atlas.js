@@ -4,32 +4,57 @@ async function show(){
  const still=$('still'),note=$('loading'),play=$('play'),seek=$('seek')
  play.disabled=seek.disabled=true
  document.querySelectorAll('[data-track]').forEach(b=>b.disabled=true)
- const fallback=()=>{still.hidden=false;$('motion').disabled=true;note.textContent=t('Still image · 3D unavailable','当前设备仅显示静帧');play.disabled=seek.disabled=true}
+ let view=null,disposed=false
+ const fallback=()=>{
+  if(disposed)return
+  disposed=true;document.querySelectorAll('[data-track]').forEach(b=>b.disabled=true)
+  $('model').hidden=true
+  try{view?.dispose()}catch{}
+  stage.classList.remove('in-habitat','interactive');stage.querySelector('.habitat-tools').hidden=stage.querySelector('.encounters').hidden=true;still.hidden=false;$('motion').disabled=true;note.textContent=t('Still image · 3D unavailable','当前设备仅显示静帧');play.disabled=seek.disabled=true}
  try{
   const motion=$('motion'),now=$('now')
-  const [{createViewer},tracks]=await Promise.all([import('/specimens/viewer.js?v=13'),fetch(stage.dataset.file.replace(/\.glb$/,'.motion.json')).then(r=>r.json())])
+  const [{createViewer},tracks]=await Promise.all([import('/specimens/viewer.js?v=14'),fetch(stage.dataset.file.replace(/\.glb$/,'.motion.json')).then(r=>r.json())])
   const program=Array.from(motion.options).slice(1)
-  let order=[],cursor=0,auto=true
+  let order=[],cursor=0,auto=true,env=get('habitat',true)!==false
+  const slots=Object.fromEntries(program.map(o=>[o.value,o.dataset.slot]))
+  const environmentButtons=stage.querySelector('.habitat-tools'),encounters=stage.querySelector('.encounters')
+  function renderMode(){
+   stage.classList.toggle('in-habitat',env)
+   $('nature').setAttribute('aria-pressed',String(env));$('plain').setAttribute('aria-pressed',String(!env))
+   encounters.hidden=!env
+  }
+  function changeMode(value){
+   env=value;put('habitat',env,true);renderMode();view.environment(env)
+  }
+  function interact(slot,name){
+   const option=program.find(a=>name?a.value===name:a.dataset.slot===slot)
+   if(!option||motion.disabled)return
+   motion.value=option.value;motion.onchange()
+  }
   function cue(play=true){
    const item=program[cursor]
    now.textContent=(auto?(cursor+1)+' / '+program.length+'   ·   ':t('Loop','单段循环'))+(auto?item.textContent:'')
+   $('offer').setAttribute('aria-pressed',String(item.dataset.slot==='food'))
+   $('water').setAttribute('aria-pressed',String(item.dataset.slot==='water'))
    view.select(order[cursor],play,auto)
   }
   function next(){
    if(auto){cursor=(cursor+1)%program.length;cue()}
   }
   let last=null
-  const view=createViewer($('model'),({playing,position,duration})=>{
+  view=createViewer($('model'),({playing,position,duration})=>{
    seek.value=duration?position/duration*1000:0
    $('clock').textContent=(position||0).toFixed(1)+' s'
    if(last===playing)return
    last=playing;play.querySelector('path').setAttribute('d',playing?'M6 4h4v16H6ZM14 4h4v16h-4Z':'M7 4l13 8-13 8Z')
    play.title=playing?t('Pause','暂停'):t('Play','播放')
    play.setAttribute('aria-label',play.title)
-  },fallback,tracks,next)
+  },fallback,tracks,next,{group:stage.dataset.group,slots,enabled:env,interact,unavailable(){
+   env=false;renderMode();$('nature').disabled=true;$('nature').title=t('Habitat unavailable','当前设备不支持栖境')
+  }})
   const clips=await view.load(stage.dataset.file,stage.dataset.id,()=>{})
-  if(!clips?.length)throw Error()
-  still.hidden=true;note.textContent=t('Drag to rotate · Pinch to zoom','拖动旋转 · 双指缩放')
+  if(disposed||!clips?.length)throw Error()
+  still.hidden=true;note.textContent=t(narrow.matches?'Drag · Pinch to zoom':'Drag to rotate · Pinch to zoom','拖动旋转 · 双指缩放')
   play.disabled=seek.disabled=false
   order=program.map(option=>clips.findIndex(c=>c.name===option.value))
   if(order.length!==clips.length||order.some(i=>i<0)||new Set(order).size!==order.length)throw Error('Invalid playlist')
@@ -48,6 +73,9 @@ async function show(){
    }
   }
   for(const btn of quick){btn.disabled=false;btn.onclick=()=>{motion.value=btn.dataset.track;motion.onchange()}}
+  stage.classList.add('interactive');environmentButtons.hidden=false;renderMode()
+  $('nature').onclick=()=>changeMode(true);$('plain').onclick=()=>changeMode(false)
+  $('offer').onclick=()=>interact('food');$('water').onclick=()=>interact('water')
   play.onclick=()=>view.toggle()
   seek.oninput=()=>view.seek(Number(seek.value)/1000)
   $('restore').onclick=()=>view.reset()
@@ -406,7 +434,7 @@ async function review(row,human=false){
  stage.tabIndex=0
  panel.append(button(human?t('Appeals','申诉列表'):title,back),stage,status)
  try{
-  const [{createViewer},r]=await Promise.all([import('/specimens/viewer.js?v=13'),studio('tracks?id='+id)])
+  const [{createViewer},r]=await Promise.all([import('/specimens/viewer.js?v=14'),studio('tracks?id='+id)])
   if(session!==epoch)return
   const tracks=Object.fromEntries(r.tracks.map(a=>[a.key,a]))
   const select=choices(t('Animation','动作'),{'*':['Play all','全部串播'],...Object.fromEntries(r.tracks.map(a=>[a.key,[a.key.replaceAll('_',' '),a.label]]))})

@@ -53,13 +53,22 @@ export function makePage(lang,page,head,header,href){
  const options=tracks.map((item,i)=>{
   const words=item.key.replaceAll('_',' ')
   const label=cn?item.label:words.charAt(0).toUpperCase()+words.slice(1)
-  return `<option value="${item.key}">${label}</option>`
+  const slot=item.slot||['rest','locomotion','fast','food','water','attack','evade'][i]||'special'
+  return `<option value="${item.key}" data-slot="${slot}">${label}</option>`
  }).join('')
- const stage=model?`<div class="stage" data-file="/specimens/${row.slug}.glb" data-id="${row.key}">
+ const stage=model?`<div class="stage" data-file="/specimens/${row.slug}.glb" data-id="${row.key}" data-group="${row.group}">
  <div class="model-status"><i></i> 3D &nbsp; / &nbsp; v${model.version}</div>
+ <div class="habitat-tools" role="group" aria-label="${t('Background','背景环境')}" hidden>
+  <button type="button" id="nature" aria-pressed="true">${icon('M2 18l7-12 5 8 3-5 5 9zM15 5a2 2 0 1 0 4 0 2 2 0 0 0-4 0')}${t('Habitat','栖境')}</button>
+  <button type="button" id="plain" aria-pressed="false">${t('Studio','纯色')}</button>
+ </div>
  <div class="tools">${button('restore','M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6',t('Reset view','复位'))}${button('expand','M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',t('Expand','全屏'))}</div>
  <div id="model" role="region" aria-label="${t('Drag to rotate, plus and minus to zoom','拖动旋转，双指缩放')}" tabindex="0"></div>
  <img id="still" src="/specimens/${row.slug}.webp" alt="${name}"><span id="loading" role="status">${t('Loading 3D','正在载入模型')}</span>
+ <div class="encounters" role="group" aria-label="${t('Interact with the model','模型互动')}" hidden>
+ <button id="offer" type="button">${icon('M4 20l10-10M6 18C0 6 15 6 20 3q2 20-14 15Z')}${t('Feed','投喂')}</button>
+ <button id="water" aria-label="${t('Offer water','提供饮水')}" type="button" ${tracks.some((a,i)=>(a.slot==='water'||!a.slot&&i===4)&&/饮|汲水|吸水|喝水|舔水|吸取表面水分/.test(a.label))?'':'hidden'}>${icon('M12 3Q5 11 5 15a7 7 0 0 0 14 0q0-4-7-12ZM9 15q0 2 2 3')}${t('Drink','饮水')}</button>
+ </div>
  <div class="animation-controls">
  <div class="picker"><label for="motion">${t('Playback','播放模式')}</label><div class="select-motion"><select id="motion" disabled><option value="*">${t('Play all','全部连播')} · ${tracks.length}</option>${options}</select>${icon('M6 9l6 6 6-6')}</div><span id="now"></span></div>
  <div class="transport">${button('play','M7 4l13 8-13 8Z',t('Play','播放'))}<input id="seek" aria-label="${t('Frame','逐帧查看')}" type="range" value="0" min="0" max="1000"><output id="clock">0.0 s</output></div></div></div>`:
@@ -93,7 +102,7 @@ export function makePage(lang,page,head,header,href){
   <div class="picture"><img width="310" height="204" src="/specimens/${r.slug}.webp" ${i<8?'':'loading="lazy"'} alt=""></div>
   <div class="card-copy"><strong>${r[lang]}</strong><em lang="la">${r.latin}</em><span>${type(r)}<i></i>${programs[r.key].length}${t(' actions',' 个动作')}</span></div>
  </a>${star(r)}</article>`
- return heading.replace('</head>','<link rel="stylesheet" href="/specimens/atlas.css?v=23"><script type="module" src="/specimens/atlas.js?v=23"></script></head>').replace('<body id="top">',`<body id="top" class="atlas ${index?'browse':'detail'}">`)+header(lang,page)+`<main id="main" data-species="${row.latin}">
+ return heading.replace('</head>','<link rel="stylesheet" href="/specimens/atlas.css?v=24"><script type="module" src="/specimens/atlas.js?v=24"></script></head>').replace('<body id="top">',`<body id="top" class="atlas ${index?'browse':'detail'}">`)+header(lang,page)+`<main id="main" data-species="${row.latin}">
  <div class="atlas-top">
  <a class="home-atlas" href="${href(lang,'species/')}">${icon('M14 5l-7 7 7 7')}${t('Animal atlas','动物图鉴')}</a>
  <span class="stats">${entries.length}${t(' species',' 种')}　·　${total}${t(' actions',' 段动作')}</span>

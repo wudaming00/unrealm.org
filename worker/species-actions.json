@@ -1598,5 +1598,191 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Giraffe_Reticulated": [
+    {
+      "key": "idle",
+      "label": "驻足听风",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "amble",
+      "label": "同侧慢步",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "gallop",
+      "label": "长步疾驰",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "canopy",
+      "label": "伸舌卷叶",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "drink",
+      "label": "分腿俯饮",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "kick",
+      "label": "扬蹄后踢",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "recoil",
+      "label": "警觉退避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "necking",
+      "label": "侧甩颈较量",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "ruminate",
+      "label": "侧磨反刍",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "swat",
+      "label": "甩尾驱蝇",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Manatee_WestIndian": [
+    {
+      "key": "quiet_float",
+      "label": "悬浮休息",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "cruise",
+      "label": "缓游摆尾",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "surge",
+      "label": "收鳍加速",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "graze",
+      "label": "俯身拢草咀嚼",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "freshwater_sip",
+      "label": "定姿吸饮淡水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "social_nudge",
+      "label": "社交轻触（替代攻击）",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "bank_away",
+      "label": "侧倾转向避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "surface_breath",
+      "label": "探鼻换气",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "flipper_scull",
+      "label": "鳍肢交替拨水",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "bristle_probe",
+      "label": "摆吻探触",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Centipede_AmazonianGiant": [
+    {
+      "key": "settle",
+      "label": "伏息微探",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "amble",
+      "label": "波步慢行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "dash",
+      "label": "蛇行疾走",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "grasp_feed",
+      "label": "颚足抱食撕咬",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "sip",
+      "label": "俯首饮水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "strike",
+      "label": "扬首前扑合颚",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "recoil",
+      "label": "缩首急退",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "terminal_fan",
+      "label": "末足扬起分张",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "feelers",
+      "label": "触角分向探路",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "tail_tap",
+      "label": "末足交替探触",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

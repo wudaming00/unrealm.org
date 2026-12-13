@@ -16,6 +16,9 @@ wrapped[501]^=8
 await assert.rejects(()=>open(wrapped,'test'))
 const read=file=>JSON.parse(readFileSync(file))
 const species=read('worker/species.json'),models=read('worker/species-models.json'),actions=read('worker/species-actions.json')
+const {habitat}=await import('./atlas-habitat.mjs')
+const examples={Elephant_Indian:'plains',Penguin_African:'coast',Wolf_Grey:'woods',Flamingo_Greater:'marsh',Insect_GiantMalaysianLeaf:'canopy',Centipede_AmazonianGiant:'litter',Shark_GreatHammerhead:'sea',Anemonefish_Clown:'reef'}
+for(const row of species)if(examples[row.key])assert.equal(habitat(row.key,row.group),examples[row.key])
 let count=0
 for (const {key,slug,photoOnly} of species){
  if(photoOnly){
@@ -44,6 +47,12 @@ for (const {key,slug,photoOnly} of species){
   assert.equal((page.match(/class="animal-tile"/g)||[]).length,species.length)
   assert.ok(page.includes('id="groups"')&&page.includes('id="before"')&&page.includes('id="after"'))
   assert.equal((page.match(/data-track="/g)||[]).length,actions[key].length+1)
+  for(const id of ['nature','plain','offer','water']){
+   assert.equal(page.split('id="'+id+'"').length,2,slug+' missing or repeated habitat action '+id)
+  }
+  const interactions=[...playlist.matchAll(/<option value="([a-z0-9_]+)" data-slot="([a-z]+)"/g)]
+  assert.equal(interactions.length,actions[key].length)
+  for(const slot of ['food','water'])assert.equal(interactions.filter(m=>m[2]===slot).length,1,slug+' interaction '+slot)
   const playOrder=[...playlist.matchAll(/<option value="([a-z0-9_]+)"/g)].map(m=>m[1])
   assert.deepEqual(playOrder,actions[key].map(t=>t.key),slug+' page order')
  }
