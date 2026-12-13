@@ -46,6 +46,7 @@ export function makePage(lang,page,head,header,href){
  Zebra_Plains:['https://www.awf.org/wildlife-conservation/zebra','African Wildlife Foundation',t('A grazer of African grasslands and wooded savannas, the plains zebra has a short, upright mane. Its tail ends in a dark brush.','平原斑马生活在非洲的开阔草地和稀树草原，以草为食。短鬃直立，尾端聚成一束深色长毛。')],
  Lizard_KomodoDragon:['https://nationalzoo.si.edu/animals/komodo-dragon','Smithsonian’s National Zoo',t('Native to a few islands in Indonesia, this large lizard samples the air with its tongue. The two tips help it tell which way a scent is coming from.','科莫多巨蜥原生于印度尼西亚的少数岛屿。它伸舌采集空气中的气味分子，舌尖两侧采样的差异有助于判断气味来自哪个方向。')]
  }[row.key]
+ const walkSource=row.key==='Penguin_African'?'https://commons.wikimedia.org/wiki/File:20130924_African_penguins_walking.webm':null
  const action=row.action[+cn]
  const tracks=programs[row.key]
  if(!Array.isArray(tracks)||tracks.length<2)throw Error('Missing animation program')
@@ -92,7 +93,7 @@ export function makePage(lang,page,head,header,href){
   <div class="picture"><img width="310" height="204" src="/specimens/${r.slug}.webp" ${i<8?'':'loading="lazy"'} alt=""></div>
   <div class="card-copy"><strong>${r[lang]}</strong><em lang="la">${r.latin}</em><span>${type(r)}<i></i>${programs[r.key].length}${t(' actions',' 个动作')}</span></div>
  </a>${star(r)}</article>`
- return heading.replace('</head>','<link rel="stylesheet" href="/specimens/atlas.css?v=22"><script type="module" src="/specimens/atlas.js?v=22"></script></head>').replace('<body id="top">',`<body id="top" class="atlas ${index?'browse':'detail'}">`)+header(lang,page)+`<main id="main" data-species="${row.latin}">
+ return heading.replace('</head>','<link rel="stylesheet" href="/specimens/atlas.css?v=23"><script type="module" src="/specimens/atlas.js?v=23"></script></head>').replace('<body id="top">',`<body id="top" class="atlas ${index?'browse':'detail'}">`)+header(lang,page)+`<main id="main" data-species="${row.latin}">
  <div class="atlas-top">
  <a class="home-atlas" href="${href(lang,'species/')}">${icon('M14 5l-7 7 7 7')}${t('Animal atlas','动物图鉴')}</a>
  <span class="stats">${entries.length}${t(' species',' 种')}　·　${total}${t(' actions',' 段动作')}</span>
@@ -107,6 +108,7 @@ export function makePage(lang,page,head,header,href){
  <div class="results-bar"><span id="hits" aria-live="polite">${entries.length}${t(' species',' 种动物')}</span>
  <label for="sort">${icon('M3 5h11M3 11h8M3 17h5M18 4v16m-4-4 4 4 4-4')}<select id="sort" aria-label="${t('Sort by','排序方式')}"><option value="recommended">${t('Featured','推荐顺序')}</option><option value="latest">${t('Latest first','最近上架')}</option><option value="name">${t('Name','名称排序')}</option><option value="clips">${t('Most actions','动作最多')}</option></select>${icon('M6 9l6 6 6-6')}</label></div>
  </div>
+ <a class="skip-model" href="#model">${t('Skip to the model','跳至模型预览')}</a>
  <div class="shelf" id="shelf">${entries.map(tile).join('')}</div>
  <div id="nothing" hidden><strong id="empty-text">${t('No species found','没有匹配的动物')}</strong><button id="clear-find">${t('Show all','显示全部')}</button></div>
  </section>
@@ -120,9 +122,9 @@ export function makePage(lang,page,head,header,href){
  <button id="revise">${icon('M13 6l5 5M4 20l5-1L21 7l-5-5L4 14z')}${t('Create variant','创建修改版')}</button></div>
  <p class="biology">${facts?.[2]||row.naturalHistory?.[+cn]||''}</p>
  <p class="tip">${row.tip[+cn]}</p>
-  <div class="references"><a href="${facts?.[0]||row.link}" rel="noreferrer">${facts?.[1]||t('Species overview','物种资料')}</a>${row.photoOnly&&facts&&row.link!==row.ref?`<a href="${row.link}" rel="noreferrer">${t('Reference photo','形态参考照')}</a>`:''}<a href="${row.ref}" rel="noreferrer">${row.photoOnly?t('Field photo','实拍照片'):t('Field footage','实拍录像')}</a></div>
+  <div class="references"><a href="${facts?.[0]||row.link}" rel="noreferrer">${facts?.[1]||t('Species overview','物种资料')}</a>${row.photoOnly&&facts&&row.link!==row.ref?`<a href="${row.link}" rel="noreferrer">${t('Reference photo','形态参考照')}</a>`:''}<a href="${row.ref}" rel="noreferrer">${row.photoOnly?t('Field photo','实拍照片'):t('Field footage','实拍录像')}</a>${walkSource?`<a href="${walkSource}" rel="noreferrer">${t('Walking footage','步行实拍')}</a>`:''}</div>
 </div>
-  <footer>${row.photoOnly?t('Photographs were used to check body shape. The movements were independently reviewed without a matching video.','形体参考了实拍照片。动作经过独立复核，未与同机位录像逐帧匹配。'):t('Some movements are matched to footage. Others are reconstructions reviewed against the animal’s anatomy and behaviour.','部分动作用实拍录像匹配，其余动作按物种习性制作并独立复核。个体比例、花纹和节奏可能与实拍有差异。')} <a href="${href(lang,'credits/')}">${t('Credits','来源说明')}</a></footer>
+  <footer>${walkSource?t('Walking rhythm was checked against footage from Stony Point. Other movements were reviewed independently without a matching video.','步行节奏参考了南非 Stony Point 的同种连续录像。其他动作经过独立复核，未与同机位录像逐帧匹配。'):row.photoOnly?t('Photographs were used to check body shape. The movements were independently reviewed without a matching video.','形体参考了实拍照片。动作经过独立复核，未与同机位录像逐帧匹配。'):t('Some movements are matched to footage. Others are reconstructions reviewed against the animal’s anatomy and behaviour.','部分动作用实拍录像匹配，其余动作按物种习性制作并独立复核。个体比例、花纹和节奏可能与实拍有差异。')} <a href="${href(lang,'credits/')}">${t('Credits','来源说明')}</a></footer>
  </section></div></main>
  <dialog aria-labelledby="panel-title"><header><h2 id="panel-title"></h2>${button('close','M6 6l12 12M6 18L18 6',t('Close','关闭'))}</header><div id="panel"></div><p id="notice" role="status"></p></dialog></body></html>`
 }

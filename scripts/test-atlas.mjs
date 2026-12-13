@@ -36,6 +36,8 @@ for (const {key,slug,photoOnly} of species){
   const photoText=prefix?'未与同机位录像逐帧匹配':'without a matching video'
   const motionText=prefix?'部分动作用实拍录像匹配':'Some movements are matched to footage'
   assert.equal(page.includes(photoText),!!photoOnly,slug+' photo reference mismatch')
+  if(key==='Penguin_African')assert.ok(page.includes('20130924_African_penguins_walking.webm')&&page.includes('Stony Point'))
+  assert.ok(page.includes('class="skip-model" href="#model"'))
   assert.equal(page.includes(motionText),!photoOnly,slug+' video reference mismatch')
   assert.match(page,/<p class="biology">[^<]{8,}<\/p>/,slug+' missing species information')
   const playlist=page.match(/<select id="motion"[^>]*>([\s\S]*?)<\/select>/)[1]

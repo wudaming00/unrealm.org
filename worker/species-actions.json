@@ -1368,5 +1368,61 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Penguin_African": [
+    {
+      "key": "breathe_scan",
+      "label": "静立呼吸与转头",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "african_waddle",
+      "label": "交替换重摆步",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "plunge_swim",
+      "label": "双鳍划水疾游",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "catch_fish",
+      "label": "衔鱼仰头吞咽",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "dip_drink",
+      "label": "俯身汲水回咽",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "guard_peck",
+      "label": "张喙警告与连啄",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "evade_hop",
+      "label": "斜后跳避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "island_braying",
+      "label": "仰颈驴鸣展示",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "shake_dry",
+      "label": "展鳍抖落水珠",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

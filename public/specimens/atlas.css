@@ -233,3 +233,11 @@
 @media(max-width:620px){.atlas .animal-tile .picture{aspect-ratio:1.44}.atlas .motion-shelf button{padding:8px 13px;font-size:.87rem}.atlas .stepper{gap:6px}.atlas #ordinal{font-size:.76rem}.atlas .stage.large{inset:0}}
 @media(max-width:389px){.atlas #shelf .card-copy strong{font-size:.94rem}.atlas .card-copy em{font-size:.86rem}}
 
+.skip-model{position:absolute;top:0;left:0;transform:translateY(-200vh);border-radius:8px;padding:10px 15px;z-index:15}
+.skip-model:focus-visible{transform:none;background:var(--accent);color:#182921}
+@media(max-width:899px){.skip-model{display:none}}
+@media(max-width:620px){.atlas #shelf .card-copy strong{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+@media(min-width:900px){.atlas .display-pane{position:relative}}
+
+.atlas{min-height:100dvh}
+

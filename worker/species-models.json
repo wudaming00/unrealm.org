@@ -232,5 +232,14 @@
     "size": 3144324,
     "encryptedHash": "832f1c9018d501351aa86812c3a343f251a06204786ae523f510d11a9c1b7581",
     "trackHash": "f41a8d5850a231c9d6bdc26a3d0894a4b1f71e4f76fc4f7f56ffef1f44f6b7f8"
+  },
+  "Penguin_African": {
+    "key": "Penguin_African",
+    "name": "penguin-african",
+    "version": 13,
+    "hash": "fda1f9f53645c84fda8b3ae44d3aa22cd3ff77a429ff08a1bf5e924b08a46514",
+    "size": 3021016,
+    "encryptedHash": "b06d73ccfa8a01031b6cc0b809e09f79f422962c828b9c1440a83ca68627b39c",
+    "trackHash": "9475f563c95bc4f6685fa42d6fe51745394f9fa54da7289a2fca68b35cc24e48"
   }
 }

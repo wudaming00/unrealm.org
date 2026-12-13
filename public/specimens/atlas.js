@@ -51,8 +51,16 @@ async function show(){
   play.onclick=()=>view.toggle()
   seek.oninput=()=>view.seek(Number(seek.value)/1000)
   $('restore').onclick=()=>view.reset()
-  $('expand').onclick=()=>{const big=stage.classList.toggle('large');$('expand').setAttribute('aria-pressed',big);$('expand').title=big?t('Exit','退出'):t('Expand','全屏')}
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')stage.classList.remove('large')})
+  function setExpanded(big){
+   stage.classList.toggle('large',big)
+   const b=$('expand')
+   b.setAttribute('aria-pressed',String(big))
+   b.title=big?t('Exit full screen','退出全屏'):t('Full screen','全屏')
+   b.setAttribute('aria-label',b.title)
+  }
+  $('expand').onclick=()=>setExpanded(!stage.classList.contains('large'))
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')setExpanded(false)})
+  narrow.addEventListener('change',()=>{if(narrow.matches&&rootPage)setExpanded(false)})
  }catch{fallback()}
 }
 // Keep desktop discovery and the mobile catalogue on the same linkable species pages.
@@ -78,6 +86,7 @@ sort.value=get('sort',true)||'recommended'
 if(sort.selectedIndex<0)sort.selectedIndex=0
 let mobileY=resume?Number(prev.mobile)||0:0
 function keep(){
+ if(!rootPage&&narrow.matches)return
  if(rootPage&&narrow.matches)mobileY=scrollY
  put(key,{q:find.value,group,rail:rail.scrollLeft,at:Date.now(),mobile:mobileY,desk:narrow.matches?prev.desk:shelf.scrollTop})
 }
@@ -138,7 +147,7 @@ function more(){
  b.classList.toggle('back',back)
  b.setAttribute('aria-label',back?t('First groups','回到首个类群'):t('More groups','更多类群'))
 }
-$('more-groups').onclick=()=>rail.scrollTo({left:$('more-groups').classList.contains('back')?0:rail.scrollLeft+rail.clientWidth*.76,behavior:'smooth'})
+$('more-groups').onclick=()=>rail.scrollTo({left:$('more-groups').classList.contains('back')?0:rail.scrollLeft+rail.clientWidth*.76,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 rail.onscroll=more
 for(const b of filterButtons)b.onclick=()=>{
  group=b.dataset.filter
@@ -167,7 +176,7 @@ sort.onchange=()=>{put('sort',sort.value,true);order();filter(true)}
 window.addEventListener('pagehide',keep)
 document.addEventListener('click',e=>{if(e.target.closest('a[href]'))keep()},true)
 document.addEventListener('keydown',e=>{
- if(dialog.open||stage.classList.contains('large')||e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,textarea,select,button,a'))return
+ if(e.defaultPrevented||e.target.closest('#model')||dialog.open||stage.classList.contains('large')||e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,textarea,select,button,a'))return
  if(e.key==='/'&&(!narrow.matches||rootPage)){e.preventDefault();find.focus()}
  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&(!narrow.matches||!rootPage)){
   const a=$(e.key==='ArrowLeft'?'before':'after')

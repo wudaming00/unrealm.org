@@ -506,5 +506,29 @@
       "On the orange form of Amphiprion ocellaris, the middle of three white bars bulges toward the head. The male fans eggs attached to rock near the host anemone.",
       "橙色的眼斑双锯鱼有三条白带，中间一条向头部凸出。雄鱼守在宿主海葵附近，用鳍为附着在岩石上的卵扇水。"
     ]
+  },
+  {
+    "key": "Penguin_African",
+    "slug": "penguin-african",
+    "latin": "Spheniscus demersus",
+    "zh": "南非企鹅",
+    "en": "African penguin",
+    "group": "Bird",
+    "tip": [
+      "Watch the weight shift over one webbed foot as the other swings forward, with both flippers held clear of the body.",
+      "看它如何把重心移向一只蹼足，另一脚向前摆，两侧鳍肢同时离开躯干。"
+    ],
+    "action": [
+      "african waddle",
+      "交替换重摆步"
+    ],
+    "link": "https://denverzoo.org/animals/african-black-footed-penguin/",
+    "ref": "https://bilderreich.de/1319-4307/image-african-penguin-feet.html",
+    "seconds": 2.299999952316284,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Each African penguin has its own pattern of black spots below a single curved chest band. Stiff flippers drive it through the water while the legs and tail help it steer.",
+      "南非企鹅的白胸上有一道弧形黑带，带下的斑点排列因个体而异。潜游时，它靠坚挺的鳍肢推进，用后肢和短尾调整方向。"
+    ]
   }
 ]
