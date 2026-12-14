@@ -1478,7 +1478,66 @@ function lakeFlow(...args){
  return opercularFlow(...args,.245)
 }
 
+// One longitudinal coordinate per vertex, from nose to tail. Advance the
+// mesh between the jaws in alternating increments. The exterior keeps its
+// natural length while the swallowed portion bends toward the throat.
+function jawTransfer(group,p,floor,sample,name,node,landmark){
+ const factor=1
+ const rest=at(-.279,floor+.014,.0018)
+ const meal=sculpt(group,(oval,stem)=>{
+  oval(0x8a7763,at(-.04,.001,0),.026,.0134,.013,.02,2)
+  oval(0xbaa895,at(-.035,-.004,0),.021,.009,.011,.07,2)
+  oval(0x776859,at(-.025,.004,0),.012,.011,.0115,-.14,2)
+  oval(0x93826e,at(-.014,.001,0),.014,.0105,.009,.12,2)
+  oval(0xb1a18d,at(-.006,-.001,0),.006,.005,.005,0,2)
+  oval(0x925d52,at(0,-.001,0),.0015,.0012,.0015)
+  for(const s of [-1,1]){
+   oval(0x605149,at(-.0105,.0035,.0073*s),.0022,.00055,.001,-.09)
+   oval(0x9c7566,at(-.019,.009,.007*s),.005,.006,.002,-.31)
+   oval(0xbf9780,at(-.019,.009,.0082*s),.0036,.0044,.0012,-.31)
+   oval(0x80705e,at(-.053,-.002,.008*s),.009,.009,.0052)
+   stem(0xb38471,at(-.053,-.006,.009*s),at(-.066,-.009,.007*s),.0024,.0019)
+   stem(0xa4836c,at(-.024,-.003,.009*s),at(-.034,-.01,.007*s),.002,.0012)
+  }
+  let last=at(-.06,-.002,0)
+  for(let i=1;i<=12;i++){
+   const v=i/12,next=at(-.06-.035*v,-.002-.008*Math.sin(v*1.65),-.006*Math.sin(4*v))
+   stem(0xb08977,last,next,.00157-.00084*v,.0015-.00084*v)
+   last=next
+  }
+ })
+ meal.name='tracked-meal';meal.frustumCulled=false
+ const positions=meal.geometry.attributes.position
+ const ref=positions.array.slice()
+ const center=new V(),direction=new V(),zero=at(-1,0,0)
+ const q=new T.Quaternion(),offset=new V()
+ return(t,chin)=>{
+  const transfer=ease(0.167,0.226,t)
+  center.copy(chin).lerp(landmark('upper_lip',new V()),.5)
+  const throat=landmark('throat',new V())
+  direction.copy(center).sub(throat)
+  const reach=direction.length()
+  direction.normalize()
+  direction.lerp(zero,1-transfer).normalize()
+  q.setFromUnitVectors(zero,direction)
+  const pull=.089*(ease(0.226,.268,t)+ease(.268,.33,t)+ease(.33,0.393,t)+ease(0.393,0.456,t)+ease(0.456,.519,t)+ease(.519,.582,t)+ease(.582,0.645,t))+.377*ease(0.645,0.781,t)
+  const advance=.11*pull*factor
+  meal.position.copy(rest).lerp(center,transfer)
+  for(let i=0;i<positions.count;i++){
+   const x=-(ref[3*i]*factor+advance)
+   const d=x>=0?x:-reach*.89*Math.tanh(-x/(reach*.89))
+   const w=1-.77*ease(0,.029*factor,-x)
+   offset.set(-d,ref[3*i+1]*w*factor,ref[3*i+2]*w*factor).applyQuaternion(q)
+   positions.setXYZ(i,offset.x,offset.y,offset.z)
+  }
+  positions.needsUpdate=true
+  meal.geometry.computeVertexNormals()
+  meal.visible=pull<1
+ }
+}
+
 const interactions={
+ Constrictor_Boa:{jaw_walk:['lower_lip',0.226,jawTransfer]},
  Cichlid_Blunthead:{algal_crop:['mouth_contact',0.46,cropAlgae],gill_pump:['mouth_contact',.4,lakeFlow]},
  Chimpanzee_Western:{fruit_bite:['fruit_grip_L',0.265,gatherFruit]},
  Butterfly_MalabarRose:{

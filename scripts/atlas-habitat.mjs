@@ -22,6 +22,7 @@ const biomes={
 }
 export function habitat(id,group){
  if(id==='Cichlid_Blunthead')return 'lake'
+ if(id==='Constrictor_Boa')return 'litter'
  if(id==='Carp_Koi')return 'pond'
  if(id==='Camel_Bactrian')return 'steppe'
  if(id==='Butterfly_OldWorldSwallowtail')return 'plains'
@@ -451,6 +452,7 @@ export function makeFood(kind){
 }
 export function diet(id,mode){
  if(id==='Cichlid_Blunthead')return 'algae'
+ if(id==='Constrictor_Boa')return 'bites'
  if(id==='Carp_Koi')return 'plankton'
  if(id==='Chimpanzee_Western')return 'fruit'
  if(id==='Aardvark')return 'termites'
@@ -608,6 +610,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  let enabled=false,atSea=aquatic,activeMode=mode,slot='',dist=1,start=.32,level=0,initial=true,ratio=1
  const elephant=/Elephant/.test(id),high=/Gorilla|Giraffe/.test(id)
  const drinkRig={
+  Constrictor_Boa:['lower_lip',0.0155],
   Chimpanzee_Western:['mouth_contact',0.014],
   Cheetah:['TongueTip',.003],
   Camel_Bactrian:['mouth_contact',.034],

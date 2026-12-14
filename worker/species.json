@@ -1274,5 +1274,29 @@
       "Along the rocky shores of Lake Tanganyika, adult blunthead cichlids of both sexes defend individual patches where they feed on algae growing on the rocks.",
       "在坦噶尼喀湖的岩岸，红身蓝首鱼以岩石表面的藻类为食，雌雄成鱼各自守护一块取食地。"
     ]
+  },
+  {
+    "key": "Constrictor_Boa",
+    "slug": "constrictor-boa",
+    "latin": "Boa constrictor",
+    "zh": "红尾蚺",
+    "en": "Red-tailed Boa",
+    "group": "Reptile",
+    "tip": [
+      "Follow one pale diamond along the flank to see how the heavy body follows the path traced by the head.",
+      "盯住体侧一枚浅心菱斑，看看粗重的躯干怎样沿着头部走过的弯道前进。"
+    ],
+    "action": [
+      "coil breathe",
+      "盘卧呼吸"
+    ],
+    "link": "https://animaldiversity.org/accounts/Boa_constrictor/",
+    "ref": "https://www.faune-flore.fr/guyane/reptiles/boa-constricteur-boa-constrictor-linnaeus-1758/",
+    "seconds": 4.5,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A dark stripe runs from each eye toward the back of the jaw. The brown saddles along the back often turn reddish near the tail.",
+      "红尾蚺两眼后方各有一条斜向颌后部的深色纹。沿着脊背向后看，棕色鞍斑到了尾部往往转为红褐色。"
+    ]
   }
 ]

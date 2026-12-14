@@ -215,6 +215,12 @@
     "rank": "species",
     "species": "Tropheus moorii"
   },
+  "Constrictor_Boa": {
+    "id": "M7TX",
+    "name": "Boa constrictor",
+    "rank": "species",
+    "species": "Boa constrictor"
+  },
   "Crocodile_Saltwater": {
     "id": "ZKNP",
     "name": "Crocodylus porosus",

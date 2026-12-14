@@ -3352,5 +3352,67 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Constrictor_Boa": [
+    {
+      "key": "coil_breathe",
+      "label": "盘卧呼吸",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "slow_glide",
+      "label": "缓慢蜿行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "rapid_waves",
+      "label": "连续摆身疾行",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "jaw_walk",
+      "label": "交替移颌吞食",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "drink",
+      "label": "贴水吸饮",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "strike",
+      "label": "弹颈突咬",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "recoil",
+      "label": "缩颈侧避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "tongue_sample",
+      "label": "抬首吐信探查",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "guard_coil",
+      "label": "收盘抬首警戒",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "rectilinear",
+      "label": "腹鳞交替贴地直行",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }
