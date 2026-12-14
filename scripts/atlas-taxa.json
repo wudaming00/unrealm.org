@@ -287,6 +287,12 @@
     "rank": "species",
     "species": "Symphalangus syndactylus"
   },
+  "Giraffe_Masai": {
+    "id": "3G3KR",
+    "name": "Giraffa tippelskirchi",
+    "rank": "species",
+    "species": "Giraffa tippelskirchi"
+  },
   "Giraffe_Reticulated": {
     "id": "3G3KQ",
     "name": "Giraffa reticulata",

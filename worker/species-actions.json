@@ -3874,5 +3874,61 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Giraffe_Masai": [
+    {
+      "key": "standing_rest",
+      "label": "静立小憩",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "lateral_walk",
+      "label": "同侧先后落蹄慢行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "rotary_gallop",
+      "label": "旋转式疾驰",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "branch_browse",
+      "label": "卷舌捋叶咀嚼",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "splay_drink",
+      "label": "分开前腿俯身饮水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "hind_kick",
+      "label": "后腿防御性踢击",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "sidestep_away",
+      "label": "受惊侧步避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "nostril_lick",
+      "label": "长舌回卷舔鼻",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "fly_whisk",
+      "label": "甩尾拂胁驱蝇",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

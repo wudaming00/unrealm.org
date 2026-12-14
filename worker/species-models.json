@@ -601,5 +601,14 @@
     "size": 4212272,
     "encryptedHash": "ebb7394db636d4d85ee8db880e0a5683fcabb33f237d18e1315bd104cede725c",
     "trackHash": "e585c023813582e72a3f6388f8c8764cfa1e254f0ba63ea8613f75a2302c31ae"
+  },
+  "Giraffe_Masai": {
+    "key": "Giraffe_Masai",
+    "name": "giraffe-masai",
+    "version": 1,
+    "hash": "b0c0e5f1b26f3488ae0429edfbf818d701ef28614ac91c532472b29973f69633",
+    "size": 4877408,
+    "encryptedHash": "8a6913c77ff6a25c8b6b77af815b9bb94fa108bb18910a0a47b41b80d22fd025",
+    "trackHash": "92a1a6a234d48a1edf1ab3776a38871111c68db92404d4194ec5709a9127eb08"
   }
 }

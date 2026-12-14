@@ -1971,7 +1971,55 @@ function gouramiFlow(group,p,floor,sample,name,node,landmark){
   motes.instanceMatrix.needsUpdate=true
  }
 }
+// The rig moves its own terminal twig and separates a small spray from it.
+// Keep the trunk planted and bend only the connection to the cut end.
+function masaiBrowse(group,p,floor,sample,name,node,landmark){
+ if(name==='splay_drink'){
+  const rim=sculpt(group,(oval,stem)=>{
+   for(let i=0;i<39;i++){
+    const a=i*2.4,r=.54+.058*Math.sin(i*13)
+    if(Math.sin(a)>.71)continue
+    const bank=at(r*1.29*Math.cos(a),-.021,r*Math.sin(a))
+    oval([0x968065,0x7d694c,0xb79a74][i%3],bank,.083,.038+.012*Math.cos(3*i),.093,a*.08)
+    if(i%4===1)for(let k=-2;k<=2;k++)
+     stem(k%2?0xa39b52:0x737634,bank,bank.clone().add(at(.034*k,.14-.026*Math.abs(k),.04*Math.cos(i+k))),.009,.001)
+   }
+  })
+  rim.name='masai-bank'
+  return (t,point)=>rim.position.copy(point)
+ }
+ const knot=at(-3.56,4.49,.01),bark=0x705038
+ const tree=sculpt(group,(oval,stem)=>{
+  let a=at(-3.85,-.08,.28)
+  for(const [i,b] of [at(-3.94,1.81,.14),at(-3.72,3.23,.03),at(-3.84,4.29,.05),knot].entries()){
+   const w=.175-i*.033
+   stem(bark,a,b,w,w-.033);oval(bark,b,w-.03,w-.02,w-.03)
+   a=b
+  }
+  for(let j=0;j<9;j++){
+   const fork=at(-3.84,4.29,.05),tip=at(-3.95+.61*Math.cos(j*2.4),4.8+.16*Math.sin(j),.06+.54*Math.sin(j*2.4))
+   stem(j%2?0x604633:bark,fork,tip,.038,.009)
+   for(let i=0;i<22;i++){
+    const angle=i*2.4+j,r=.093*Math.sqrt(i)
+    oval([0x788345,0x959942,0x586735,0x63722f][(i+j)%4],
+     tip.clone().add(at(r*Math.cos(angle),.16-.007*i,r*Math.sin(angle))),.127,.045,.103,.11*Math.cos(angle),0)
+   }
+  }
+ })
+ tree.name='masai-acacia'
+ const bough=new T.Mesh(new T.CylinderGeometry(.027,.051,1,10),new T.MeshStandardMaterial({color:bark,roughness:.93}))
+ bough.name='masai-bough'
+ group.add(bough)
+ const up=at(0,1,0)
+ return t=>{
+  const end=landmark('Twig',at(.321,.012,.12))
+  bough.position.copy(knot).lerp(end,.5)
+  bough.scale.y=end.distanceTo(knot)
+  bough.quaternion.setFromUnitVectors(up,end.sub(knot).normalize())
+ }
+}
 const interactions={
+ Giraffe_Masai:{branch_browse:['Twig',.41,masaiBrowse],splay_drink:['WaterSurface',.55,masaiBrowse]},
  Gourami_Giant:{plant_nip:['Free_morsel',.53,gouramiFlow],gill_ventilation:['Maxilla',.28,gouramiFlow]},
  Grouper_Giant:{suction_feed:['Premaxilla',.39,grouperFlow],gill_pump:['Premaxilla',.34,grouperFlow]},
  Gibbon_Siamang:{pluck_fig:['Fig',.59,siamangTargets],dip_drink:['Pool',.31,siamangTargets],foot_transfer:['Fig',.63,siamangTargets],

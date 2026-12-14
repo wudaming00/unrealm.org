@@ -1490,5 +1490,29 @@
       "A giant gourami rises to the surface for air, taking up oxygen through a folded organ above its gills even when the water contains little oxygen.",
       "大丝足鲈会游到水面吞入空气，借助鳃上方布满褶皱的迷鳃吸取氧气，因此在缺氧的水域也能生活。"
     ]
+  },
+  {
+    "key": "Giraffe_Masai",
+    "slug": "giraffe-masai",
+    "latin": "Giraffa tippelskirchi",
+    "zh": "马赛长颈鹿",
+    "en": "Masai giraffe",
+    "group": "Mammal",
+    "tip": [
+      "Watch one side as the giraffe walks and notice the hind hoof touching down just before the forehoof on that side.",
+      "慢走时盯住同一侧的两只蹄，看看后蹄如何略早于前蹄落地。"
+    ],
+    "action": [
+      "lateral walk",
+      "同侧先后落蹄慢行"
+    ],
+    "link": "https://senecaparkzoo.org/masai-giraffe/",
+    "ref": "https://giraffeconservation.org/programs/masai-giraffe-conservation-in-tanzania/",
+    "seconds": 1.7999999523162842,
+    "photoOnly": true,
+    "naturalHistory": [
+      "In the open woodlands of southern Kenya and Tanzania, Masai giraffes browse on leaves and buds, especially those of acacias.",
+      "在肯尼亚南部和坦桑尼亚的疏林中，马赛长颈鹿取食树木和灌丛的叶片与嫩芽，尤其喜爱金合欢。"
+    ]
   }
 ]
