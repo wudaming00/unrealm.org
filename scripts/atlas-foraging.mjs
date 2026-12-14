@@ -1401,7 +1401,44 @@ function pullStrip(group,p,floor,sample,action,node,landmark){
  }
 }
 
+// A ripe fruit is cupped in the fingertips and passed into the lip opening.
+// The solid skin stays full size until it is behind the lips.
+function gatherFruit(group,p,floor,sample,name,node,landmark){
+ const radius=0.03625
+ const fruit=sculpt(group,(oval,stem)=>{
+  oval(0xc76223,at(0,0,0),.98,1,.97,.12,3)
+  for(let i=0;i<9;i++){
+   const a=tau*i/9
+   oval([0xe47729,0xd2771c,0xd88823][i%3],at(.335*Math.cos(a),.03,.335*Math.sin(a)),.66,.94,.66,-.04*Math.cos(a),2)
+  }
+  for(let i=0;i<38;i++){
+   const a=i*2.4,h=Math.sin(i*3.827)*.81,d=Math.sqrt(1-h*h)
+   oval(i%2?0xe9a943:0xad4c22,at(.971*d*Math.cos(a),h,.971*d*Math.sin(a)),.034,.043,.036)
+  }
+  oval(0x743c1e,at(0,.968,0),.18,.055,.18)
+  stem(0x5f4824,at(0,.92,0),at(-.07,1.122,0),.079,.05)
+  for(let i=0;i<5;i++){
+   const a=tau*i/5
+   oval(0x7a7323,at(.139*Math.cos(a),.937,.139*Math.sin(a)),.125,.048,.138,.04)
+  }
+ })
+ fruit.name='cupped-fruit'
+ const base=p.clone().setY(floor+radius)
+ return(t,hand)=>{
+  const grip=ease(0.244,0.265,t),transfer=ease(0.575,0.6,t)
+  const seal=ease(0.61,0.642,t),swallow=ease(0.689,0.774,t)
+  const lip=landmark('mouth_contact',new V())
+  const cavity=landmark('mouth_inner',new V())
+  const throat=landmark('throat',new V())
+  fruit.position.copy(base).lerp(hand,grip).lerp(lip,transfer).lerp(cavity,seal).lerp(throat,swallow)
+  fruit.rotation.z=.22+.87*ease(0.265,0.575,t)-.35*seal
+  fruit.scale.set(radius,radius*(1-.31*seal),radius*(1-.1*seal))
+  fruit.visible=swallow<1
+ }
+}
+
 const interactions={
+ Chimpanzee_Western:{fruit_bite:['fruit_grip_L',0.265,gatherFruit]},
  Butterfly_MalabarRose:{
   nectar:['proboscis_tip',.55,butterflyGarden(6.3,false)],
   sip:['proboscis_tip',.55,butterflyGarden(6.3,false)],

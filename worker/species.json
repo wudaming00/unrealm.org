@@ -1226,5 +1226,29 @@
       "A cheetah watches the herd from high ground, sometimes atop a termite mound. It then lowers its head and creeps forward, pausing motionless when it risks being seen.",
       "猎豹常在高处观察兽群，有时会站上白蚁丘。选定目标后，它低头半蹲着潜近，一旦有被发现的风险就停住不动。"
     ]
+  },
+  {
+    "key": "Chimpanzee_Western",
+    "slug": "chimpanzee-western",
+    "latin": "Pan troglodytes verus",
+    "zh": "西部黑猩猩",
+    "en": "Western chimpanzee",
+    "group": "Mammal",
+    "tip": [
+      "Watch the long fingers fold under the palm as the chimpanzee shifts its weight onto the backs of its fingers.",
+      "留意手指如何向掌心弯曲，身体前移时由指背承重。"
+    ],
+    "action": [
+      "knuckle walk",
+      "指背缓行"
+    ],
+    "link": "https://elifesciences.org/articles/105411",
+    "ref": "https://commons.wikimedia.org/wiki/File:Chimpanz%C3%A9_de_Bossou_24.jpg",
+    "seconds": 1.4666666984558105,
+    "photoOnly": true,
+    "naturalHistory": [
+      "At Bossou in Guinea, western chimpanzees place an oil palm nut on one stone and strike it with another to reach the kernel.",
+      "在几内亚的博苏，西部黑猩猩把油棕坚果搁在一块石头上，再用另一块石头敲开硬壳，取出果仁。"
+    ]
   }
 ]

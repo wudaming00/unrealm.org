@@ -3240,5 +3240,61 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Chimpanzee_Western": [
+    {
+      "key": "rest_scan",
+      "label": "驻足环顾",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "knuckle_walk",
+      "label": "指背缓行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "knuckle_gallop",
+      "label": "屈肢疾奔",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "fruit_bite",
+      "label": "拾果送入口中",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "low_sip",
+      "label": "俯身啜饮",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "ground_slap",
+      "label": "拍地威吓",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "side_dodge",
+      "label": "侧撤避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "arm_groom",
+      "label": "分毛自梳",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "pant_hoot",
+      "label": "抬头喘鸣",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

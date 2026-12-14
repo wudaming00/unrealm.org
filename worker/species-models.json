@@ -502,5 +502,14 @@
     "size": 8452488,
     "encryptedHash": "c0fa95d17af53732e4ee76e635a1cee5830b1c82c629cb1f7cb77f7bd84e31b6",
     "trackHash": "b699942cff592e26d45251a483912269d2b1025c627659ec705f8ca8c7636d7f"
+  },
+  "Chimpanzee_Western": {
+    "key": "Chimpanzee_Western",
+    "name": "chimpanzee-western",
+    "version": 1,
+    "hash": "504c1611296e25d776de892eb8e3139e2b9b11a52b46a557a6067c7fe8823fce",
+    "size": 19809812,
+    "encryptedHash": "93d3e99b27f84e6e03aaeba04e60efabf3b434027746cea670a42977b8d6ef83",
+    "trackHash": "f95db0c04cf26033563f33531d03c990ee31db88a8989f686c607576e2050f82"
   }
 }

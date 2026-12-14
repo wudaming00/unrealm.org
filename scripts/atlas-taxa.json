@@ -203,6 +203,12 @@
     "rank": "species",
     "species": "Acinonyx jubatus"
   },
+  "Chimpanzee_Western": {
+    "id": "7KH7V",
+    "name": "Pan troglodytes verus",
+    "rank": "subspecies",
+    "species": "Pan troglodytes"
+  },
   "Crocodile_Saltwater": {
     "id": "ZKNP",
     "name": "Crocodylus porosus",

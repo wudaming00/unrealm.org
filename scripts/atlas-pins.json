@@ -38,5 +38,13 @@
   "centipede-amazoniangiant": {
     "sha256": "4d2662da0e48fb74dbe92f8c768f122702eb140d688d33e1bce2cfcc3fb1c98c",
     "commit": "2d1069c62bbe233271a0eefff1d8773ac8e731b4"
+  },
+  "bear-sun": {
+    "sha256": "15b1fa670a45ea9437fdf1bbde121470dcc6e610754f32bae0ef92cbf3ec4e14",
+    "commit": "d4ed21c6f65bbbc782ca51113d664849ea9e37e6"
+  },
+  "cheetah": {
+    "sha256": "c0fa95d17af53732e4ee76e635a1cee5830b1c82c629cb1f7cb77f7bd84e31b6",
+    "commit": "d4ed21c6f65bbbc782ca51113d664849ea9e37e6"
   }
 }

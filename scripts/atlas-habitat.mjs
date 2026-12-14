@@ -428,6 +428,7 @@ export function makeFood(kind){
 }
 export function diet(id,mode){
  if(id==='Carp_Koi')return 'plankton'
+ if(id==='Chimpanzee_Western')return 'fruit'
  if(id==='Aardvark')return 'termites'
  if(id==='Antelope_Nyala'||id==='Antelope_Springbok')return 'shrub'
  if(['Babirusa_NorthSulawesi','Boar_Wild','Binturong','Bear_Sun','Bear_Grizzly'].includes(id))return 'fruit'
@@ -583,6 +584,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  let enabled=false,atSea=aquatic,activeMode=mode,slot='',dist=1,start=.32,level=0,initial=true,ratio=1
  const elephant=/Elephant/.test(id),high=/Gorilla|Giraffe/.test(id)
  const drinkRig={
+  Chimpanzee_Western:['mouth_contact',0.014],
   Cheetah:['TongueTip',.003],
   Camel_Bactrian:['mouth_contact',.034],
   Bittern_Eurasian:['bill_tip',.030],
