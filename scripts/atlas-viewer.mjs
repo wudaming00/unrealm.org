@@ -11,6 +11,95 @@ const V=T.Vector3
 export function frameSeconds(now,last){
  return T.MathUtils.clamp((now-last)/1000,0,.08)
 }
+// Keep author/menu order intact. Only group a genuine flight sequence
+// when this specimen has departure, sustained flight and landing clips.
+export function playbackOrder(items,key=item=>item.key){
+ const phases=['wing_open','takeoff','fly','flight','cruise_flight','fast_flight','glide','land','fold']
+ const names=items.map(key)
+ const chain=phases.filter(k=>names.includes(k))
+ if(!chain.includes('takeoff')||!chain.includes('land')||!chain.some(k=>['fly','flight','cruise_flight','fast_flight'].includes(k)))return [...items]
+ const start=names.findIndex(k=>chain.includes(k))
+ const rest=items.filter(item=>!chain.includes(key(item)))
+ rest.splice(start,0,...chain.map(k=>items[names.indexOf(k)]))
+ return rest
+}
+// Overlap the outgoing stride with the incoming one. Advance both clocks;
+// native mixer interpolation handles rotations, joint offsets and morph targets.
+export function motionBridge(mixer,clips,tracks){
+ let active=null,tail=null,next=-1,elapsed=0,span=0,alpha=1
+ const outgoing=new V(),incoming=new V(),travel=new V(),prior=new V(),base=new V()
+ let width=1
+ function shot(a){return tracks[a.getClip().name]}
+ function target(a,to){
+  const points=shot(a).targets
+  const u=T.MathUtils.clamp(a.time/a.getClip().duration,0,1)*(points.length-1)
+  const i=Math.floor(u)
+  return to.fromArray(points[i]).lerp(prior.fromArray(points[Math.min(i+1,points.length-1)]),u-i).negate()
+ }
+ function overlap(){
+  if(!active||!clips[next]||active.getClip()===clips[next])return 0
+  return Math.min(.42,active.getClip().duration*.22,clips[next].duration*.16)
+ }
+ function weights(t){
+  active.setEffectiveWeight(t)
+  tail?.setEffectiveWeight(1-t)
+ }
+ function cancel(){
+  if(tail)tail.stop()
+  tail=null;alpha=1;elapsed=span=0
+  active?.setEffectiveWeight(1)
+ }
+ function select(index,once,upcoming,automatic=false){
+  const duration=automatic?overlap():0
+  if(duration>0&&!tail&&next===index){
+   tail=active;span=duration;elapsed=alpha=0
+  }else{
+   cancel();mixer.stopAllAction();base.set(0,0,0);travel.set(0,0,0)
+  }
+  active=mixer.clipAction(clips[index]).reset()
+  active.setLoop(once?T.LoopOnce:T.LoopRepeat,once?1:Infinity)
+  active.clampWhenFinished=once
+  next=once?upcoming:-1
+  active.play()
+  if(tail){
+   // Retain accumulated ground motion across root-relative clips.
+   base.copy(travel).sub(target(active,incoming).divideScalar(shot(active).width))
+  }
+  weights(alpha);mixer.update(0)
+  return active
+ }
+ function step(dt){
+  if(tail){
+   elapsed+=dt
+   alpha=T.MathUtils.smoothstep(elapsed,0,span)
+   weights(alpha)
+  }
+  mixer.update(dt)
+  if(tail&&elapsed>=span)cancel()
+  return !tail&&active.getClip().duration-active.time<=overlap()+1e-7
+ }
+ function place(pos,solo=false){
+  target(active,incoming)
+  pos.copy(incoming)
+  width=shot(active).width
+  if(tail&&!solo){
+   pos.lerp(target(tail,outgoing),1-alpha)
+   width=T.MathUtils.lerp(shot(tail).width,width,alpha)
+  }
+  if(!solo)travel.copy(incoming).divideScalar(shot(active).width).add(base)
+  return width
+ }
+ function sample(fn){
+  const time=active.time
+  try{
+   weights(1);mixer.update(0)
+   fn(t=>{active.time=t===null?time:active.getClip().duration*t;mixer.update(0)})
+  }finally{
+   active.time=time;weights(alpha);mixer.update(0)
+  }
+ }
+ return {select,step,place,sample,cancel,travel}
+}
 function release(root){
  if(!root)return
  const textures=new Set()
@@ -44,13 +133,15 @@ export function createViewer(host,changed,lost,tracks,advance,world=null){
  orbit.minZoom=.37;orbit.maxZoom=7;orbit.zoomSpeed=.82
  const loader=new GLTFLoader()
  let root=null,mixer=null,clips=[],current=0,action=null,playing=false,once=false
+ let bridge=null,advancing=false
  let stamp=0,last=0,tickId=0,dirty=true,rest=new V(),sizeX=1,sizeY=1,dist=1,signal=null
- function place(){
+ function place(solo=false){
   if(!root||!action)return
-  const {targets}=tracks[clips[current].name]
-  const u=T.MathUtils.clamp(action.time/clips[current].duration,0,1)*(targets.length-1)
-  const i=Math.floor(u),a=targets[i],b=targets[Math.min(i+1,targets.length-1)]
-  root.position.set(-a[0],-a[1],-a[2]).lerp(new V(-b[0],-b[1],-b[2]),u-i)
+  const width=bridge.place(root.position,solo)
+  if(!solo&&width!==sizeX){
+   sizeX=width;sizeY=width*.82
+   project(host.clientWidth,host.clientHeight)
+  }
   root.updateMatrixWorld(true)
  }
  function state(){
@@ -62,7 +153,15 @@ export function createViewer(host,changed,lost,tracks,advance,world=null){
   tickId=0
   if(!root||document.hidden)return
   const dt=frameSeconds(now,last);last=Math.max(last,now)
-  if(playing&&action){mixer.update(dt);state();dirty=true}
+  if(playing&&action){
+   const due=bridge.step(dt)
+   state()
+   if(once&&due){
+    advancing=true
+    try{advance()}finally{advancing=false}
+   }
+   dirty=true
+  }
   const moving=orbit.update()
   if(dirty||moving){draw();dirty=false}
   if(playing||moving)wake()
@@ -75,7 +174,7 @@ export function createViewer(host,changed,lost,tracks,advance,world=null){
  }
  function draw(){
   if(inScene&&action){
-   try{habitat?.update(action.time/clips[current].duration);renderer.render(scene,cam);return}
+   try{habitat?.update(action.time/clips[current].duration,bridge.travel);renderer.render(scene,cam);return}
    catch{disableScene()}
   }
   renderer.render(scene,cam)
@@ -83,8 +182,7 @@ export function createViewer(host,changed,lost,tracks,advance,world=null){
  function repaint(){dirty=true;wake()}
  orbit.addEventListener('change',repaint)
  const visible=()=>{last=performance.now();wake()};document.addEventListener('visibilitychange',visible)
- function resize(){
-  const w=host.clientWidth,h=host.clientHeight
+ function project(w,h){
   if(!w||!h)return
   const landscape=h<=430&&host.closest('.large')&&w>h
   const top=world?(landscape?42:52):0,bottom=world?(landscape?61:w<540?119:126):0
@@ -92,8 +190,14 @@ export function createViewer(host,changed,lost,tracks,advance,world=null){
   const cy=(top+usable*.5)/h
   const height=Math.max(sizeX*h/w,sizeY*h/usable)*(world?1.075:1.04)
   cam.left=-(cam.right=height*w/h/2);cam.top=height*cy;cam.bottom=cam.top-height
+  cam.updateProjectionMatrix()
+ }
+ function resize(){
+  const w=host.clientWidth,h=host.clientHeight
+  if(!w||!h)return
+  project(w,h)
   if(inScene)try{habitat?.background(w,h)}catch{disableScene()}
-  cam.updateProjectionMatrix();renderer.setSize(w,h,false);repaint()
+  renderer.setSize(w,h,false);repaint()
  }
  const observer=new ResizeObserver(resize);observer.observe(host)
  function reset(){
@@ -113,7 +217,7 @@ export function createViewer(host,changed,lost,tracks,advance,world=null){
   stamp++;signal?.abort();signal=null;playing=false;once=false;current=0
   if(tickId)cancelAnimationFrame(tickId);tickId=0
   mixer?.stopAllAction();if(root)mixer?.uncacheRoot(root)
-  habitat?.dispose();habitat=null;release(root);root=mixer=action=null;clips=[]
+  habitat?.dispose();habitat=null;release(root);root=mixer=action=bridge=null;clips=[]
   renderer.clear();renderer.renderLists.dispose();canvas.hidden=true
  }
  function locateProps(){
@@ -123,11 +227,12 @@ export function createViewer(host,changed,lost,tracks,advance,world=null){
    habitat=makeHabitat({scene,root,renderer,sun:key,cam,id:animal,group:world.group,program:world.slots,release,repaint,interact:world.interact})
    habitat.switchTo(true,host.clientWidth,host.clientHeight)
   }
-  const clip=clips[current],save=action.time
-  habitat.setTrack(clip.name,tracks[clip.name].width,t=>{
-   action.time=t===null?save:clip.duration*t;mixer.update(0);place()
+  const clip=clips[current]
+  bridge.sample(pose=>{
+   place(true)
+   habitat.setTrack(clip.name,tracks[clip.name].width,t=>{pose(t);place(true)})
   })
-  }catch{disableScene()}
+  }catch{disableScene()}finally{place()}
  }
  function environment(on){
   if(!world||on===inScene)return
@@ -135,15 +240,13 @@ export function createViewer(host,changed,lost,tracks,advance,world=null){
   try{habitat?.switchTo(on,host.clientWidth,host.clientHeight);locateProps()}catch{disableScene()}
   last=performance.now();repaint()
  }
- function select(index,autoplay=true,one=false){
+ function select(index,autoplay=true,one=false,upcoming=-1){
   if(!clips[index])return
-  mixer.stopAllAction();current=index;playing=autoplay;once=one
-  action=mixer.clipAction(clips[index]);action.reset()
-  const width=tracks[clips[index].name].width
-  sizeX=width;sizeY=width*0.82
-  resize()
-  action.setLoop(one?T.LoopOnce:T.LoopRepeat,one?1:Infinity);action.clampWhenFinished=one
-  action.play();mixer.update(0);place();locateProps();last=performance.now()
+  current=index;playing=autoplay;once=one
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  action=bridge.select(index,one,reduced?-1:upcoming,advancing&&!reduced)
+  place();locateProps()
+  last=performance.now()
   state();repaint()
  }
  async function load(url,id,progress){
@@ -165,10 +268,7 @@ export function createViewer(host,changed,lost,tracks,advance,world=null){
   if(!clips.length||clips.length!==Object.keys(tracks).length||clips.some(c=>!tracks[c.name]||c.duration<=0))throw Error('Animation mismatch')
   root.traverse(o=>{if(o.isMesh)o.frustumCulled=false})
   scene.add(root);mixer=new T.AnimationMixer(root)
-  mixer.addEventListener('finished',()=>{
-   const ended=action
-   queueMicrotask(()=>{if(own===stamp&&once&&ended===action)advance() })
-  })
+  bridge=motionBridge(mixer,clips,tracks)
   animal=id
   if(clips.length)select(0,false)
   measure()
@@ -188,6 +288,8 @@ export function createViewer(host,changed,lost,tracks,advance,world=null){
  function seek(v){
   if(!action)return
   playing=false
+  bridge.cancel()
+  action.paused=false
   action.time=Math.min(clips[current].duration-1e-6,v*clips[current].duration)
   mixer.update(0);state();repaint()
  }

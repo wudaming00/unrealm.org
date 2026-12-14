@@ -13,8 +13,8 @@ async function show(){
   stage.classList.remove('in-habitat','interactive');stage.querySelector('.habitat-tools').hidden=stage.querySelector('.encounters').hidden=true;still.hidden=false;note.hidden=false;$('motion').disabled=true;note.textContent=t('Still image · 3D unavailable','当前设备仅显示静帧');play.disabled=seek.disabled=true}
  try{
   const motion=$('motion'),now=$('now')
-  const [{createViewer},tracks]=await Promise.all([import('/specimens/viewer.js?v=26'),fetch(stage.dataset.file.replace(/\.glb$/,'.motion.json')).then(r=>r.json())])
-  const program=Array.from(motion.options).slice(1)
+  const [{createViewer,playbackOrder},tracks]=await Promise.all([import('/specimens/viewer.js?v=27'),fetch(stage.dataset.file.replace(/\.glb$/,'.motion.json')).then(r=>r.json())])
+  const program=playbackOrder(Array.from(motion.options).slice(1),item=>item.value)
   let order=[],cursor=0,auto=true,env=get('habitat',true)!==false
   const slots=Object.fromEntries(program.map(o=>[o.value,o.dataset.slot]))
   const environmentButtons=stage.querySelector('.habitat-tools'),encounters=stage.querySelector('.encounters')
@@ -37,7 +37,7 @@ async function show(){
    now.textContent=(auto?(cursor+1)+' / '+program.length+'   ·   ':t('Loop','单段循环'))+(auto?item.textContent:'')
    $('offer').setAttribute('aria-pressed',String(item.dataset.slot==='food'))
    $('water').setAttribute('aria-pressed',String(item.dataset.slot==='water'))
-   view.select(order[cursor],play,auto)
+   view.select(order[cursor],play,auto,order[(cursor+1)%order.length])
   }
   function next(){
    if(auto){cursor=(cursor+1)%program.length;cue()}
@@ -63,7 +63,7 @@ async function show(){
   motion.disabled=false
   const quick=Array.from(document.querySelectorAll('[data-track]'))
   motion.onchange=()=>{
-   auto=motion.value==='*';cursor=auto?0:motion.selectedIndex-1;cue()
+   auto=motion.value==='*';cursor=auto?0:program.findIndex(item=>item.value===motion.value);cue()
    for(const btn of quick){
     const chosen=btn.dataset.track===motion.value
     btn.setAttribute('aria-pressed',String(chosen))
@@ -435,22 +435,23 @@ async function review(row,human=false){
  stage.tabIndex=0
  panel.append(button(human?t('Appeals','申诉列表'):title,back),stage,status)
  try{
-  const [{createViewer},r]=await Promise.all([import('/specimens/viewer.js?v=14'),studio('tracks?id='+id)])
+  const [{createViewer,playbackOrder},r]=await Promise.all([import('/specimens/viewer.js?v=27'),studio('tracks?id='+id)])
   if(session!==epoch)return
   const tracks=Object.fromEntries(r.tracks.map(a=>[a.key,a]))
   const select=choices(t('Animation','动作'),{'*':['Play all','全部串播'],...Object.fromEntries(r.tracks.map(a=>[a.key,[a.key.replaceAll('_',' '),a.label]]))})
   const play=button('',()=>view.toggle())
+  const program=playbackOrder(r.tracks)
   let i=0,order
   function cue(){
-   const x=r.tracks[i]
+   const x=program[i]
    status.textContent=(i+1)+' / '+order.length+' · '+(cn?x.label:x.key.replaceAll('_',' '))
-   view.select(order[i],true,select.input.value==='*')
+   view.select(order[i],true,select.input.value==='*',order[(i+1)%order.length])
   }
   const view=privateView=createViewer(stage,({playing})=>play.textContent=playing?t('Pause','暂停'):t('Play','播放'),()=>status.textContent=t('Preview unavailable','预览不可用'),tracks,()=>{i=(i+1)%order.length;cue()})
   const clips=await view.load('/api/studio/model?id='+id,id,()=>{})
   if(!clips||session!==epoch)return
-  order=r.tracks.map(x=>clips.findIndex(c=>c.name===x.key))
-  select.input.onchange=()=>{i=Math.max(0,select.input.selectedIndex-1);cue()};cue()
+  order=program.map(x=>clips.findIndex(c=>c.name===x.key))
+  select.input.onchange=()=>{i=Math.max(0,program.findIndex(x=>x.key===select.input.value));cue()};cue()
   panel.append(select.box,play,button(t('Reset view','视角复位'),()=>view.reset()),node('p',describe(row)),node('p',row.note),node('small',t('Version ','版本 ')+r.hash.slice(0,10)))
   if(row.decision)panel.append(node('p',row.decision))
   if(human){

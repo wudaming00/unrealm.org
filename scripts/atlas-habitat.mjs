@@ -693,7 +693,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   for(const o of joints)q.add(o.getWorldPosition(scratch))
   return q.divideScalar(joints.length*dist)
  }
- function update(t){
+ function update(t,travel=null){
   if(!enabled)return
   const y=(root.position.y+level)/dist,coast=mode==='coast'
   const swimming=freshwater&&freshwater.has(clip)
@@ -708,7 +708,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   for(const o of sprites){
    o.visible=o===pelagic?atSea:!atSea
    if(o.visible){
-    o.material.uniforms.travel.value.copy(root.position).divideScalar(dist).setY(0)
+    o.material.uniforms.travel.value.copy(travel||root.position).divideScalar(travel?1:dist).setY(0)
     o.material.uniforms.amount.value=atSea?.65:visibility*.8
    }
   }

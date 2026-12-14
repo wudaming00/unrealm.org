@@ -97,6 +97,63 @@ const {frameSeconds}=await import('./atlas-viewer.mjs')
  mixer.update(frameSeconds(2000,1030))
  assert.deepEqual(finished,[1])
 }
+// Bind the transition to the actual mixer. The incoming clip starts far
+// away in local coordinates but its camera follows the same weighted root.
+{
+ const {motionBridge,playbackOrder}=await import('./atlas-viewer.mjs')
+ const toSequence=keys=>playbackOrder(keys,k=>k).join(' ')
+ assert.equal(toSequence(['idle','fly','fast_flight','sip','takeoff','land','fold']),'idle takeoff fly fast_flight land fold sip')
+ assert.equal(toSequence(['idle','walk','fly','feed','takeoff','land']),'idle walk takeoff fly land feed')
+ assert.equal(toSequence(['amble','rest','wing_open','fly']),'amble rest wing_open fly')
+ const {Vector3,NumberKeyframeTrack,QuaternionKeyframeTrack}=await import('three')
+ const parent=new Object3D(),child=new Object3D()
+ child.name='actor';parent.add(child)
+ const list=[0,1,2].map(i=>new AnimationClip('move'+i,2,[
+  new NumberKeyframeTrack('actor.position[x]',[0,2],[20*i,20*i+2]),
+  new NumberKeyframeTrack('actor.position[y]',[0,2],[i,i]),
+  new QuaternionKeyframeTrack('actor.quaternion',[0,2],[0,0,0,1,0,0,Math.SQRT1_2,Math.SQRT1_2])
+ ]))
+ const shots=Object.fromEntries(list.map(({name},i)=>[name,{width:2+i,targets:[[20*i,0,0],[20*i+2,0,0]]}]))
+ const mixer=new AnimationMixer(parent),bridge=motionBridge(mixer,list,shots)
+ const pos=new Vector3()
+ let ix=0,act=bridge.select(ix,true,1),changes=0
+ let lastWidth=bridge.place(pos),lastY=0
+ for(let f=0;f<900;f++){
+  const due=bridge.step(1/60)
+  if(due){
+   ix=(ix+1)%list.length
+   act=bridge.select(ix,true,(ix+1)%list.length,true)
+   changes++
+  }
+  const width=bridge.place(pos)
+  assert.ok(Math.abs(child.position.x+pos.x)<1e-4,'root escaped camera')
+  assert.ok(Math.abs(width-lastWidth)<.17,'camera cut')
+  assert.ok(Math.abs(child.position.y-lastY)<.17,'pose cut')
+  assert.ok(Math.abs(child.quaternion.length()-1)<1e-6)
+  if(changes&&act.time>0&&act.time<.3){
+   const time=act.time, y=child.position.y
+   bridge.sample(pose=>{
+    pose(.67);bridge.place(pos,true)
+    assert.ok(Math.abs(child.position.y-ix)<1e-6,'previous pose in contact sample')
+   })
+   assert.equal(act.time,time)
+   assert.ok(Math.abs(child.position.y-y)<1e-6,'pose changed during calibration')
+  }
+  lastWidth=width;lastY=child.position.y
+ }
+ assert.equal(changes,8)
+ act=bridge.select(1,false,-1)
+ assert.equal(child.position.y,1)
+ for(let i=0;i<200;i++)assert.equal(bridge.step(.04),false)
+ act=bridge.select(0,true,-1)
+ assert.equal(bridge.step(1.95),false)
+ assert.equal(bridge.step(.05),true)
+ bridge.select(1,true,2);bridge.step(1.8);act=bridge.select(2,true,0,true)
+ bridge.step(.08);bridge.cancel();act.time=1.25;mixer.update(0)
+ assert.equal(child.position.y,2)
+ assert.equal(bridge.place(pos),4)
+ assert.equal(mixer.stats.actions.inUse,1)
+}
 for(const [key,mode,meal] of [
  ['Aardvark','plains','termites'],
  ['Antelope_Nyala','woods','shrub'],

@@ -119,7 +119,7 @@ ${relatives.map(r=>`<p><a href="${dest(r)}">${t('Another model of this species',
   <div class="picture"><img width="310" height="204" src="/specimens/${r.slug}.webp" ${i<8?'':'loading="lazy"'} alt=""></div>
   <div class="card-copy"><strong>${r[lang]}</strong><em lang="la">${r.latin}</em><span>${type(r)}<i></i>${programs[r.key].length}${t(' actions',' 个动作')}</span></div>
  </a>${star(r)}</article>`
- return heading.replace('</head>','<link rel="stylesheet" href="/specimens/atlas.css?v=26"><script type="module" src="/specimens/atlas.js?v=26"></script></head>').replace('<body id="top">',`<body id="top" class="atlas ${index?'browse':'detail'}">`)+header(lang,page)+`<main id="main" data-species="${row.latin}">
+ return heading.replace('</head>','<link rel="stylesheet" href="/specimens/atlas.css?v=26"><script type="module" src="/specimens/atlas.js?v=27"></script></head>').replace('<body id="top">',`<body id="top" class="atlas ${index?'browse':'detail'}">`)+header(lang,page)+`<main id="main" data-species="${row.latin}">
  <div class="atlas-top">
  <a class="home-atlas" href="${href(lang,'species/')}">${icon('M14 5l-7 7 7 7')}${t('Animal atlas','动物图鉴')}</a>
  <span class="stats">${speciesCount}${t(' species',' 种')} · ${entries.length}${t(' models',' 个模型')} · ${total}${t(' actions',' 段动作')}</span>
