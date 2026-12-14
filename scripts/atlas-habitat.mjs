@@ -451,6 +451,7 @@ export function makeFood(kind){
  return g
 }
 export function diet(id,mode){
+ if(id==='Damselfish_Threespot')return 'plankton'
  if(id==='Cichlid_Blunthead')return 'algae'
  if(id==='Constrictor_Boa')return 'bites'
  if(id==='Carp_Koi')return 'plankton'

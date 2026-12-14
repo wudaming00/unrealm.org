@@ -3414,5 +3414,61 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Damselfish_Threespot": [
+    {
+      "key": "reef_hover",
+      "label": "扇动胸鳍悬停",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "pectoral_cruise",
+      "label": "胸鳍划水缓游",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "tail_burst",
+      "label": "摆尾直线冲刺",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "plankton_snap",
+      "label": "吸食浮游甲壳类",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "gill_pump",
+      "label": "张口吸水与鳃盖排水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "rival_chase",
+      "label": "短距驱赶同类",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "c_start",
+      "label": "弓身急转脱逃",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "anemone_dive",
+      "label": "俯冲藏入海葵触手间",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "rise_above_host",
+      "label": "从海葵旁上浮迎流寻食",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

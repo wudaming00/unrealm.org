@@ -1298,5 +1298,29 @@
       "A dark stripe runs from each eye toward the back of the jaw. The brown saddles along the back often turn reddish near the tail.",
       "红尾蚺两眼后方各有一条斜向颌后部的深色纹。沿着脊背向后看，棕色鞍斑到了尾部往往转为红褐色。"
     ]
+  },
+  {
+    "key": "Damselfish_Threespot",
+    "slug": "damselfish-threespot",
+    "latin": "Dascyllus trimaculatus",
+    "zh": "三斑宅泥鱼",
+    "en": "Threespot Damselfish",
+    "group": "Fish",
+    "tip": [
+      "As the fish turns, look for a white spot above the eyes and one high on each flank.",
+      "看它转身时露出的白斑，额头正中有一处，两侧靠近背鳍的地方各有一处。"
+    ],
+    "action": [
+      "reef hover",
+      "扇动胸鳍悬停"
+    ],
+    "link": "https://australian.museum/learn/animals/fishes/three-spot-dascyllus-dascyllus-trimaculatus-ruppell-1829/",
+    "ref": "https://australian.museum/learn/animals/fishes/three-spot-dascyllus-dascyllus-trimaculatus-ruppell-1829/",
+    "seconds": 1.8333333730697632,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Young threespot damselfish often shelter near large sea anemones, and their white forehead spot fades as they grow.",
+      "三斑宅泥鱼的幼鱼常在大型海葵附近藏身，长大后额头的白斑会逐渐消失。"
+    ]
   }
 ]

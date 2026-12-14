@@ -1536,7 +1536,89 @@ function jawTransfer(group,p,floor,sample,name,node,landmark){
  }
 }
 
+// Juvenile at a host anemone. Only the leading copepod is swept into the mouth.
+// Body and forked tail travel past the lips without a size or opacity change.
+function planktonDrift(group,p,floor,sample,name,node,landmark){
+ const pod=sculpt(group,(oval,stem)=>{
+  oval(0xffb565,at(-.00005,0,0),.00058,.000286,.000228,-.24,2)
+  oval(0xffdda5,at(.00019,.00003,0),.00034,.000255,.000209,.04)
+  oval(0x332130,at(.000426,.000075,0),.000085,.000085,.00014)
+  for(let j=0;j<5;j++)oval(0xf49e55,at(-.00034-j*.000115,.00006+.00005*j,0),.00016,.0002-j*.00002,.00017-j*.000018,-.34)
+  for(const sign of [-1,1]){
+   const a=at(.00029,.00006,sign*.00014),b=at(.00028,.00043,sign*.0004)
+   stem(0xfde9b6,a,b,.000038,.000029)
+   stem(0xffe7ac,b,at(-.00058,.00061,sign*.00062),.000029,.00001)
+   stem(0xe6a261,at(-.00086,.00029,0),at(-.00112,.00031,sign*.00018),.000069,.00002)
+   for(let i=0;i<5;i++)stem(0xffd398,at(.00015-.00012*i,-.00016,sign*.0001),at(-.00006-.00013*i,-.00038+.00004*i,sign*.0002),.000044,.000021)
+  }
+ })
+ pod.name='drifting-copepod'
+ const others=[pod.clone(),pod.clone()]
+ others.forEach((other,i)=>{other.name='free-swimmer-'+i;other.scale.setScalar(.74+i*.12);group.add(other)})
+ return(t,lip)=>{
+  const inner=landmark('mouth_inner',new V())
+  const grab=ease(0.416,0.483,t),gulp=ease(0.49,0.6,t)
+  const a=Math.sin(t*tau*3.8)
+  pod.position.copy(p).add(at(-.004+.002*t,.00036*a,.00023*Math.cos(t*tau*2)))
+    .lerp(lip,grab).lerp(inner,gulp)
+  pod.rotation.z=.26*a*(1-grab)
+  pod.visible=t<0.6
+  others.forEach((o,i)=>{
+   const s=i===0?-1:1,w=t*tau*3.2+i*3,scatter=ease(0.416,0.6,t)
+   o.position.copy(p).add(at(-.0047+.0016*Math.sin(w)-.005*scatter,s*(.0033+.0008*Math.cos(w)+.003*scatter),s*.002))
+   o.rotation.z=w*.32+s*scatter
+  })
+ }
+}
+function reefVentilation(...args){
+ return opercularFlow(...args,.058)
+}
+// A ring of narrow flexible tentacles surrounds a channel wider than the juvenile.
+// The bases are stationary. The flexible portions bend outwards during entry.
+function hostAnemone(group,p,floor,sample,name,node,landmark){
+ const diving=name==='anemone_dive'
+ const foot=at(-0.0207,0.007,0.0004)
+ const plate=sculpt(group,(oval)=>{
+  oval(0x835c4c,at(0,-.004,0),.035,.006,.022,0,2)
+  oval(0xb8855f,at(0,-.001,0),.032,.004,.021,0,2)
+  oval(0xad7655,at(0,.0003,0),.029,.0034,.018,0,2)
+ })
+ plate.name='host-disc';plate.position.copy(foot)
+ const clusters=[]
+ for(let j=0;j<6;j++){
+ const crown=sculpt(group,(oval,stem)=>{
+  for(let i=j;i<76;i+=6){
+   const a=i*2.39996,r=.61+.38*((i*37)%73)/72,z=Math.sin(a)
+   const x=.032*r*Math.cos(a),w=(j%2===0?1:-1)*(.009+.013*Math.abs(z)*r)
+   const h=(.009+.011*Math.sin(i*2.92)**2)*(.87+.13*z*z)
+   let q=at(x,0,w)
+   for(let j=1;j<=6;j++){
+    const f=j/6,v=at(x+.0016*Math.sin(4*f+a)*f,h*f,w+.0029*f*f*Math.sin(2*a))
+    stem([0x99794a,0xb49554,0xb6b465,0xbcc77c,0xcddc9e,0xe4e1b6][j-1],q,v,.00118-.00009*j,.00109-.00009*j)
+    q=v
+   }
+   oval(i%3===0?0xffd8b5:0xf1e7b5,q,.00074,.0009,.00074)
+  }
+ })
+ crown.name='host-tentacles';crown.position.copy(foot);crown.frustumCulled=false
+ const axis=new T.Matrix4()
+ const side=j%2===0?1:-1
+ clusters.push({crown,axis,side})
+ crown.matrixAutoUpdate=false
+ }
+ return t=>{
+  const near=diving?ease(.2,.64,t):1-ease(.12,.65,t)
+  clusters.forEach(({crown,axis,side},i)=>{
+   const wave=tau*t+i
+   axis.makeShear(0,0,.14*Math.sin(wave),side*.14*near+.06*Math.sin(wave*2),0,0)
+   crown.matrix.copy(axis).setPosition(foot)
+   crown.matrixWorldNeedsUpdate=true
+  })
+ }
+}
+
 const interactions={
+ Damselfish_Threespot:{plankton_snap:['mouth_contact',0.483,planktonDrift],gill_pump:['mouth_contact',.38,reefVentilation],anemone_dive:['mouth_contact',.97,hostAnemone],rise_above_host:['mouth_contact',.02,hostAnemone]},
  Constrictor_Boa:{jaw_walk:['lower_lip',0.226,jawTransfer]},
  Cichlid_Blunthead:{algal_crop:['mouth_contact',0.46,cropAlgae],gill_pump:['mouth_contact',.4,lakeFlow]},
  Chimpanzee_Western:{fruit_bite:['fruit_grip_L',0.265,gatherFruit]},

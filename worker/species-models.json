@@ -529,5 +529,14 @@
     "size": 8018448,
     "encryptedHash": "88f0073298f9d3cff1a95e0193a7ec87c77e0c4badcb0594f0b7ccbe6f7913ad",
     "trackHash": "0273c2423b94cbd57c5438c5a9d02700b5a22fcd0a5a249e455e2a805f1f95ff"
+  },
+  "Damselfish_Threespot": {
+    "key": "Damselfish_Threespot",
+    "name": "damselfish-threespot",
+    "version": 1,
+    "hash": "e02481c25279f843eeef0578d32d06f9002904b589483a11ac459a7a01b2cdb2",
+    "size": 2032704,
+    "encryptedHash": "93ba35b4e5da78c8e538d4ceb09ad1f8d2912a9f6acb3bb5712d35fb7b9492fa",
+    "trackHash": "c275e47b8b5facc09a4a43b287ae7f601c1ca3bd439b6a8b63174de9b6b0b727"
   }
 }
