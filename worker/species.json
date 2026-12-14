@@ -1538,5 +1538,29 @@
       "A hippo can see, hear and breathe with just the top of its head above water. When it dives, its nostrils close and its ears fold back.",
       "河马只要把头顶露出水面，就能观察四周、听见动静并呼吸。潜入水下时，它会闭合鼻孔，把耳朵向后折起。"
     ]
+  },
+  {
+    "key": "Hornbill_Great",
+    "slug": "hornbill-great",
+    "latin": "Buceros bicornis",
+    "zh": "双角犀鸟",
+    "en": "Great Hornbill",
+    "group": "Bird",
+    "tip": [
+      "Watch the white tips of the long outer feathers separate as the wings rise and overlap as they fold.",
+      "留意抬翼时长飞羽的白色尖端如何分开，收翼时又如何层层交叠。"
+    ],
+    "action": [
+      "takeoff",
+      "蹬枝起飞"
+    ],
+    "link": "https://denverzoo.org/animals/great-hornbill/",
+    "ref": "https://commons.wikimedia.org/wiki/File:Great_Indian_Hornbill_Buceros_bicornis.jpg",
+    "seconds": 1.5416666269302368,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Seen head-on, the casque of a great hornbill has a U-shaped hollow between two ridges that end in points above the bill.",
+      "迎面看双角犀鸟，盔突两侧的隆脊围出一道U形凹槽，前端在喙上方形成两个尖角。"
+    ]
   }
 ]

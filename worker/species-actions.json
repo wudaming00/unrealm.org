@@ -3992,5 +3992,73 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Hornbill_Great": [
+    {
+      "key": "perch_rest",
+      "label": "栖枝休息",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "branch_hop",
+      "label": "沿枝短跳",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "fly",
+      "label": "振翅滑翔",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "fruit_toss",
+      "label": "抛果接吞",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "fruit_moisture",
+      "label": "摄食多汁果肉补水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "bill_threat",
+      "label": "扬喙威吓",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "dodge_back",
+      "label": "缩颈退避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "takeoff",
+      "label": "蹬枝起飞",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "land",
+      "label": "展尾落枝",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "nest_delivery",
+      "label": "向巢缝递食",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "duet_call",
+      "label": "昂首应鸣",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

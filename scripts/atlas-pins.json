@@ -70,5 +70,9 @@
   "gibbon-siamang": {
     "sha256": "bc417df3615f8ce5c09407b7bf1cfab1db742575d892c4c5f4ad0fa5a32727c4",
     "commit": "6090685852d780135f8658e5e1b12ac44be53f8a"
+  },
+  "antelope-nyala": {
+    "sha256": "e5323f5dcad23c88d041d40bee031ba556c3833234da39603ff8607ec2bf139e",
+    "commit": "d503d2d5f4554e8bcdc0f18dd7533b3214d50445"
   }
 }

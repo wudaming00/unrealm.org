@@ -2097,7 +2097,80 @@ function riverMargin(group,p,floor,sample,name){
   motes.instanceMatrix.needsUpdate=true
  }
 }
+// The fig, moist segment, bill and throat are animated together in the
+// signed clip. Keep the surrounding litter fixed at the pickup point.
+function figLitter(group,p,floor,sample,name){
+ const split=name==='fruit_moisture'
+ const fallen=sculpt(group,(oval,stem)=>{
+  for(let i=0;i<13;i++){
+   const a=i*2.4,r=(split ? .143:.078)+.053*Math.sin(3*i)**2
+   const x=r*Math.cos(a),z=r*Math.sin(a),origin=at(x,.003,z)
+   const c=[0x837540,0x7c4d29,0xad773e,0x746040,0x574631][i%5]
+   const angle=a+.38
+   const v=at(.037*Math.cos(angle),.006,.037*Math.sin(angle))
+   const end=origin.clone().add(v)
+   stem(0x735039,origin,end,.0017,.0007)
+   for(let j=1;j<=6;j++){
+    const center=origin.clone().addScaledVector(v,j/7)
+    const w=Math.sin(j*Math.PI/7)*.014
+    const delta=at(-w*Math.sin(angle),.002,w*Math.cos(angle))
+    for(const side of [-1,1]){
+     const edge=center.clone().addScaledVector(delta,side).addScaledVector(v,.08)
+     stem(c,center,edge,.0037,.0018)
+    }
+   }
+   if(i%3===0)oval(0x62331d,origin,.009,.006,.007,0,0)
+  }
+ })
+ fallen.name='fig-litter'
+ fallen.position.set(p.x,0,p.z)
+ // Tiny fruit flies scatter as the bill approaches. Their path is seekable.
+ const swarm=new T.InstancedMesh(rounded(0),new T.MeshBasicMaterial({color:0x473b26}),5)
+ swarm.frustumCulled=false
+ group.add(swarm)
+ const matrix=new T.Matrix4()
+ return t=>{
+  const lift=ease(.05,split ? .3:.18,t)*(1-ease(.67,1,t))
+  for(let i=0;i<swarm.count;i++){
+   const a=i*2.4+t*tau,r=(split ? .092:.055)+.055*lift
+   matrix.makeScale(.0018,.0011,.0011).setPosition(p.x+r*Math.cos(a),.034+i*.006+.014*Math.sin(i+t*tau*3)+.11*lift,r*Math.sin(a))
+   swarm.setMatrixAt(i,matrix)
+  }
+  swarm.instanceMatrix.needsUpdate=true
+ }
+}
+
+// Continue the far end of the rigged perch. The near end stays open so a
+// side view keeps the toes, takeoff and cavity entrance clear.
+function hornbillBough(group,p){
+ const bough=sculpt(group,(oval,stem)=>{
+  const base=at(.033,-.043,-.314),fork=at(.115,-.087,-.55)
+  stem(0x66462e,base,fork,.034,.045)
+  stem(0x57402e,fork,at(.33,-.34,-.71),.046,.066)
+  for(let j=0;j<4;j++){
+   const tip=at(.16+j*.084,.18-j*.061,-.61+.028*Math.cos(3*j))
+   stem(0x725439,fork,tip,.012,.003)
+   for(let i=0;i<11;i++){
+    const a=i*2.4+j
+    const leaf=tip.clone().add(at(.075*Math.cos(a),.028*Math.sin(a*3)-.008*i,.069*Math.sin(a)))
+    stem(0x6f6637,tip,leaf,.0025,.0011)
+    oval([0x527238,0x839241,0x487040,0x9da84b][(i+j)%4],leaf,.053,.008,.021,.45*Math.sin(i*7),1)
+   }
+  }
+ })
+ bough.name='hornbill-fork'
+ return t=>{bough.rotation.z=.007*Math.sin(t*tau)}
+}
 const interactions={
+ Hornbill_Great:{
+  fruit_toss:['Fig',0,figLitter],
+  fruit_moisture:['SplitFruit',0,figLitter],
+  takeoff:['Limb',.3,hornbillBough],
+  land:['Limb',.7,hornbillBough],
+  perch_rest:['Limb',.5,hornbillBough],
+  branch_hop:['Limb',.55,hornbillBough],
+  nest_delivery:['Limb',.62,hornbillBough]
+ },
  Hippopotamus_Common:{
   lip_graze:['stubble',.43,grazingBank],
   bank_drink:['sip',.50,riverMargin],

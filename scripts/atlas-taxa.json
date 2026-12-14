@@ -323,6 +323,12 @@
     "rank": "species",
     "species": "Hippopotamus amphibius"
   },
+  "Hornbill_Great": {
+    "id": "5WSHC",
+    "name": "Buceros bicornis",
+    "rank": "species",
+    "species": "Buceros bicornis"
+  },
   "Insect_GiantMalaysianLeaf": {
     "id": "8QQJ5",
     "name": "Pulchriphyllium giganteum",

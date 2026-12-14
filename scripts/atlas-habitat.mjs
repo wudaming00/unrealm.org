@@ -23,7 +23,7 @@ const biomes={
 export function habitat(id,group){
  if(id==='Gourami_Giant')return 'lake'
  if(id==='Grouper_Giant')return 'reef'
- if(id==='Gibbon_Siamang')return 'canopy'
+ if(id==='Gibbon_Siamang'||id==='Hornbill_Great')return 'canopy'
  if(id==='Constrictor_YellowAnaconda')return 'marsh'
  if(id==='Cichlid_Blunthead')return 'lake'
  if(id==='Constrictor_Boa')return 'litter'
@@ -455,6 +455,7 @@ export function makeFood(kind){
  return g
 }
 export function diet(id,mode){
+ if(id==='Hornbill_Great')return 'fruit'
  if(id==='Gourami_Giant')return 'algae'
  if(id==='Constrictor_YellowAnaconda')return 'fish'
  if(id==='Damselfish_Threespot'||id==='Fusilier_BlueAndGold')return 'plankton'
@@ -705,7 +706,8 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   if(name==='peek'&&/Viper/.test(id))slot='water'
   flowX=root.position.x/w;flowZ=root.position.z/w
   atSea=aquatic||/swim|^dive|dive_under/.test(name)&&/Penguin|Crocodile|Otter|Seal|Frog/.test(id)
-  const m=atSea&&!aquatic?'sea':mode
+  const onBank=id==='Hornbill_Great'&&['fruit_toss','fruit_moisture','dodge_back','duet_call','bill_threat'].includes(name)
+  const m=onBank?'woods':atSea&&!aquatic?'sea':mode
   if(activeMode!==m){activeMode=m;background()}
   space.scale.setScalar(w)
   if(initial){
@@ -720,7 +722,9 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
      }
     })
     if(isFinite(lo)&&Math.abs(lo-root.position.y)<.36*w)level=lo-root.position.y
-    if(Math.abs(level)<.007*w)level=0
+    // The first clip includes a branch below the hornbill's feet. The
+    // grounded clips use the sole pads and the fig at the rig origin.
+    if(id==='Hornbill_Great'||Math.abs(level)<.007*w)level=0
    }
    initial=false
   }
@@ -779,15 +783,16 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   const swimming=freshwater&&freshwater.has(clip)
   const slope=cam.position.y/cam.position.length(),visibility=ease(.005,.145,slope)
   floor.position.y=atSea?0:y
-  const suspended=id==='Gibbon_Siamang'&&['brachiate','pluck_fig','recoil_drop','dip_drink','vertical_climb'].includes(clip)
+  const perched=id==='Hornbill_Great'&&['takeoff','fly','land','perch_rest','branch_hop','nest_delivery'].includes(clip)
+  const suspended=perched||id==='Gibbon_Siamang'&&['brachiate','pluck_fig','recoil_drop','dip_drink','vertical_climb'].includes(clip)
   floor.visible=(!atSea||aquatic)&&!swimming&&!suspended
-  shadow.visible=receiver.visible=!atSea&&visibility>0
+  shadow.visible=receiver.visible=!atSea&&!perched&&visibility>0
   receiver.material.opacity=.32*visibility
   const spread=clamp(-y,.02,.5)
   shadow.scale.set(.82,.32+spread*.2,1)
   shadow.material.opacity=visibility*(.28+.15*(1-spread))
   for(const o of sprites){
-   o.visible=o===pelagic?atSea:!atSea
+   o.visible=o===pelagic?atSea:!atSea&&!perched
    if(o.visible){
     o.material.uniforms.travel.value.copy(travel||root.position).divideScalar(travel?1:dist).setY(0)
     o.material.uniforms.amount.value=atSea?.65:visibility*.8
