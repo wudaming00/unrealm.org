@@ -21,6 +21,7 @@ const biomes={
  sea:['#7ed4df','#3086aa','#175a7d','#092a45','#15415c','#0b323e','#6bacb5']
 }
 export function habitat(id,group){
+ if(id==='Gibbon_Siamang')return 'canopy'
  if(id==='Constrictor_YellowAnaconda')return 'marsh'
  if(id==='Cichlid_Blunthead')return 'lake'
  if(id==='Constrictor_Boa')return 'litter'
@@ -775,7 +776,8 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   const swimming=freshwater&&freshwater.has(clip)
   const slope=cam.position.y/cam.position.length(),visibility=ease(.005,.145,slope)
   floor.position.y=atSea?0:y
-  floor.visible=(!atSea||aquatic)&&!swimming
+  const suspended=id==='Gibbon_Siamang'&&['brachiate','pluck_fig','recoil_drop','dip_drink','vertical_climb'].includes(clip)
+  floor.visible=(!atSea||aquatic)&&!swimming&&!suspended
   shadow.visible=receiver.visible=!atSea&&visibility>0
   receiver.material.opacity=.32*visibility
   const spread=clamp(-y,.02,.5)

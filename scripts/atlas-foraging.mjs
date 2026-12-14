@@ -1832,7 +1832,80 @@ function gazelleTarget(group,p,floor,sample,name){
  }
 }
 
+// Extend the existing suspension branch from its joint, leaving the actual
+// grip surface, water hollow, fig and other hand contacts in the signed rig.
+function siamangTree(group,hollow){
+ const tree=sculpt(group,(oval,stem,piece)=>{
+  const base=at(.3,-1.8,.17),knee=at(.32,-.70,.13),fork=at(.245,-.08,.07),top=at(.4,.94,.18)
+  const bark=0x614736,light=0x896248
+  function wood(a,b,r,s){
+   stem(bark,a,b,r,s)
+   oval(bark,b,s*1.03,s,s*1.03)
+   for(let j=0;j<9;j++){
+    const angle=tau*j/9,dx=Math.cos(angle),dz=Math.sin(angle)
+    const from=a.clone().add(at(dx*r*.89,0,dz*r*.89))
+    const to=b.clone().add(at(dx*s*.89,0,dz*s*.89))
+    stem([0x6b4e36,0x785541,0x5b4031,0x59402f][j%4],from,to,r*.135,s*.12)
+   }
+  }
+  wood(base,knee,.155,.122);wood(knee,fork,.125,.096);wood(fork,top,.096,.064)
+  if(hollow){
+   const crotch=at(-.12,-1.11,-.14)
+   wood(at(.31,-1.31,.15),crotch,.146,.125)
+   wood(crotch,at(-.49,-1.06,-.23),.122,.089)
+  }
+  const bend=at(.084,-.015,.014)
+  wood(fork,bend,.072,.04);wood(bend,at(-.009,0,0),.04,.029)
+  for(let j=0;j<8;j++){
+   const side=j%2?1:-1
+   const start=j<4?fork.clone().lerp(top,.2+.056*j):knee.clone().lerp(fork,.24+.09*(j-4))
+   const end=start.clone().add(at(j<4?-.32-.11*(j%3):.18,.07+.065*(j%3),side*.24))
+   stem(light,start,end,.012,.003)
+   for(let i=0;i<9;i++){
+    const blade=end.clone().lerp(start,.057*i),sign=i%2?1:-1
+    const point=blade.clone().add(at(-.034,-.024+.039*Math.sin(i+j),sign*.07))
+    stem(0x777434,blade,point,.003,.001)
+    const f=.8+.19*Math.cos(i+3*j)
+    piece(rounded(1).scale(.036*f,.007,.079*f),[0x386134,0x779039,0x95aa4a,0x52772c][(i+j)%4],point,[.23*sign,.33*Math.cos(i+j),.4*Math.sin(i)])
+   }
+  }
+ })
+ tree.name='siamang-support'
+ // Keep the inert scenery out of the replay hit areas.
+ tree.raycast=()=>{}
+ return tree
+}
+
+// Keep the hollow clickable as the hand rises.
+function siamangTargets(group,p,floor,sample,name,node,landmark){
+ const tree=name==='foot_transfer'?null:siamangTree(group,name==='dip_drink')
+ const origin=new V()
+ function align(){
+  if(!tree)return
+  tree.position.copy(landmark('Bough',origin))
+  tree.rotation.y=name==='recoil_drop'?Math.PI/2:0
+ }
+ if(name==='brachiate'||name==='recoil_drop')return align
+ function hit(w,h,d){
+  const mesh=new T.Mesh(new T.SphereGeometry(1,14,10),
+   new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}))
+  mesh.scale.set(w,h,d)
+  group.add(mesh)
+  return mesh
+ }
+ const drinking=name==='dip_drink'
+ const fruitOrPool=drinking?hit(.134,.08,.134):hit(.083,.083,.083)
+ const drops=drinking?hit(.08,.08,.08):null
+ return (t,point)=>{
+  align()
+  fruitOrPool.position.copy(point)
+  if(drops)drops.position.copy(landmark('Dew',origin))
+ }
+}
+
 const interactions={
+ Gibbon_Siamang:{pluck_fig:['Fig',.59,siamangTargets],dip_drink:['Pool',.31,siamangTargets],foot_transfer:['Fig',.63,siamangTargets],
+  brachiate:['Bough',.5,siamangTargets],recoil_drop:['Bough',.5,siamangTargets]},
  Gazelle_Thomsons:{graze:['GrassBase',.424,gazelleTarget],drink:['Pool',.5,gazelleTarget],scent_mark:['ReedContact',.5,gazelleTarget]},
  Fusilier_BlueAndGold:{plankton_pick:['Maxilla',.4,fusilierCurrent],prey_intercept:['Maxilla',.6,fusilierCurrent],gill_pump:['Maxilla',.32,fusilierCurrent]},
  Dolphinfish:{swallow_fish:['mouth_contact',.32,pelagicMeal],gill_pump:['mouth_contact',.39,opercularFlow],intercept:['mouth_contact',.51,pelagicShoal],bait_arc:['mouth_contact',.64,pelagicShoal],surf_chase:['mouth_contact',.59,pelagicShoal]},

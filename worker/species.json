@@ -1418,5 +1418,29 @@
       "A broad black band separates the tawny back from the white belly, and a territorial male rubs the glands just in front of his eyes against grass stems to leave his scent.",
       "汤氏瞪羚的黄褐色背部与白腹之间横着一道宽黑带，守卫领地的雄羚会用眼前方的腺体擦过草茎，留下气味。"
     ]
+  },
+  {
+    "key": "Gibbon_Siamang",
+    "slug": "gibbon-siamang",
+    "latin": "Symphalangus syndactylus",
+    "zh": "合趾猿",
+    "en": "Siamang",
+    "group": "Mammal",
+    "tip": [
+      "Watch how the fingers hook over a branch before the hips swing beneath the supporting hand.",
+      "留意长指怎样先钩住树枝，髋部随后才荡到承重手的正下方。"
+    ],
+    "action": [
+      "brachiate",
+      "交替换手快荡"
+    ],
+    "link": "https://animals.sandiegozoo.org/animals/siamang",
+    "ref": "https://www.dnazoo.org/assemblies/symphalangus_syndactylus",
+    "seconds": 3,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A thin web links the second and third toes of each siamang foot, while the big toe can turn inward to grasp a branch.",
+      "合趾猿每只脚的第二、第三趾之间有一层薄蹼，分开的拇趾能与其余脚趾相对，抓住树枝。"
+    ]
   }
 ]

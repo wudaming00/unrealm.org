@@ -574,5 +574,14 @@
     "size": 5020484,
     "encryptedHash": "637967d2cee280b538ad83d93c44903244276e38605cf4491188c5667aa3c790",
     "trackHash": "ddc89fe0fb77b835d5f00703869ca2540c5968c55e1ab2de733efa24f1d7a554"
+  },
+  "Gibbon_Siamang": {
+    "key": "Gibbon_Siamang",
+    "name": "gibbon-siamang",
+    "version": 1,
+    "hash": "5cd8d79b2cbc90b78dc425c1d56d821a36ba384850d6c257de096da2681470ed",
+    "size": 18487616,
+    "encryptedHash": "bc417df3615f8ce5c09407b7bf1cfab1db742575d892c4c5f4ad0fa5a32727c4",
+    "trackHash": "fff75857119bdc44cf2972327b631550983481ca2af44708d207083f48a08ef0"
   }
 }

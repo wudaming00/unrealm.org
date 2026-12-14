@@ -58,5 +58,13 @@
   "butterfly-malabarrose": {
     "sha256": "aa1f44c1f5b87c5fcc74034bfe29ab4bc8979625d67772b5170a14123ba46506",
     "commit": "7b1ffb9c819dd60c5a088a42cd0a599ecf46c8ed"
+  },
+  "constrictor-boa": {
+    "sha256": "88f0073298f9d3cff1a95e0193a7ec87c77e0c4badcb0594f0b7ccbe6f7913ad",
+    "commit": "ddc1a04e98d56d1d389fd36fb59143409245e904"
+  },
+  "butterfly-menelausbluemorpho": {
+    "sha256": "9653ab274979f8cd9b0e35eb0051e916fc5a2eb840e0bc847addffa30bdd4a45",
+    "commit": "ddc1a04e98d56d1d389fd36fb59143409245e904"
   }
 }

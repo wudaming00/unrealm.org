@@ -281,6 +281,12 @@
     "rank": "species",
     "species": "Eudorcas thomsonii"
   },
+  "Gibbon_Siamang": {
+    "id": "7B78J",
+    "name": "Symphalangus syndactylus",
+    "rank": "species",
+    "species": "Symphalangus syndactylus"
+  },
   "Giraffe_Reticulated": {
     "id": "3G3KQ",
     "name": "Giraffa reticulata",

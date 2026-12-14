@@ -3700,5 +3700,67 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Gibbon_Siamang": [
+    {
+      "key": "seated_rest",
+      "label": "屈膝坐息",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "branch_walk",
+      "label": "举臂双足慢行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "brachiate",
+      "label": "交替换手快荡",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "pluck_fig",
+      "label": "单臂悬挂摘果咀嚼",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "dip_drink",
+      "label": "蘸取树洞积水舔饮",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "territorial_display",
+      "label": "展臂前倾张口示威",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "recoil_drop",
+      "label": "缩身下撤避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "gular_boom",
+      "label": "闭口鼓喉低鸣",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "vertical_climb",
+      "label": "拇趾对握交替攀升",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "foot_transfer",
+      "label": "足趾夹果递手",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }
