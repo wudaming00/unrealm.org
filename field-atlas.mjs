@@ -84,7 +84,7 @@ ${relatives.map(r=>`<p><a href="${dest(r)}">${t('Another model of this species',
  <img id="still" src="/specimens/${row.slug}.webp" alt="${name}"><span id="loading" role="status">${t('Loading 3D','正在载入模型')}</span>
  <div class="encounters" role="group" aria-label="${t('Interact with the model','模型互动')}" hidden>
  <button id="offer" type="button">${icon('M4 20l10-10M6 18C0 6 15 6 20 3q2 20-14 15Z')}${t('Feed','投喂')}</button>
- <button id="water" aria-label="${t('Offer water','提供饮水')}" type="button" ${tracks.some((a,i)=>(a.slot==='water'||!a.slot&&i===4)&&(a.key==='drink'||a.key==='puddle'||/饮|汲水|吸水|喝水|舔水|吸取表面水分/.test(a.label)))?'':'hidden'}>${icon('M12 3Q5 11 5 15a7 7 0 0 0 14 0q0-4-7-12ZM9 15q0 2 2 3')}${t('Drink','饮水')}</button>
+ <button id="water" aria-label="${tracks.some(a=>a.key==='gill_pump')?t('Gill ventilation','口鳃换水'):t('Offer water','提供饮水')}" type="button" ${tracks.some((a,i)=>(a.slot==='water'||!a.slot&&i===4)&&(a.key==='drink'||a.key==='puddle'||a.key==='gill_pump'||/饮|汲水|吸水|喝水|舔水|吸取表面水分/.test(a.label)))?'':'hidden'}>${icon('M12 3Q5 11 5 15a7 7 0 0 0 14 0q0-4-7-12ZM9 15q0 2 2 3')}${tracks.some(a=>a.key==='gill_pump')?t('Gills','换水'):t('Drink','饮水')}</button>
  </div>
  <div class="animation-controls">
  <div class="picker"><label for="motion">${t('Playback','播放模式')}</label><div class="select-motion"><select id="motion" disabled><option value="*">${t('Play all','全部连播')} · ${tracks.length}</option>${options}</select>${icon('M6 9l6 6 6-6')}</div><span id="now"></span></div>
@@ -119,7 +119,7 @@ ${relatives.map(r=>`<p><a href="${dest(r)}">${t('Another model of this species',
   <div class="picture"><img width="310" height="204" src="/specimens/${r.slug}.webp" ${i<8?'':'loading="lazy"'} alt=""></div>
   <div class="card-copy"><strong>${r[lang]}</strong><em lang="la">${r.latin}</em><span>${type(r)}<i></i>${programs[r.key].length}${t(' actions',' 个动作')}</span></div>
  </a>${star(r)}</article>`
- return heading.replace('</head>','<link rel="stylesheet" href="/specimens/atlas.css?v=26"><script type="module" src="/specimens/atlas.js?v=30"></script></head>').replace('<body id="top">',`<body id="top" class="atlas ${index?'browse':'detail'}">`)+header(lang,page)+`<main id="main" data-species="${row.latin}">
+ return heading.replace('</head>','<link rel="stylesheet" href="/specimens/atlas.css?v=26"><script type="module" src="/specimens/atlas.js?v=31"></script></head>').replace('<body id="top">',`<body id="top" class="atlas ${index?'browse':'detail'}">`)+header(lang,page)+`<main id="main" data-species="${row.latin}">
  <div class="atlas-top">
  <a class="home-atlas" href="${href(lang,'species/')}">${icon('M14 5l-7 7 7 7')}${t('Animal atlas','动物图鉴')}</a>
  <span class="stats">${speciesCount}${t(' species',' 种')} · ${entries.length}${t(' models',' 个模型')} · ${total}${t(' actions',' 段动作')}</span>

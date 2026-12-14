@@ -1154,5 +1154,29 @@
       "A domestic Bactrian camel stores fat in both humps when food is plentiful. In spring it sheds the thick coat that kept it warm through winter.",
       "食物充足时，家养双峰骆驼会在两座驼峰中储存脂肪。入春后，它会脱去冬天用来保暖的厚毛。"
     ]
+  },
+  {
+    "key": "Carp_Koi",
+    "slug": "carp-koi",
+    "latin": "Cyprinus carpio",
+    "zh": "锦鲤",
+    "en": "Koi carp",
+    "group": "Fish",
+    "tip": [
+      "Watch the lips reach forward as the barbels sweep down, then follow the rear edge of the gill cover as the mouth closes.",
+      "看厚唇前伸时口须怎样垂下，再看嘴合拢时鳃盖后缘怎样张开。"
+    ],
+    "action": [
+      "swim",
+      "摆尾巡游"
+    ],
+    "link": "https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/common-carp/",
+    "ref": "https://neobiota2021.de/de/arten/art/fische/cyprinidae/cyprinus/carpio",
+    "seconds": 1.5,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A koi has two barbels on each side of its upper jaw. Along each flank, a row of 32 to 38 large scales marks the lateral line.",
+      "锦鲤上颌左右各有两根须。沿着体侧的侧线数去，能数到 32 至 38 枚大鳞片。"
+    ]
   }
 ]

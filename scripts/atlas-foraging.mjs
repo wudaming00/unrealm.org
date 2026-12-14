@@ -1185,7 +1185,116 @@ function camelBrowse(group,point,floor,sample,action,node){
   leaves.visible=t<.824
  }
 }
+// A loose raft of floating feed. Three grains enter the open lips at
+// different instants. The rest stay on the surface after the fish dips.
+function floatingGrains(group,p,floor,sample,name,node,landmark){
+ const grains=[],inside=new V(),v=new V()
+ const grainColors=[0xcf7934,0xe4a456,0xbe5b23,0xcf943f,0xa5532b]
+ for(let j=0;j<9;j++){
+  const radius=.0128+.0016*Math.sin(j*51)
+  const obj=sculpt(group,(oval,stem)=>{
+   oval(grainColors[j%5],new V(),radius,.85*radius,1.2*radius,.2*j,2)
+   for(let i=0;i<9;i++){
+    const a=tau*i/9
+    oval(i%3?0xa35f2e:0xf5c277,at(Math.cos(a)*radius*.91,radius*.3*Math.sin(a*5),Math.sin(a)*radius*1.07),.0011,.0019,.0011,a)
+   }
+  })
+  const a=j*2.4,r=j<3?.025+.021*j:.067+.013*j
+  const origin=p.clone().add(at(-r*(.65+.35*Math.cos(a)),.022,r*Math.sin(a)))
+  obj.name='koi-grain-'+j
+  grains.push({obj,origin})
+ }
+ const waves=Array.from({length:3},()=>{
+  const g=new T.RingGeometry(.975,1,64)
+  const ring=new T.Mesh(g,new T.MeshBasicMaterial({color:0xe3f7d1,transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false}))
+  ring.rotation.x=-Math.PI/2
+  ring.position.copy(p).y+=.026
+  group.add(ring)
+  return ring
+ })
+ return (t,mouth)=>{
+  inside.copy(landmark('mouth_inner',new V()))
+  for(let j=0;j<grains.length;j++){
+   const {obj,origin}=grains[j],phase=t*tau+j*1.391
+   const contact=.634+(j-1)*.025
+   const slip=j<3?ease(contact-.091,contact,t):0
+   const down=j<3?ease(contact+.006,contact+.096,t):0
+   v.set(.012*Math.sin(phase),.003*Math.sin(2*phase),.008*Math.cos(phase))
+   if(j>=3)v.x-=.048*ease(.60,.79,t)
+   obj.position.copy(origin).add(v).lerp(mouth,slip).lerp(inside,down)
+   obj.rotation.set(phase*.5,phase,.15+slip)
+   obj.visible=down<1
+  }
+  waves.forEach((o,j)=>{
+   const u=T.MathUtils.clamp((t-.487-j*.063)*3.1,0,1)
+   o.scale.setScalar(.026+.176*u)
+   o.material.opacity=.54*Math.sin(Math.PI*u)
+  })
+ }
+}
+// Suspended particles indicate the intake and two outflows without
+// suggesting that the gills emit continuous jets of air.
+function opercularFlow(group,p,floor,sample,name,node,landmark){
+ const grains=new T.InstancedMesh(rounded(0),new T.MeshBasicMaterial({color:0xeaffd5,transparent:true,opacity:.67,depthWrite:false}),54)
+ grains.name='water-tracers';grains.frustumCulled=false;group.add(grains)
+ const m=new T.Matrix4(),v=new V()
+ return (t,lip)=>{
+  for(let j=0;j<3;j++){
+   const side=j===1?1:-1
+   const origin=j===0?lip:landmark(j===1?'outlet_L':'outlet_R',new V())
+   const start=j?.538:.129
+   for(let i=0;i<18;i++){
+    const a=i*2.4,f=T.MathUtils.clamp((t-start-.14*i/18)*4.18,0,1)
+    const h=Math.sin(f*Math.PI),r=(.002+.0016*Math.sin(a)**2)*h
+    const d=(j?f:1-f),spread=(.006+.047*d)*(.5+.5*Math.cos(a*4)**2)
+    v.set((j?.139:-.124)*d,Math.sin(a)*spread+.027*d*d,Math.cos(a)*spread+(j?side*.071*d:0)).add(origin)
+    m.makeScale(r*1.74,r,r);m.setPosition(v);grains.setMatrixAt(j*18+i,m)
+   }
+  }
+  grains.instanceMatrix.needsUpdate=true
+ }
+}
+function gravelBed(group,p,floor,sample,name,node,landmark){
+ const sifting=name==='sift_spit'
+ p=p.clone().setY(-.3413)
+ const sand=sculpt(group,(oval,stem)=>{
+  oval(0x80684b,at(0,-.028,0),.22,.025,.126,0,3)
+  for(let j=0;j<165;j++){
+   const a=j*2.4,r=Math.sqrt(j/165),s=.005+.011*Math.sin(j*3.791)**2
+   const pt=at(.221*r*Math.cos(a),-.006-.021*r*r,.127*r*Math.sin(a))
+   oval([0xa59572,0xc09c6b,0x6e6957,0xcbb68a,0x796a49][j%5],pt,1.48*s,s*.52,s,.16*Math.sin(a))
+  }
+ })
+ sand.position.copy(p);sand.name='stream-gravel'
+ const grit=new T.InstancedMesh(rounded(0),new T.MeshStandardMaterial({color:0xe0c394}),36)
+ grit.frustumCulled=false
+ group.add(grit)
+ const m=new T.Matrix4(),pt=new V()
+ const sources=Array.from({length:9},(_,i)=>sifting?sample(node,.519+i*.009):p)
+ const dest=new V()
+ return(t,mouth)=>{
+  for(let j=0;j<36;j++){
+   const a=j*2.4,k=j/36
+   const emit=sifting?.519+(j%9)*.009:.415+.116*k
+   const f=T.MathUtils.clamp((t-emit)/(sifting?.346:.29),0,1)
+   const r=(.0014+.0015*k)*Math.sin(f*Math.PI)**.48
+   dest.set((sifting?-.14:-.043)+Math.sin(a)*.061,-.007,.086*Math.cos(a)).add(p)
+   pt.copy(sources[j%9]).lerp(dest,sifting?f*f:f)
+   pt.y+=Math.sin(Math.PI*f)*(sifting?.018:.046)*(.4+k)
+   pt.x-=(sifting?.061:.023)*Math.sin(Math.PI*f)
+   m.makeScale(r,r*.81,r);m.setPosition(pt);grit.setMatrixAt(j,m)
+  }
+  grit.instanceMatrix.needsUpdate=true
+ }
+}
+
 const interactions={
+ Carp_Koi:{
+  surface_gulp:['mouth_contact',.615,floatingGrains],
+  gill_pump:['mouth_contact',.4,opercularFlow],
+  probe_bottom:['mouth_contact',.50,gravelBed],
+  sift_spit:['mouth_contact',.55,gravelBed]
+ },
  Camel_Bactrian:{browse_shrub:['mouth_contact',.407,camelBrowse]},
  Butterfly_MenelausBlueMorpho:{fruit_sip:['proboscis_tip',.55,fallenFruit],puddle:['proboscis_tip',.55,butterflyGarden(.11966,true)]},
  Butterfly_OldWorldSwallowtail:{nectar:['proboscis_tip',.55,butterflyGarden(1.968,false)],puddle:['proboscis_tip',.55,butterflyGarden(1.968,false)]},

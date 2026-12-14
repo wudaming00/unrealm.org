@@ -179,6 +179,12 @@
     "rank": "species",
     "species": "Camelus bactrianus"
   },
+  "Carp_Koi": {
+    "id": "33HRJ",
+    "name": "Cyprinus carpio",
+    "rank": "species",
+    "species": "Cyprinus carpio"
+  },
   "Centipede_AmazonianGiant": {
     "id": "6XXFR",
     "name": "Scolopendra gigantea",

@@ -30,5 +30,9 @@
   "wolf-grey": {
     "sha256": "40f6ae13fc51bc1507ec28b8a720b9b6112670fd53433834d2b78e5530a203fe",
     "commit": "37d8603d995d2d9578c725b5e1dd6622fa233dd5"
+  },
+  "camel-bactrian": {
+    "sha256": "f4e1a4661e61ef7324bb8044584e5643ab2974f79d601ccc573bf7491c281cb0",
+    "commit": "e49e11e6f0bab01cf78ebf21452b2a5d82e6b56c"
   }
 }

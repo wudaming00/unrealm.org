@@ -8,6 +8,7 @@ const ease=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u)}
 function seed(n){return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
 function surface(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
 const biomes={
+ pond:['#d7efc1','#77bc99','#447f72','#466348','#466748','#2c5340','#ccdc83'],
  steppe:['#548fac','#f2dcc5','#c9ab7f','#b89164','#705e50','#65503b','#e3cb98'],
  plains:['#689cb0','#fbe9c3','#d3b170','#b98545','#7c6030','#655025','#eed991'],
  woods:['#5c9189','#e4ebbd','#97a571','#6e744c','#375445','#364935','#c5c67c'],
@@ -19,6 +20,7 @@ const biomes={
  sea:['#7ed4df','#3086aa','#175a7d','#092a45','#15415c','#0b323e','#6bacb5']
 }
 export function habitat(id,group){
+ if(id==='Carp_Koi')return 'pond'
  if(id==='Camel_Bactrian')return 'steppe'
  if(id==='Butterfly_OldWorldSwallowtail')return 'plains'
  if(id==='Butterfly_CloudlessSulphur')return 'plains'
@@ -34,7 +36,7 @@ export function habitat(id,group){
  if(/Elephant|Giraffe|Lion_|Antelope|Ostrich|Zebra|Cheetah|Hyena|Buffalo_Cape|Rhino|Wildebeest|Komodo|Scarab|Gazelle|Meerkat|Camel/.test(id))return 'plains'
  return 'woods'
 }
-const submerged=mode=>mode==='sea'||mode==='reef'
+const submerged=mode=>mode==='sea'||mode==='reef'||mode==='pond'
 function panorama(mode,aspect,woodedBank=false,reedMarsh=false){
  const rng=seed(22473),W=1280,H=800,w=W,h=H,sea=submerged(mode),forest=woodedBank||['woods','litter','canopy'].includes(mode)
  const [zen,sky,far,near,tree,dark,glint]=biomes[mode]
@@ -94,6 +96,29 @@ function panorama(mode,aspect,woodedBank=false,reedMarsh=false){
    poly([[x,-8],[x+span,-8],[x+span+dx*1.6,610],[x+dx,610]],'#bcf9f3',.014+rng()*.034)
   }
   fade(830,-65,575,'#efffeb',.72)
+  if(mode==='pond'){
+   // Viewed from below. Lily pads break the light at the waterline.
+   ridge(546,113,'#36645b',.48);ridge(612,67,'#33675b',.53)
+   gradient(570,h,[[0,'#aeaa7a00'],[.5,'#a99d71'],[1,'#6c7456']])
+   for(let i=0;i<28;i++){
+    const x=w*rng(),y=5+62*rng(),r=12+64*rng()
+    if(x>290&&x<w-270&&i%3)continue
+    const bend=(rng()-.5)*98
+    g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+bend,y+200,x-bend,y+392,x+bend,688)
+    g.lineWidth=2.3;g.globalAlpha=.32;g.strokeStyle='#476743';g.stroke()
+    oval(x,y,r,r*.155,i%2?'#648449':'#495f39',.75,.06*Math.sin(i))
+    for(let j=0;j<6;j++)line(x,y,x+r*.89*Math.cos(j),y+r*.1*Math.sin(j),1.5,'#a6b564',.36)
+   }
+   for(let j=0;j<650;j++){
+    const x=w*rng(),r=rng(),y=575+250*r,s=(1+13*rng())*r
+    oval(x,y,s*1.6,s*.65,j%3?'#695f47':'#dec390',.4,.25*Math.sin(j))
+   }
+   for(let i=0;i<76;i++){
+    const x=i%2?w-rng()*216:rng()*215,y=680+rng()*120
+    const height=55+rng()**2*374,lean=98*(rng()-.5)
+    poly([[x,y],[x-10,y-height*.36],[x+lean,y-height],[x+15,y-height*.4]],i%2?'#365c37':'#698444',.5)
+   }
+  }
   if(mode==='reef'){
    ridge(426,108,'#3c8b94',.55);ridge(490,70,'#377681',.7)
    gradient(444,800,[[0,'#74afa900'],[.61,'#87baa9'],[1,'#5b9990']])
@@ -402,6 +427,7 @@ export function makeFood(kind){
  return g
 }
 export function diet(id,mode){
+ if(id==='Carp_Koi')return 'plankton'
  if(id==='Aardvark')return 'termites'
  if(id==='Antelope_Nyala'||id==='Antelope_Springbok')return 'shrub'
  if(['Babirusa_NorthSulawesi','Boar_Wild','Binturong','Bear_Sun','Bear_Grizzly'].includes(id))return 'fruit'
@@ -729,7 +755,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
    }
   }
   if(current){
-   current.visible=slot==='water'
+   current.visible=slot==='water'&&!encounter
    if(current.visible){
     touch.copy(joint()).add(aim)
     const d=scratch.copy(heading)

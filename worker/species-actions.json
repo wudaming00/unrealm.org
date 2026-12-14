@@ -3048,5 +3048,61 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Carp_Koi": [
+    {
+      "key": "hover",
+      "label": "展鳍悬停",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "swim",
+      "label": "摆尾巡游",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "burst_glide",
+      "label": "疾游滑行",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "surface_gulp",
+      "label": "仰口吸食浮饵",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "gill_pump",
+      "label": "口鳃换水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "chase",
+      "label": "争食追逐",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "c_start",
+      "label": "弓身急逃",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "probe_bottom",
+      "label": "探须拱底",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "sift_spit",
+      "label": "筛食吐沙",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

@@ -475,5 +475,14 @@
     "size": 13904012,
     "encryptedHash": "f4e1a4661e61ef7324bb8044584e5643ab2974f79d601ccc573bf7491c281cb0",
     "trackHash": "894e73c2d17812438e98846efab13e0391281e62757d8b1f821e8b36abfa88c3"
+  },
+  "Carp_Koi": {
+    "key": "Carp_Koi",
+    "name": "carp-koi",
+    "version": 1,
+    "hash": "b2a3968d457ebd84eddff168214b02bb5c46bde2c25daa09aef9a2c251d2c55e",
+    "size": 2646560,
+    "encryptedHash": "3aedb0caecca41716a6146d68a3fb7514a542fcf3e262e7c2ddad6f813e37488",
+    "trackHash": "ce22a8c79ab946a085df3f9b86a0288d5f53d727374b1ba8de0eb126e74c0242"
   }
 }
