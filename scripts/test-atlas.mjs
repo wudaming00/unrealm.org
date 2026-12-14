@@ -102,6 +102,14 @@ const {frameSeconds}=await import('./atlas-viewer.mjs')
 {
  const {motionBridge,playbackOrder}=await import('./atlas-viewer.mjs')
  const toSequence=keys=>playbackOrder(keys,k=>k).join(' ')
+ const ordered=['rest','nectar','drink','takeoff','fly','sprint','patrol','evade','land','court','fold']
+ const menu=['rest','fly','sprint','nectar','drink','court','evade','takeoff','land','fold','patrol']
+ const initial=[...menu]
+ assert.deepEqual(playbackOrder(menu,k=>k,ordered),ordered)
+ assert.deepEqual(menu,initial)
+ for(const bad of [ordered.slice(0,-1),ordered.map(k=>k==='patrol'?'sprint':k),ordered.map(k=>k==='patrol'?'unknown':k)]){
+  assert.equal(playbackOrder(menu,k=>k,bad).join(' '),toSequence(menu))
+ }
  assert.equal(toSequence(['idle','fly','fast_flight','sip','takeoff','land','fold']),'idle takeoff fly fast_flight land fold sip')
  assert.equal(toSequence(['idle','walk','fly','feed','takeoff','land']),'idle walk takeoff fly land feed')
  assert.equal(toSequence(['amble','rest','wing_open','fly']),'amble rest wing_open fly')

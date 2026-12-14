@@ -1034,5 +1034,53 @@
       "As a male Cape buffalo matures, the bases of his horns thicken and meet across the forehead. When sparring, two bulls can lock horns and twist their heads from side to side.",
       "随着雄性开普水牛长大，两侧角基逐渐加厚，在额头上连成一面角盾。公牛较量时，能用双角扣住对方的角，再向两侧扭头。"
     ]
+  },
+  {
+    "key": "Butterfly_CloudlessSulphur",
+    "slug": "butterfly-cloudlesssulphur",
+    "latin": "Phoebis sennae",
+    "zh": "黄菲粉蝶",
+    "en": "Cloudless Sulphur",
+    "group": "Butterfly",
+    "tip": [
+      "Watch the paired pale spots on each hindwing disappear as the yellow upper surfaces turn into view.",
+      "留意合翅时后翅上的一对浅色斑，展翅露出黄色翅背后它们就藏起来了。"
+    ],
+    "action": [
+      "rest",
+      "合翅停栖"
+    ],
+    "link": "https://ask.ifas.ufl.edu/publication/IN929",
+    "ref": "https://commons.wikimedia.org/wiki/File:Cloudless_sulphur_(Phoebis_sennae)_male.jpg",
+    "seconds": 2.625,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Cloudless sulphurs use a long proboscis to reach nectar deep in tubular flowers, and males also sip moisture from mud.",
+      "黄菲粉蝶用细长的喙吸取管状花深处的花蜜，雄蝶有时还会从湿泥中吸水。"
+    ]
+  },
+  {
+    "key": "Butterfly_EuropeanPeacock",
+    "slug": "butterfly-europeanpeacock",
+    "latin": "Aglais io",
+    "zh": "孔雀蛱蝶",
+    "en": "European peacock",
+    "group": "Insect",
+    "tip": [
+      "Watch the forewings slide forward to uncover the blue scales in the hindwing eyespots.",
+      "留意前翅向前滑开时，后翅眼斑里的蓝色鳞片怎样露出来。"
+    ],
+    "action": [
+      "bask",
+      "展翅晒暖"
+    ],
+    "link": "https://animaldiversity.org/accounts/Aglais_io/",
+    "ref": "https://www.butterfliesoffrance.com/html/Aglais%20io.htm",
+    "seconds": 2.0999999046325684,
+    "photoOnly": true,
+    "naturalHistory": [
+      "The peacock spends winter as an adult in sheltered places such as hollow trees. Its dark wing undersides hide four large eyespots that it can suddenly reveal to startle a predator.",
+      "孔雀蛱蝶以成虫在树洞等隐蔽处越冬。合起翅时，暗褐色的翅腹面遮住四枚大眼斑，遇到捕食者时它能突然展翅，亮出眼斑吓退对方。"
+    ]
   }
 ]

@@ -430,5 +430,23 @@
     "size": 4841084,
     "encryptedHash": "6b9fc4c7739f536aed9b0a1aa5f678066a1504aa653c91533a5b595be19ba5ec",
     "trackHash": "fe340eb8407142115864620ec13807587c73c52f4eecabfa01c5b6e748f21b32"
+  },
+  "Butterfly_CloudlessSulphur": {
+    "key": "Butterfly_CloudlessSulphur",
+    "name": "butterfly-cloudlesssulphur",
+    "version": 1,
+    "hash": "6399d17b0c281e0ec1057d60e251914bb8a89b9968bfde6be9f05015a0c54bb3",
+    "size": 7516632,
+    "encryptedHash": "493da82c289269b0d48d54248a9b278b5699a2b6333bfb40de0b5f3d982d03b6",
+    "trackHash": "db32b4d01c70df4f90c0490af60dd24f2e8aec7227e7a72dd096087686149c42"
+  },
+  "Butterfly_EuropeanPeacock": {
+    "key": "Butterfly_EuropeanPeacock",
+    "name": "butterfly-europeanpeacock",
+    "version": 1,
+    "hash": "98be07e449a782e7f86abc80a14b8c1d8ca517bf2eef869a8009d11060ba62b2",
+    "size": 5819456,
+    "encryptedHash": "be66d5667151697e193ef2816b7205af916042d89c756ae2813db8607f007925",
+    "trackHash": "9ab4dbbd8f517b7a81b406a89ed2afdae27d3322adb5652953ac5f9f49a963ef"
   }
 }

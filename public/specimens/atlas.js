@@ -13,8 +13,8 @@ async function show(){
   stage.classList.remove('in-habitat','interactive');stage.querySelector('.habitat-tools').hidden=stage.querySelector('.encounters').hidden=true;still.hidden=false;note.hidden=false;$('motion').disabled=true;note.textContent=t('Still image · 3D unavailable','当前设备仅显示静帧');play.disabled=seek.disabled=true}
  try{
   const motion=$('motion'),now=$('now')
-  const [{createViewer,playbackOrder},tracks]=await Promise.all([import('/specimens/viewer.js?v=27'),fetch(stage.dataset.file.replace(/\.glb$/,'.motion.json')).then(r=>r.json())])
-  const program=playbackOrder(Array.from(motion.options).slice(1),item=>item.value)
+  const [{createViewer,playbackOrder},tracks]=await Promise.all([import('/specimens/viewer.js?v=28'),fetch(stage.dataset.file.replace(/\.glb$/,'.motion.json')).then(r=>r.json())])
+  const program=playbackOrder(Array.from(motion.options).slice(1),item=>item.value,Object.keys(tracks))
   let order=[],cursor=0,auto=true,env=get('habitat',true)!==false
   const slots=Object.fromEntries(program.map(o=>[o.value,o.dataset.slot]))
   const environmentButtons=stage.querySelector('.habitat-tools'),encounters=stage.querySelector('.encounters')
@@ -435,7 +435,7 @@ async function review(row,human=false){
  stage.tabIndex=0
  panel.append(button(human?t('Appeals','申诉列表'):title,back),stage,status)
  try{
-  const [{createViewer,playbackOrder},r]=await Promise.all([import('/specimens/viewer.js?v=27'),studio('tracks?id='+id)])
+  const [{createViewer,playbackOrder},r]=await Promise.all([import('/specimens/viewer.js?v=28'),studio('tracks?id='+id)])
   if(session!==epoch)return
   const tracks=Object.fromEntries(r.tracks.map(a=>[a.key,a]))
   const select=choices(t('Animation','动作'),{'*':['Play all','全部串播'],...Object.fromEntries(r.tracks.map(a=>[a.key,[a.key.replaceAll('_',' '),a.label]]))})

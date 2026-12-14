@@ -13,9 +13,16 @@ export function frameSeconds(now,last){
 }
 // Keep author/menu order intact. Only group a genuine flight sequence
 // when this specimen has departure, sustained flight and landing clips.
-export function playbackOrder(items,key=item=>item.key){
+export function playbackOrder(items,key=item=>item.key,sourceOrder=[]){
  const phases=['wing_open','takeoff','fly','flight','cruise_flight','fast_flight','glide','land','fold']
  const names=items.map(key)
+ // A complete flight in the export may include other aerial behaviours.
+ // Keep its recorded sequence without reordering the menu or omitting a clip.
+ const lift=sourceOrder.indexOf('takeoff'),fly=sourceOrder.indexOf('fly'),down=sourceOrder.indexOf('land')
+ if(lift>=0 && fly>lift && down>fly && sourceOrder.length===names.length &&
+    new Set(sourceOrder).size===names.length && sourceOrder.every(k=>names.includes(k))){
+  return sourceOrder.map(k=>items[names.indexOf(k)])
+ }
  const chain=phases.filter(k=>names.includes(k))
  if(!chain.includes('takeoff')||!chain.includes('land')||!chain.some(k=>['fly','flight','cruise_flight','fast_flight'].includes(k)))return [...items]
  const start=names.findIndex(k=>chain.includes(k))

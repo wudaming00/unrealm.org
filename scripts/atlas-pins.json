@@ -18,5 +18,9 @@
   "bear-grizzly": {
     "sha256": "f8a005d0e056f3ecc63dcc006667749af05d4a38bb233044d5403f54e848d613",
     "commit": "1bc38644b4d71d146c6b9b0510a87c9ec1af1fff"
+  },
+  "boar-wild": {
+    "sha256": "3f0f92730713c3a0f971000827dc06ec895dc2e2f35edd8ca3445e17820b66fc",
+    "commit": "ffe989b342388123d1bc78ed73d9ade4a473d1af"
   }
 }

@@ -143,6 +143,18 @@
     "rank": "species",
     "species": "Syncerus caffer"
   },
+  "Butterfly_CloudlessSulphur": {
+    "id": "4GKJ8",
+    "name": "Phoebis sennae",
+    "rank": "species",
+    "species": "Phoebis sennae"
+  },
+  "Butterfly_EuropeanPeacock": {
+    "id": "93Q3Q",
+    "name": "Aglais io",
+    "rank": "species",
+    "species": "Aglais io"
+  },
   "Butterfly_Monarch": {
     "id": "6CB8P",
     "name": "Danaus plexippus",

@@ -2696,5 +2696,153 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Butterfly_CloudlessSulphur": [
+    {
+      "key": "rest",
+      "label": "合翅停栖",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "fly",
+      "label": "振翅飞行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "sprint",
+      "label": "疾振加速",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "nectar",
+      "label": "伸喙吸花蜜",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "drink",
+      "label": "伏身吸取湿泥水分",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "court",
+      "label": "求偶振翅轻触",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "evade",
+      "label": "折转避险",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "takeoff",
+      "label": "蹬足起飞",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "migrate",
+      "label": "迁飞直线越障",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "patrol",
+      "label": "花丛上方巡飞寻偶",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "land",
+      "label": "展足缓降",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "fold",
+      "label": "收翅隐栖",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Butterfly_EuropeanPeacock": [
+    {
+      "key": "bask",
+      "label": "展翅晒暖",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "walk",
+      "label": "交替挪步",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "dart",
+      "label": "加速疾飞",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "nectar",
+      "label": "伸喙探蜜",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "drink",
+      "label": "俯身吸水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "startle",
+      "label": "闪展眼斑威吓",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "dodge",
+      "label": "侧倾闪避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "fold",
+      "label": "合翅拟枯叶",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "stridulate",
+      "label": "前后翅摩擦示警",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "takeoff",
+      "label": "蹬足起飞",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "fly",
+      "label": "振翅飞行",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "land",
+      "label": "伸足降落",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

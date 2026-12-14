@@ -955,7 +955,102 @@ function flies(group,point,floor,sample){
 
 // Each point is sampled once in rig space, before the viewport's animated
 // recentering. No specimen file or motion track is changed by this pass.
+// The two butterfly rigs use different units. Build the corolla or wet
+// ground once around the measured tip, with the stamens clear of its path.
+function butterflyGarden(span,peacock){
+ return function(group,p,floor,sample,action){
+  const bed=new T.Group()
+  bed.name='nectary'
+  bed.position.copy(p)
+  bed.scale.setScalar(span)
+  group.add(bed)
+  const ground=(floor-p.y)/span
+  const wet=action==='drink'
+  const gold=peacock?0xfbbb53:0xffca57
+  if(!wet){
+   const palette=peacock?[0xbc4f88,0xe780ae,0xf2a9c7]:[0xe05d3d,0xf78358,0xffb475]
+   sculpt(bed,(oval,stem,piece)=>{
+    const foot=at(peacock?.049:-.069,ground,-.033)
+    const knee=at(peacock?.018:-.018,ground*.6,-.016)
+    stem(0x526b31,foot,knee,.0058,.005)
+    stem(0x769041,knee,at(0,-.015,0),.005,.007)
+    for(let j=0;j<3;j++){
+     const a=j*2.15+.37,dir=at(Math.cos(a),0,Math.sin(a))
+     const start=foot.clone().lerp(knee,.19+j*.23)
+     const tip=start.clone().addScaledVector(dir,.073).setY(start.y+.017)
+     const center=start.clone().lerp(tip,.5)
+     piece(rounded(2).scale(.038,.0025,.013),[0x658039,0x7a9649,0x809e46][j],center,[0,-a,.18*Math.cos(a)])
+     stem(0xa7b770,start,tip,.0013,.0004)
+    }
+    oval(0x8c963f,at(0,-.015,0),.031,.011,.031,0,2)
+    for(let j=0;j<10;j++){
+     const a=j*tau/10,r=.025+.002*Math.sin(8*j)
+     const petal=rounded(2).scale(j%2?.027:.022,.004,.011).rotateZ(j%2?.16:.08).rotateY(-a)
+     piece(petal,palette[j%3],at(r*Math.cos(a),-.008,r*Math.sin(a)))
+    }
+    for(let j=0;j<21;j++){
+     const a=j*2.4,r=.007+.013*Math.sqrt(j/21),height=.001+.003*Math.cos(7*j)
+     const pad=at(Math.cos(a)*r,height,Math.sin(a)*r)
+     stem(0xd77a30,pad.clone().setY(-.012),pad,.0028,.0017)
+     oval(j%2?gold:0xffe099,pad,.0023,.002,.0023)
+    }
+    oval(0xbc6433,at(0,-.005,0),.01,.004,.01)
+   })
+   const drop=sculpt(bed,oval=>oval(0xffde7e,at(0,-.0026,0),.004,.0026,.004,0,2))
+   drop.name='nectar-drop'
+   drop.material.roughness=.18
+   return (t,live)=>{
+    const reach=1-ease(.002,.018,p.distanceTo(live)/span)
+    drop.scale.setScalar(1-.24*reach)
+   }
+  }
+  const rim=a=>1+.11*Math.sin(3*a)+.09*Math.cos(5*a+.6)+.04*Math.sin(8*a)
+  function basin(x,y,z){
+   const geo=rounded(5),v=geo.attributes.position
+   for(let i=0;i<v.count;i++){
+    const r=rim(Math.atan2(v.getZ(i),v.getX(i)))
+    v.setXYZ(i,x*r*v.getX(i),y*v.getY(i),z*r*v.getZ(i))
+   }
+   geo.computeVertexNormals()
+   return geo
+  }
+  const mud=sculpt(bed,(oval,stem,piece)=>{
+   piece(basin(.113,.005,.075),0x75604b,at(0,ground-.004,0))
+   for(let j=0;j<32;j++){
+    const a=j*2.4,r=1+.09*Math.cos(19*j),s=.003+.005*Math.pow(Math.sin(j*17),2)
+    const q=at(.089*r*rim(a)*Math.cos(a),ground,.057*r*rim(a)*Math.sin(a))
+    oval([0x877360,0xaa916f,0x635449,0x9f805d][j%4],q,s*1.33,s*.64,s,.22*Math.sin(a))
+    if(j%8===1){
+     for(let k=-1;k<=1;k++)stem(k?0x859049:0xa5ac63,q,q.clone().add(at(.014*k,.021-.004*k,-.009)),.0018,.00025)
+    }
+   }
+  })
+  mud.material.roughness=.47
+  const water=sculpt(bed,(oval,stem,piece)=>piece(basin(.087,.003,.055),0x648e86,at(0,-.003,0)))
+  water.name='wet-surface'
+  water.material.roughness=.15
+  const ring=new T.Mesh(new T.RingGeometry(.92,1,42),new T.MeshBasicMaterial({
+   color:0xddf4da,transparent:true,depthWrite:false,side:T.DoubleSide
+  }))
+  ring.rotation.x=-Math.PI/2
+  ring.position.y=.00042
+  bed.add(ring)
+  return (t,live)=>{
+   const radius=Math.hypot((live.x-p.x)/(.087*span),(live.z-p.z)/(.055*span))
+   const reach=(1-ease(.002,.009,Math.abs(p.y-live.y)/span))*(1-ease(.55,1,radius))
+   const f=(t*5)%1
+   ring.position.x=(live.x-p.x)/span
+   ring.position.z=(live.z-p.z)/span
+   ring.scale.setScalar(.003+.023*f)
+   ring.material.opacity=.65*Math.sin(Math.PI*f)*reach
+  }
+ }
+}
+const sulphurGarden=butterflyGarden(1.94,false)
+const peacockGarden=butterflyGarden(.065402,true)
 const interactions={
+ Butterfly_CloudlessSulphur:{nectar:['proboscis_tip',.59,sulphurGarden],drink:['proboscis_tip',.54,sulphurGarden]},
+ Butterfly_EuropeanPeacock:{nectar:['proboscis_tip',.54,peacockGarden],drink:['proboscis_tip',.54,peacockGarden]},
  Shark_GreatHammerhead:{gulp_and_swallow:['mandible',.22,ventralCatch]},
  Penguin_African:{catch_fish:['mandible',.219,billCatch]},
  Lion_African:{tear_and_chew:['tongue',.291,tearMeal]},
