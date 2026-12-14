@@ -50,5 +50,9 @@
   "chimpanzee-western": {
     "sha256": "93d3e99b27f84e6e03aaeba04e60efabf3b434027746cea670a42977b8d6ef83",
     "commit": "288fef0912e394cc57428b3f5a5f1e62f0ceae5f"
+  },
+  "constrictor-yellowanaconda": {
+    "sha256": "a0d637ee2f1be3f57633438d0b3fb1f810def69a4b7d6afb8191c52cb9c490f2",
+    "commit": "1fd748cf678f895e1a503e0636bde1f94255e577"
   }
 }

@@ -1674,7 +1674,118 @@ function fishTransfer(group,p,floor,sample,name,node,landmark){
  }
 }
 
+// Calibrate entry and recovery to the six poses of this individual.
+// All longitudinal positions are in metres along its moving oral cavity.
+function pelagicMeal(group,p,floor,sample,name,node,landmark){
+ const fish=baitfish(group)
+ fish.name='mahi-sardine'
+ const pos=fish.geometry.attributes.position,rest=pos.array.slice(),span=.131
+ const forward=sample('mouth_inner',.32).sub(p).normalize()
+ const drift=at(0,0,0),offset=at(0,0,0),up=at(0,1,0)
+ const t1=new V(),t2=new V(),t3=new V(),side=new V(),vertical=new V()
+ return(t,lip)=>{
+  const inner=landmark('mouth_inner',new V())
+  const throat=landmark('throat',new V()),gullet=landmark('esophagus',new V())
+  const meet=ease(.195,.32,t),quiet=1-ease(.30,.558,t)
+  const a=t1.subVectors(inner,lip).length(),b=t2.subVectors(throat,inner).length()
+  t1.normalize();t2.normalize();t3.subVectors(gullet,throat).normalize()
+  t1.lerp(forward,1-meet).normalize()
+  side.crossVectors(t1,up).normalize()
+  vertical.crossVectors(side,t1).normalize()
+  // The closing jaws hide the tail before the throat pulse reaches the gullet.
+  const travel=span*(.69*ease(.32,.498,t)+.31*ease(.455,.59,t))+.091*ease(.57,.801,t)
+  drift.copy(p).addScaledVector(forward,-.125*(1-ease(0,.325,t)))
+  drift.y+=.006*Math.sin(t*tau*3)
+  drift.z+=.014*Math.sin(t*tau*2)
+  fish.position.copy(drift).lerp(lip,meet)
+  for(let i=0;i<pos.count;i++){
+   const j=3*i,s=(rest[j]+.08)/.17,x=travel-span*s
+   const fold=1-.38*ease(.003,.046,x)
+   const wave=.015*s*s*quiet*Math.sin(tau*t*9-s*4)
+   offset.copy(t1).multiplyScalar(Math.min(x,a))
+   if(x>a)offset.addScaledVector(t2,Math.min(x-a,b))
+   if(x>a+b)offset.addScaledVector(t3,x-a-b)
+   offset.addScaledVector(vertical,rest[j+1]*.553*fold)
+   offset.addScaledVector(side,-rest[j+2]*.665*fold+wave)
+   pos.setXYZ(i,offset.x,offset.y,offset.z)
+  }
+  pos.needsUpdate=true
+  fish.geometry.computeVertexNormals()
+  fish.visible=t<.808
+ }
+}
+
+// Five silver baitfish, in metres relative to the moving lip plane. Distances
+// are measured forward from the lips, even while the adult banks into a turn.
+function pelagicShoal(group,p,floor,sample,name,node,landmark){
+ const arc=name==='bait_arc',surf=name==='surf_chase'
+ const meet=arc ? .64 : surf ? .59 : .51
+ const school=[
+  // forward stagger, height, lateral offset, length scale, reaction delay
+  [0,0,0,.53,0],
+  [.043,.047,-.048,.45,.013],
+  [.066,-.046,.038,.49,.026],
+  [.112,.013,.072,.44,.038],
+  [.137,-.021,-.076,.47,.046]
+ ].map(([ahead,height,side,size,delay],i)=>{
+  const fish=baitfish(group)
+  fish.name='mahi-bait-'+i
+  fish.scale.setScalar(size)
+  fish.castShadow=fish.receiveShadow=false
+  return {fish,ahead,height,side,delay,phase:i*2.4,sign:side<0?-1:1}
+ })
+ const zero=new V(),axis=new V(),frame=new T.Quaternion(),angles=new T.Euler(0,0,0,'YZX')
+ const pos=new V(),vel=new V(),before=new V()
+ // Work entirely in clip time so a seek or a loop cannot reset the school.
+ // The nearest fish breaks first. The rest of the turn spreads down the line.
+ function track(out,t,b){
+  const u=t-b.delay,a=t*tau+b.phase
+  const close=ease(.09,meet,u)
+  const flee=ease(meet,meet+.16,u)
+  const relax=ease(meet+.17,.95,u)
+  const split=ease(meet-.047,meet+.128,u)-relax
+  const reach=arc ? .119 : surf ? .108 : .086
+  const d=.161+(reach-.161)*close+(.192-reach)*flee-.031*relax+b.ahead
+  let y=b.height*(1+.52*split),z=b.side*(1+.76*split)
+  if(arc){
+   // Slip out across the tangent as the predator cuts inside the arc.
+   z=.65*z-.049*(1-close+relax)+(.021+.024*b.sign)*split
+   y+=.025+.027*split
+  }else if(surf){
+   // Start down the wave ahead of the snout, then level off below it.
+   y+=-.019-.066*(ease(.16,.45,u)-ease(.5,.74,u))-.036*split
+   z+=b.sign*.083*split
+  }else{
+   // Rise out of reach before the jaws shut. No prey is taken here.
+   y+=.105*(1-close+relax)+.014+.079*split
+   z=.72*z+b.sign*.052*split
+  }
+  return out.set(-d,y+.005*Math.sin(a*2),z+.007*Math.sin(a*3))
+ }
+ return (t,lip)=>{
+  axis.subVectors(lip,landmark('mouth_inner',zero)).normalize()
+  const yaw=Math.atan2(axis.z,-axis.x),pitch=Math.asin(T.MathUtils.clamp(axis.y,-.55,.55))
+  frame.setFromEuler(angles.set(0,yaw,-pitch))
+  for(const b of school){
+   const {fish,phase,delay}=b,u=t-delay
+   const burst=ease(meet-.07,meet+.014,u)-ease(meet+.08,meet+.22,u)
+   track(pos,t,b)
+   fish.position.copy(pos).applyQuaternion(frame).add(lip)
+   // Add the shared forward travel to the derivative in this moving frame.
+   track(vel,t+.002,b).sub(track(before,t-.002,b)).multiplyScalar(250)
+   vel.x-=1.36
+   const beat=tau*(10*t+2*ease(meet-.07,meet+.21,u))+phase
+   const bank=.27*vel.z+.07*Math.cos(beat)
+   const turn=Math.atan2(vel.z,-vel.x)+.059*Math.sin(beat)
+   const tilt=Math.atan2(vel.y,Math.hypot(vel.x,vel.z))
+   fish.quaternion.setFromEuler(angles.set(bank,turn,-tilt)).premultiply(frame)
+   fish.userData.swim(beat,.76+.45*burst)
+  }
+ }
+}
+
 const interactions={
+ Dolphinfish:{swallow_fish:['mouth_contact',.32,pelagicMeal],gill_pump:['mouth_contact',.39,opercularFlow],intercept:['mouth_contact',.51,pelagicShoal],bait_arc:['mouth_contact',.64,pelagicShoal],surf_chase:['mouth_contact',.59,pelagicShoal]},
  Constrictor_YellowAnaconda:{swallow_fish:['MouthExit',.34,fishTransfer],surface_ambush:['MouthExit',.50,floodplain],burst_swim:['MouthExit',.50,floodplain]},
  Damselfish_Threespot:{plankton_snap:['mouth_contact',0.483,planktonDrift],gill_pump:['mouth_contact',.38,reefVentilation],anemone_dive:['mouth_contact',.97,hostAnemone],rise_above_host:['mouth_contact',.02,hostAnemone]},
  Constrictor_Boa:{jaw_walk:['lower_lip',0.226,jawTransfer]},

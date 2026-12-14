@@ -239,6 +239,12 @@
     "rank": "species",
     "species": "Dascyllus trimaculatus"
   },
+  "Dolphinfish": {
+    "id": "6B72Q",
+    "name": "Coryphaena hippurus",
+    "rank": "species",
+    "species": "Coryphaena hippurus"
+  },
   "Elephant_AfricanSavannah": {
     "id": "3W9KV",
     "name": "Loxodonta africana",

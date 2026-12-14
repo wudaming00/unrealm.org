@@ -3532,5 +3532,61 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Dolphinfish": [
+    {
+      "key": "easy_coast",
+      "label": "缓摆滑行",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "pelagic_cruise",
+      "label": "表层巡游",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "sprint",
+      "label": "收鳍疾游",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "swallow_fish",
+      "label": "衔吞小鱼",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "gill_pump",
+      "label": "口鳃换水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "intercept",
+      "label": "斜冲截击",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "escape_turn",
+      "label": "弓身急避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "bait_arc",
+      "label": "围猎切入",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "surf_chase",
+      "label": "顺浪滑降追鱼",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

@@ -547,5 +547,14 @@
     "size": 8956084,
     "encryptedHash": "a0d637ee2f1be3f57633438d0b3fb1f810def69a4b7d6afb8191c52cb9c490f2",
     "trackHash": "42cf3593d253bfb9d15367722f8f9fc7d2d549ece7d613593d087fb20e2b57b3"
+  },
+  "Dolphinfish": {
+    "key": "Dolphinfish",
+    "name": "dolphinfish",
+    "version": 1,
+    "hash": "6b7e66b239d1edf155b2a6a285b3ae89c6be2c28781a9701f2fed557871e95ed",
+    "size": 3519272,
+    "encryptedHash": "1b993a047462355984dfb879e1fe7f5cd9a755f01c41ae10b652b1f0dddd9692",
+    "trackHash": "74d62f941f974bc3249c95cf5a9b4b3e85c050ef2d20855e5895fcb4c4850107"
   }
 }

@@ -1346,5 +1346,29 @@
       "Yellow anacondas lie in wait among wetland plants. Dark blotches on yellow-green scales help hide them in the vegetation.",
       "黄水蚺会在湿地草丛间伏击猎物。黄绿色鳞片上的深色斑块让它在草木间很难被发现。"
     ]
+  },
+  {
+    "key": "Dolphinfish",
+    "slug": "dolphinfish",
+    "latin": "Coryphaena hippurus",
+    "zh": "鲯鳅",
+    "en": "Common dolphinfish",
+    "group": "Fish",
+    "tip": [
+      "Follow the narrow tail base as it swings the deep fork from side to side while the high forehead stays nearly steady.",
+      "看细窄的尾柄带着深叉尾鳍左右摆动，隆起的前额却几乎不晃。"
+    ],
+    "action": [
+      "pelagic cruise",
+      "表层巡游"
+    ],
+    "link": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish/",
+    "ref": "https://mexican-fish.com/dorado/",
+    "seconds": 2,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Mature male dolphinfish have a steep bony forehead, with a single long dorsal fin running from the head almost to the tail.",
+      "成年雄性鲯鳅的前额隆起一道陡峭的骨脊，单条背鳍从头顶一直延伸到尾柄附近。"
+    ]
   }
 ]
