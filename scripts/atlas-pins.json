@@ -54,5 +54,9 @@
   "constrictor-yellowanaconda": {
     "sha256": "a0d637ee2f1be3f57633438d0b3fb1f810def69a4b7d6afb8191c52cb9c490f2",
     "commit": "1fd748cf678f895e1a503e0636bde1f94255e577"
+  },
+  "butterfly-malabarrose": {
+    "sha256": "aa1f44c1f5b87c5fcc74034bfe29ab4bc8979625d67772b5170a14123ba46506",
+    "commit": "7b1ffb9c819dd60c5a088a42cd0a599ecf46c8ed"
   }
 }

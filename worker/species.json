@@ -1394,5 +1394,29 @@
       "Schools of yellow and blueback fusiliers feed on zooplankton in the water above coral reefs.",
       "黄蓝背梅鲷在珊瑚礁上方的水层中成群游动，捕食浮游动物。"
     ]
+  },
+  {
+    "key": "Gazelle_Thomsons",
+    "slug": "gazelle-thomsons",
+    "latin": "Eudorcas thomsonii",
+    "zh": "汤氏瞪羚",
+    "en": "Thomson's Gazelle",
+    "group": "Mammal",
+    "tip": [
+      "Watch how the forelegs fold under the chest in a gallop and hang almost straight at the top of a stot.",
+      "留意前腿在疾驰时如何折向胸下，又在直腿高跳的顶点几乎伸直下垂。"
+    ],
+    "action": [
+      "gallop",
+      "疾驰"
+    ],
+    "link": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+    "ref": "https://commons.wikimedia.org/wiki/File:Thomsons-gazelle.jpg",
+    "seconds": 0.5,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A broad black band separates the tawny back from the white belly, and a territorial male rubs the glands just in front of his eyes against grass stems to leave his scent.",
+      "汤氏瞪羚的黄褐色背部与白腹之间横着一道宽黑带，守卫领地的雄羚会用眼前方的腺体擦过草茎，留下气味。"
+    ]
   }
 ]

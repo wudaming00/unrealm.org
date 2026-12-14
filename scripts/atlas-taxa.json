@@ -275,6 +275,12 @@
     "rank": "species",
     "species": "Caesio teres"
   },
+  "Gazelle_Thomsons": {
+    "id": "3C2MF",
+    "name": "Eudorcas thomsonii",
+    "rank": "species",
+    "species": "Eudorcas thomsonii"
+  },
   "Giraffe_Reticulated": {
     "id": "3G3KQ",
     "name": "Giraffa reticulata",

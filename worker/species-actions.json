@@ -3644,5 +3644,61 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Gazelle_Thomsons": [
+    {
+      "key": "stand_rest",
+      "label": "站立休息",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "walk",
+      "label": "缓步前行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "gallop",
+      "label": "疾驰",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "graze",
+      "label": "低头啃草",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "drink",
+      "label": "俯首饮水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "horn_threat",
+      "label": "低头亮角威吓",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "swerve",
+      "label": "急转避敌",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "stot",
+      "label": "四蹄直腿高跳",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "scent_mark",
+      "label": "眶前腺蹭草标记领地",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

@@ -1815,7 +1815,25 @@ function pelagicShoal(group,p,floor,sample,name,node,landmark){
  }
 }
 
+// The signed gazelle clip already contains its grazing patch, pool or reed.
+// Follow that prop for touch/replay without drawing a second copy.
+function gazelleTarget(group,p,floor,sample,name){
+ const water=name==='drink',grass=name==='graze'
+ const target=new T.Mesh(new T.SphereGeometry(1,12,8),
+  new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}))
+ target.name='gazelle-'+name+'-target'
+ if(water)target.scale.set(.21,.045,.16)
+ else if(grass)target.scale.set(.14,.08,.11)
+ else target.scale.set(.075,.27,.075)
+ group.add(target)
+ return (t,point)=>{
+  target.position.copy(point)
+  target.position.y+=water ? .005 : grass ? .045 : -.23
+ }
+}
+
 const interactions={
+ Gazelle_Thomsons:{graze:['GrassBase',.424,gazelleTarget],drink:['Pool',.5,gazelleTarget],scent_mark:['ReedContact',.5,gazelleTarget]},
  Fusilier_BlueAndGold:{plankton_pick:['Maxilla',.4,fusilierCurrent],prey_intercept:['Maxilla',.6,fusilierCurrent],gill_pump:['Maxilla',.32,fusilierCurrent]},
  Dolphinfish:{swallow_fish:['mouth_contact',.32,pelagicMeal],gill_pump:['mouth_contact',.39,opercularFlow],intercept:['mouth_contact',.51,pelagicShoal],bait_arc:['mouth_contact',.64,pelagicShoal],surf_chase:['mouth_contact',.59,pelagicShoal]},
  Constrictor_YellowAnaconda:{swallow_fish:['MouthExit',.34,fishTransfer],surface_ambush:['MouthExit',.50,floodplain],burst_swim:['MouthExit',.50,floodplain]},

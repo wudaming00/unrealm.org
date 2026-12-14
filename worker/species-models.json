@@ -565,5 +565,14 @@
     "size": 2964864,
     "encryptedHash": "b9c33e0a0194e5460b1aa01b62d3f9906b4e458c3ad22be1ed8889e9b0dde64a",
     "trackHash": "002e41285723c008ac9c00b525f0edda793feabac442a8304e0c84ccc2b37768"
+  },
+  "Gazelle_Thomsons": {
+    "key": "Gazelle_Thomsons",
+    "name": "gazelle-thomsons",
+    "version": 1,
+    "hash": "db5175a0ba508ce4ceb6517d5757329f06a8d0adebc1c0f93c8bbf2909e0197e",
+    "size": 5020484,
+    "encryptedHash": "637967d2cee280b538ad83d93c44903244276e38605cf4491188c5667aa3c790",
+    "trackHash": "ddc89fe0fb77b835d5f00703869ca2540c5968c55e1ab2de733efa24f1d7a554"
   }
 }
