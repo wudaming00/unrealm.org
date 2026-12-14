@@ -448,5 +448,23 @@
     "size": 5819456,
     "encryptedHash": "be66d5667151697e193ef2816b7205af916042d89c756ae2813db8607f007925",
     "trackHash": "9ab4dbbd8f517b7a81b406a89ed2afdae27d3322adb5652953ac5f9f49a963ef"
+  },
+  "Butterfly_MenelausBlueMorpho": {
+    "key": "Butterfly_MenelausBlueMorpho",
+    "name": "butterfly-menelausbluemorpho",
+    "version": 1,
+    "hash": "8c752ee0afcc0e203131f156b2e780a0abbf5fc58895d499a66ef836664c2516",
+    "size": 7775140,
+    "encryptedHash": "9653ab274979f8cd9b0e35eb0051e916fc5a2eb840e0bc847addffa30bdd4a45",
+    "trackHash": "795db7835cbd434ee4dabd3af8fa0b65733954453464ed3b93cd2edd4f26ddca"
+  },
+  "Butterfly_OldWorldSwallowtail": {
+    "key": "Butterfly_OldWorldSwallowtail",
+    "name": "butterfly-oldworldswallowtail",
+    "version": 1,
+    "hash": "adb5fe1f8dc99c886c590b435472dc25670eff2079bdb82defb10095788de421",
+    "size": 7539964,
+    "encryptedHash": "45c90b1c783f8f1ab8db078eef4ca04f28a84adc19a957ceb7c83443d6c7e196",
+    "trackHash": "ea3d154aa52d18e5a53f546df3b35d3837706cf9df4ac2fc43822f1fe3ede96b"
   }
 }

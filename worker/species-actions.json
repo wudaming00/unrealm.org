@@ -2844,5 +2844,153 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Butterfly_MenelausBlueMorpho": [
+    {
+      "key": "wing_fan",
+      "label": "停栖时缓缓展翅",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "takeoff",
+      "label": "蹬地振翅起飞",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "fly",
+      "label": "连续振翅平飞",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "land",
+      "label": "展足减速降落",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "accelerate",
+      "label": "压低身姿加速前飞",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "fruit_sip",
+      "label": "伸喙吸取落果汁液",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "puddle",
+      "label": "伏身吮吸湿土水膜",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "blue_approach",
+      "label": "转向蓝色闪光并逼近",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "veer_escape",
+      "label": "急升侧转后曲折躲避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "fruit_search",
+      "label": "沿落果边缘探步",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "trail_patrol",
+      "label": "雄蝶沿林下小径巡飞",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "fold_wings",
+      "label": "合翅藏蓝露出眼斑",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Butterfly_OldWorldSwallowtail": [
+    {
+      "key": "rest",
+      "label": "合翅停栖",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "takeoff",
+      "label": "蹬足振翅起飞",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "fly",
+      "label": "振翅平飞",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "land",
+      "label": "减速伸足着陆",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "accelerate",
+      "label": "加力疾飞",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "nectar",
+      "label": "伸喙探花吸蜜",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "puddle",
+      "label": "湿地探喙吸水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "hill_chase",
+      "label": "山顶盘升逐雄",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "swerve",
+      "label": "侧倾急转避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "startle_flash",
+      "label": "突展背翅与间歇抖翅",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "courtship_pass",
+      "label": "求偶下穿与前升",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "fold",
+      "label": "竖起双翅合拢",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

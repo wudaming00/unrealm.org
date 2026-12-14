@@ -18,6 +18,7 @@ const biomes={
  sea:['#7ed4df','#3086aa','#175a7d','#092a45','#15415c','#0b323e','#6bacb5']
 }
 export function habitat(id,group){
+ if(id==='Butterfly_OldWorldSwallowtail')return 'plains'
  if(id==='Butterfly_CloudlessSulphur')return 'plains'
  if(id==='Butterfly_EuropeanPeacock')return 'canopy'
  if(id==='Antelope_Nyala')return 'woods'

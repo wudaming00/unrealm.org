@@ -22,5 +22,9 @@
   "boar-wild": {
     "sha256": "3f0f92730713c3a0f971000827dc06ec895dc2e2f35edd8ca3445e17820b66fc",
     "commit": "ffe989b342388123d1bc78ed73d9ade4a473d1af"
+  },
+  "tarantula-mexicanredknee": {
+    "sha256": "42251b0f20bee04c9703d3cba39e12592aed6a8c028f8c8ddfd393c1153f3225",
+    "commit": "ea1989433fb86963b39b3d28c4b9ed59f76deee6"
   }
 }

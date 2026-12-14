@@ -155,11 +155,23 @@
     "rank": "species",
     "species": "Aglais io"
   },
+  "Butterfly_MenelausBlueMorpho": {
+    "id": "6RR5Y",
+    "name": "Morpho menelaus",
+    "rank": "species",
+    "species": "Morpho menelaus"
+  },
   "Butterfly_Monarch": {
     "id": "6CB8P",
     "name": "Danaus plexippus",
     "rank": "species",
     "species": "Danaus plexippus"
+  },
+  "Butterfly_OldWorldSwallowtail": {
+    "id": "4CKH8",
+    "name": "Papilio machaon",
+    "rank": "species",
+    "species": "Papilio machaon"
   },
   "Centipede_AmazonianGiant": {
     "id": "6XXFR",

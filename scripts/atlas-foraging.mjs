@@ -965,7 +965,7 @@ function butterflyGarden(span,peacock){
   bed.scale.setScalar(span)
   group.add(bed)
   const ground=(floor-p.y)/span
-  const wet=action==='drink'
+  const wet=action==='drink'||action==='puddle'
   const gold=peacock?0xfbbb53:0xffca57
   if(!wet){
    const palette=peacock?[0xbc4f88,0xe780ae,0xf2a9c7]:[0xe05d3d,0xf78358,0xffb475]
@@ -1048,7 +1048,61 @@ function butterflyGarden(span,peacock){
 }
 const sulphurGarden=butterflyGarden(1.94,false)
 const peacockGarden=butterflyGarden(.065402,true)
+// A section of overripe fruit lies on its cut face. The butterfly sweeps
+// the exposed pulp with its proboscis. Only the juice meniscus recedes.
+function fallenFruit(group,p,floor){
+ const bed=new T.Group()
+ bed.position.copy(p)
+ bed.name='nectary'
+ group.add(bed)
+ const r=.0108,h=p.y-floor
+ bed.position.z+=.0045
+ const edge=a=>1+.044*Math.cos(5*a+.45)+.054*Math.sin(3*a+.73)
+ const xy=(a,m,y)=>at(Math.cos(a)*m*r*edge(a),y,Math.sin(a)*m*r*edge(a)*.79)
+ function disk(radius,height,color,top){
+  return sculpt(bed,(oval,stem,piece)=>{
+   const geo=new T.CylinderGeometry(1,.96,height,45,1)
+   const v=geo.attributes.position
+   for(let j=0;j<v.count;j++){
+    const angle=Math.atan2(v.getZ(j),v.getX(j))
+    v.setXYZ(j,v.getX(j)*r*radius*edge(angle),v.getY(j),v.getZ(j)*.79*r*radius*edge(angle))
+   }
+   geo.computeVertexNormals()
+   piece(geo,color,at(0,top-height/2,0))
+  })
+ }
+ disk(1,h-.00023,0xb98436,-.00023)
+ disk(.9,.0004,0xd59e4f,-.00009)
+ const pulp=disk(.82,.0004,0xf4ce83,0)
+ pulp.name='fruit-pulp'
+ pulp.material.roughness=.3
+ sculpt(bed,(oval,stem,piece)=>{
+  for(let i=0;i<31;i++){
+   const a=i*2.4
+   const tip=xy(a,.56+.2*Math.sin(i*11)**2,.000021)
+   stem(i%3?0xedbe75:0xf9dba3,xy(a,.16,.000013),tip,.000066,.000024)
+   const spot=xy(a,1,-.00045-(h-.00065)*(.5+.48*Math.cos(i*7)))
+   oval(i%3?0x946430:0x593f25,spot,.00032,.00025+.00035*Math.sin(i*4)**2,.00028)
+  }
+  for(let i=0;i<9;i++){
+   const a=Math.floor(i/3)*tau/3+.2*(i%3)
+   oval(i%3?0xbf8b4a:0x976336,xy(a,.16+.066*(i%3),.00002),.00025,.000063,.00018)
+  }
+  for(let j=0;j<4;j++){
+   const pt=xy(1.3+.09*j,1.4,-h)
+   oval(j%2?0x78532a:0x93723c,pt,.00057,.00034,.00058)
+  }
+ })
+ const bead=sculpt(bed,oval=>oval(0xffe4ab,at(0,.00003,-.0045),.0015,.00016,.0011,0,2))
+ bead.material.roughness=.08
+ return (t,live)=>{
+  const level=1-.4*(1-ease(.0004,.0024,p.distanceTo(live)))
+  bead.scale.set(1,level,1)
+ }
+}
 const interactions={
+ Butterfly_MenelausBlueMorpho:{fruit_sip:['proboscis_tip',.55,fallenFruit],puddle:['proboscis_tip',.55,butterflyGarden(.11966,true)]},
+ Butterfly_OldWorldSwallowtail:{nectar:['proboscis_tip',.55,butterflyGarden(1.968,false)],puddle:['proboscis_tip',.55,butterflyGarden(1.968,false)]},
  Butterfly_CloudlessSulphur:{nectar:['proboscis_tip',.59,sulphurGarden],drink:['proboscis_tip',.54,sulphurGarden]},
  Butterfly_EuropeanPeacock:{nectar:['proboscis_tip',.54,peacockGarden],drink:['proboscis_tip',.54,peacockGarden]},
  Shark_GreatHammerhead:{gulp_and_swallow:['mandible',.22,ventralCatch]},

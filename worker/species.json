@@ -1082,5 +1082,53 @@
       "The peacock spends winter as an adult in sheltered places such as hollow trees. Its dark wing undersides hide four large eyespots that it can suddenly reveal to startle a predator.",
       "孔雀蛱蝶以成虫在树洞等隐蔽处越冬。合起翅时，暗褐色的翅腹面遮住四枚大眼斑，遇到捕食者时它能突然展翅，亮出眼斑吓退对方。"
     ]
+  },
+  {
+    "key": "Butterfly_MenelausBlueMorpho",
+    "slug": "butterfly-menelausbluemorpho",
+    "latin": "Morpho menelaus",
+    "zh": "大蓝闪蝶",
+    "en": "Menelaus Blue Morpho",
+    "group": "Insect",
+    "tip": [
+      "Watch the broad blue flashes disappear as the wings come together, leaving rows of small eyespots on a brown surface.",
+      "留意双翅合拢的一刻，大片闪蓝隐去，露出褐色翅面上的一列列小眼斑。"
+    ],
+    "action": [
+      "wing fan",
+      "停栖时缓缓展翅"
+    ],
+    "link": "https://nsojournals.onlinelibrary.wiley.com/doi/10.1002/oik.11567",
+    "ref": "https://collections.museumsvictoria.com.au/specimens/2643921",
+    "seconds": 2,
+    "photoOnly": true,
+    "naturalHistory": [
+      "In French Guiana, male Menelaus blue morphos patrol the forest understory, flashing blue across most of both pairs of wings.",
+      "在法属圭亚那，雄性大蓝闪蝶沿林下巡飞，两对翅的背面大半都能闪出蓝光。"
+    ]
+  },
+  {
+    "key": "Butterfly_OldWorldSwallowtail",
+    "slug": "butterfly-oldworldswallowtail",
+    "latin": "Papilio machaon",
+    "zh": "金凤蝶",
+    "en": "Old World Swallowtail",
+    "group": "Insect",
+    "tip": [
+      "Follow the blue scales along each scalloped hindwing to the orange-red spot just inside the slender tail.",
+      "沿后翅波状边缘的蓝色鳞斑往里看，细长尾突的内侧有一块橙红斑。"
+    ],
+    "action": [
+      "rest",
+      "合翅停栖"
+    ],
+    "link": "https://www.jstage.jst.go.jp/article/lepid/70/1/70_17/_article/-char/en",
+    "ref": "https://butterfliesoffrance.com/html/Papilio%20machaon.htm",
+    "seconds": 2,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Male Old World swallowtails gather on hilltops by day and chase rivals away. During courtship a male flies beneath a female, rises in front of her and drops back to repeat the pass.",
+      "白天，雄性金凤蝶会聚到山顶，追逐闯入的雄蝶。求偶时，雄蝶从雌蝶下方飞过，升到她前方，再落到后面重复这条路线。"
+    ]
   }
 ]
