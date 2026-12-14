@@ -1466,5 +1466,29 @@
       "Young giant groupers wear a bold pattern of black and yellow that fades into subtle mottling on grey-brown or greenish adults.",
       "鞍带石斑鱼幼鱼身上醒目的黑黄斑纹会随生长逐渐淡去，成鱼体色多呈灰褐或灰绿色，散布着浅淡的斑驳纹路。"
     ]
+  },
+  {
+    "key": "Gourami_Giant",
+    "slug": "gourami-giant",
+    "latin": "Osphronemus goramy",
+    "zh": "大丝足鲈",
+    "en": "Giant gourami",
+    "group": "Fish",
+    "tip": [
+      "Watch the two fine threads under the chest sweep apart while the fan-shaped pectoral fins hold the fish in place.",
+      "观察胸鳍如何扇动稳住身体，再看胸下两根细长的腹鳍丝如何向两侧探开。"
+    ],
+    "action": [
+      "steady cruise",
+      "缓摆巡游"
+    ],
+    "link": "https://www.torontozoo.com/animals/Giant%20gourami",
+    "ref": "https://www.torontozoo.com/animals/Giant%20gourami",
+    "seconds": 2.6000001095235348,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A giant gourami rises to the surface for air, taking up oxygen through a folded organ above its gills even when the water contains little oxygen.",
+      "大丝足鲈会游到水面吞入空气，借助鳃上方布满褶皱的迷鳃吸取氧气，因此在缺氧的水域也能生活。"
+    ]
   }
 ]

@@ -66,5 +66,9 @@
   "butterfly-menelausbluemorpho": {
     "sha256": "9653ab274979f8cd9b0e35eb0051e916fc5a2eb840e0bc847addffa30bdd4a45",
     "commit": "ddc1a04e98d56d1d389fd36fb59143409245e904"
+  },
+  "gibbon-siamang": {
+    "sha256": "bc417df3615f8ce5c09407b7bf1cfab1db742575d892c4c5f4ad0fa5a32727c4",
+    "commit": "6090685852d780135f8658e5e1b12ac44be53f8a"
   }
 }

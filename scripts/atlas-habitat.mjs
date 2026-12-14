@@ -21,6 +21,7 @@ const biomes={
  sea:['#7ed4df','#3086aa','#175a7d','#092a45','#15415c','#0b323e','#6bacb5']
 }
 export function habitat(id,group){
+ if(id==='Gourami_Giant')return 'lake'
  if(id==='Grouper_Giant')return 'reef'
  if(id==='Gibbon_Siamang')return 'canopy'
  if(id==='Constrictor_YellowAnaconda')return 'marsh'
@@ -454,6 +455,7 @@ export function makeFood(kind){
  return g
 }
 export function diet(id,mode){
+ if(id==='Gourami_Giant')return 'algae'
  if(id==='Constrictor_YellowAnaconda')return 'fish'
  if(id==='Damselfish_Threespot'||id==='Fusilier_BlueAndGold')return 'plankton'
  if(id==='Cichlid_Blunthead')return 'algae'

@@ -1936,7 +1936,43 @@ function grouperFlow(group,p,floor,sample,name,node,landmark){
   traces.instanceMatrix.needsUpdate=true
  }
 }
+// Rooted leaf, free bite and surface rings already travel with this fish's rig.
+// Follow the actual bite point with drifting flecks. Keep that point fixed in
+// the plant's frame as the animal backs away.
+function gouramiFlow(group,p,floor,sample,name,node,landmark){
+ const plant=name==='plant_nip',count=plant?7:39
+ const motes=new T.InstancedMesh(rounded(0),new T.MeshBasicMaterial({
+  color:plant?0xb8d66d:0xd9f4ea,transparent:true,depthWrite:false,opacity:plant?.78:.53
+ }),count)
+ motes.name=plant?'gourami-flecks':'gourami-flow'
+ motes.frustumCulled=false
+ group.add(motes)
+ const mat=new T.Matrix4(),v=new V()
+ return t=>{
+  for(let lane=0;lane<(plant?1:3);lane++){
+   const side=lane===1?-1:1
+   const center=plant?p:lane?landmark(lane===1?'GillL':'GillR',at(.023*side,-.098,-.011)):
+    landmark('Maxilla',at(0,.078,-.021))
+   const start=plant?.633:lane?.51:.074,end=plant?.993:lane?.958:.445
+   for(let i=0;i<(plant?7:13);i++){
+    const u=T.MathUtils.clamp(((t-start)/(end-start)-.24*i/(plant?6:12))/.76,0,1)
+    const f=lane||plant?1-(1-u)**1.25:1-u**1.5
+    const a=i*2.4+.5*u,r=(.001+.00055*Math.sin(i*7)**2)*Math.sin(u*Math.PI)**1.4
+    const radius=(lane?.008:.004)+f*.032
+    if(plant){
+     v.set(Math.cos(a)*(.011+.023*f),(.018+.041*Math.sin(i*2))*f+.012*f*f,-(.019+.043*f))
+    }else{
+     v.set((lane?.081*side*f:0)+Math.cos(a)*radius,Math.sin(a)*radius+.014*f*f,(lane?.089:-.103)*f)
+    }
+    mat.makeScale(r*(plant?1.45:1),r,r*(plant?.48:1.65)).setPosition(v.add(center))
+    motes.setMatrixAt(13*lane+i,mat)
+   }
+  }
+  motes.instanceMatrix.needsUpdate=true
+ }
+}
 const interactions={
+ Gourami_Giant:{plant_nip:['Free_morsel',.53,gouramiFlow],gill_ventilation:['Maxilla',.28,gouramiFlow]},
  Grouper_Giant:{suction_feed:['Premaxilla',.39,grouperFlow],gill_pump:['Premaxilla',.34,grouperFlow]},
  Gibbon_Siamang:{pluck_fig:['Fig',.59,siamangTargets],dip_drink:['Pool',.31,siamangTargets],foot_transfer:['Fig',.63,siamangTargets],
   brachiate:['Bough',.5,siamangTargets],recoil_drop:['Bough',.5,siamangTargets]},

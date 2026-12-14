@@ -592,5 +592,14 @@
     "size": 3930704,
     "encryptedHash": "176263ad443a3bf0ffce60d14d479834d2cf744420aacf1659c5fde9306507dc",
     "trackHash": "d5bf5a51602e317f9a6fe4435b89dd43688f3376232ca314da0dabc9ec759fa5"
+  },
+  "Gourami_Giant": {
+    "key": "Gourami_Giant",
+    "name": "gourami-giant",
+    "version": 1,
+    "hash": "436b4719cea3291782c17e9b6a9c70186b01945dd338c12dbb6b1684525d0178",
+    "size": 4212272,
+    "encryptedHash": "ebb7394db636d4d85ee8db880e0a5683fcabb33f237d18e1315bd104cede725c",
+    "trackHash": "e585c023813582e72a3f6388f8c8764cfa1e254f0ba63ea8613f75a2302c31ae"
   }
 }

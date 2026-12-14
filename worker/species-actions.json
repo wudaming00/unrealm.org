@@ -3818,5 +3818,61 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Gourami_Giant": [
+    {
+      "key": "hover",
+      "label": "扇鳍悬停",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "steady_cruise",
+      "label": "缓摆巡游",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "burst_swim",
+      "label": "摆尾疾游",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "plant_nip",
+      "label": "啄咬水草",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "gill_ventilation",
+      "label": "水下鳃盖换水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "threat_lunge",
+      "label": "展鳍逼近",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "escape_dive",
+      "label": "侧弯下潜避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "surface_gulp",
+      "label": "浮头吞气",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "pelvic_probe",
+      "label": "腹鳍长丝探触",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }
