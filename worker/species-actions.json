@@ -3930,5 +3930,67 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Hippopotamus_Common": [
+    {
+      "key": "rest_breathe",
+      "label": "驻足呼吸",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "walking_trot",
+      "label": "对角慢行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "running_trot",
+      "label": "腾空快跑",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "lip_graze",
+      "label": "拢唇采草",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "bank_drink",
+      "label": "岸边饮水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "forward_lunge",
+      "label": "跨步冲咬",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "back_away",
+      "label": "撤步避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "threat_gape",
+      "label": "仰头张口示威",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "riverbed_push",
+      "label": "蹬底滑行",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "surface_breath",
+      "label": "浮头换气",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

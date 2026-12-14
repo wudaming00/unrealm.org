@@ -1514,5 +1514,29 @@
       "In the open woodlands of southern Kenya and Tanzania, Masai giraffes browse on leaves and buds, especially those of acacias.",
       "在肯尼亚南部和坦桑尼亚的疏林中，马赛长颈鹿取食树木和灌丛的叶片与嫩芽，尤其喜爱金合欢。"
     ]
+  },
+  {
+    "key": "Hippopotamus_Common",
+    "slug": "hippopotamus-common",
+    "latin": "Hippopotamus amphibius",
+    "zh": "河马",
+    "en": "Common hippopotamus",
+    "group": "Mammal",
+    "tip": [
+      "Follow one forefoot and the opposite hind foot as they lift and land almost together.",
+      "留意一只前脚和对侧后脚，它们几乎同时抬起、同时落地。"
+    ],
+    "action": [
+      "walking trot",
+      "对角慢行"
+    ],
+    "link": "https://animaldiversity.org/accounts/Hippopotamus_amphibius/",
+    "ref": "https://commons.wikimedia.org/wiki/File:Hippo_walking.jpg",
+    "seconds": 1.3333333730697632,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A hippo can see, hear and breathe with just the top of its head above water. When it dives, its nostrils close and its ears fold back.",
+      "河马只要把头顶露出水面，就能观察四周、听见动静并呼吸。潜入水下时，它会闭合鼻孔，把耳朵向后折起。"
+    ]
   }
 ]

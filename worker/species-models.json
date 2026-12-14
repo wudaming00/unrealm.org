@@ -610,5 +610,14 @@
     "size": 4877408,
     "encryptedHash": "8a6913c77ff6a25c8b6b77af815b9bb94fa108bb18910a0a47b41b80d22fd025",
     "trackHash": "92a1a6a234d48a1edf1ab3776a38871111c68db92404d4194ec5709a9127eb08"
+  },
+  "Hippopotamus_Common": {
+    "key": "Hippopotamus_Common",
+    "name": "hippopotamus-common",
+    "version": 1,
+    "hash": "8005ab2ed7bcd51744497bb624841e92790a016163ad3974767cf3a989ee3e25",
+    "size": 5126956,
+    "encryptedHash": "d1cf53408c9a288a3211aad3ec0822d9e617365fb9f6d97717f3607050be38de",
+    "trackHash": "59ab3c05484167d69b2e24b7c296a2a9f50eab6ae54cb9034cc73ef9f6b1da51"
   }
 }

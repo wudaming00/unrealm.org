@@ -2018,7 +2018,92 @@ function masaiBrowse(group,p,floor,sample,name,node,landmark){
   bough.quaternion.setFromUnitVectors(up,end.sub(knot).normalize())
  }
 }
+// The hippo rig carries the edible blades and the remaining stems in the skin.
+// Dress the surrounding bank only, so the animated bite stays visible.
+function grazingBank(group,p,floor){
+ const r=.32
+ const turf=sculpt(group,(oval,stem)=>{
+  for(let i=0;i<37;i++){
+   const a=2.4*i,s=r*(1.04+.85*((i*7)%11)/11)
+   const base=at(s*Math.cos(a),-.022*r,s*Math.sin(a))
+   if(i%4===2)oval(i%3?0x96876d:0xb3a486,base,.098*r,.057*r,.164*r,.17,0)
+   for(let k=-2;k<=2;k++){
+    const blade=k*.14+.09*Math.cos(i),h=(.35+.13*Math.sin(i*5+k)-Math.abs(k)*.05)*r
+    const elbow=base.clone().add(at(.31*r*blade,.62*h,.022*k*r))
+    const c=[0x6c7836,0x899141,0xb19d51,0x566330][(i+2+k)%4]
+    stem(c,base,elbow,.017*r,.012*r)
+    stem(c,elbow,elbow.clone().add(at(.47*r*blade,.38*h,.037*k*r)),.012*r,.0006*r)
+   }
+  }
+ })
+ turf.name='grazing-verge'
+ turf.position.set(p.x,floor,p.z)
+ return t=>{turf.rotation.y=.006*Math.sin(t*tau)}
+}
+
+// Leave the ripples authored on the mesh intact. A shallow, uneven inlet
+// fills their centre, with the bank open on the side facing the animal.
+function riverMargin(group,p,floor,sample,name){
+ const deep=name==='surface_breath'||name==='riverbed_push'
+ const bed=name==='riverbed_push',r=deep?3.65:.86
+ const center=deep?at(0,bed?2.10:p.y,-.64):p.clone()
+ const disc=new T.CircleGeometry(r,112)
+ const xyz=disc.attributes.position
+ for(let i=1;i<xyz.count;i++){
+  const a=(i-1)/112*tau,h=1+.04*Math.sin(5*a)+.035*Math.cos(9*a)
+  xyz.setXY(i,xyz.getX(i)*h*(deep ? .75 : 1.23),xyz.getY(i)*h)
+ }
+ const water=new T.Mesh(disc,new T.MeshStandardMaterial({
+  color:deep?0x468e89:0x609994,roughness:.32,transparent:true,depthWrite:false,
+  opacity:deep ? .27 : .67,side:T.DoubleSide
+ }))
+ water.rotation.x=-Math.PI/2
+ water.name='river-surface'
+ water.position.copy(center)
+ group.add(water)
+ if(!deep){
+  const bank=sculpt(group,(oval,stem)=>{
+   for(let i=0;i<34;i++){
+    const a=i*2.4
+    if(Math.sin(a)>.62)continue
+    const v=at(r*1.23*Math.cos(a),floor-center.y,r*Math.sin(a))
+    oval([0x897964,0x70664e,0x977c5e][i%3],v,.22,.235+.034*Math.cos(5*a),.19,.09)
+    if(i%3===1)for(let j=-2;j<=2;j++)
+     stem(j%2?0x68682f:0x97883f,v,v.clone().add(at(.065*j,.55-.04*Math.abs(j),.09*Math.sin(i+j))),.017,.002)
+   }
+  })
+  bank.name='river-bank'
+  bank.position.copy(center)
+ }
+ const motes=new T.InstancedMesh(rounded(0),new T.MeshBasicMaterial({
+  color:bed?0xc8ad77:0xdaf6e8,transparent:true,depthWrite:false,opacity:bed ? .42 : .53
+ }),36)
+ motes.name=bed?'silt-drift':'surface-glints'
+ motes.frustumCulled=false
+ group.add(motes)
+ const mat=new T.Matrix4()
+ return t=>{
+  const a=bed?ease(.04,.29,t)*(1-ease(.62,1,t)):1
+  for(let i=0;i<36;i++){
+   const u=(t+i*.381966)%1,s=(.008+.012*Math.sin(i)**2)*a*Math.sin(Math.PI*u)**2
+   if(bed){
+    mat.makeScale(s,s*.76,s).setPosition((i%2?1:-1)*(.29+.35*u+.17*Math.sin(i)),floor+.019+.42*u*u,.7+.39*Math.sin(i*6)+.48*u)
+   }else{
+    const angle=i*2.4,d=r*(.29+.39*u)
+    mat.makeScale(3*s,.16*s,.57*s).setPosition(center.x+d*Math.cos(angle),center.y+.004,center.z+d*Math.sin(angle))
+   }
+   motes.setMatrixAt(i,mat)
+  }
+  motes.instanceMatrix.needsUpdate=true
+ }
+}
 const interactions={
+ Hippopotamus_Common:{
+  lip_graze:['stubble',.43,grazingBank],
+  bank_drink:['sip',.50,riverMargin],
+  surface_breath:['waterline',.50,riverMargin],
+  riverbed_push:['travel',.30,riverMargin]
+ },
  Giraffe_Masai:{branch_browse:['Twig',.41,masaiBrowse],splay_drink:['WaterSurface',.55,masaiBrowse]},
  Gourami_Giant:{plant_nip:['Free_morsel',.53,gouramiFlow],gill_ventilation:['Maxilla',.28,gouramiFlow]},
  Grouper_Giant:{suction_feed:['Premaxilla',.39,grouperFlow],gill_pump:['Premaxilla',.34,grouperFlow]},

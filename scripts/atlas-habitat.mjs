@@ -653,7 +653,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   if(w&&h)ratio=w/h
   if(!enabled){scene.background=null;return}
   const key=activeMode+(ratio>1.27?'wide':'narrow')
-  if(!cache.has(key))cache.set(key,panorama(activeMode,ratio,id==='Beaver_Eurasian',id==='Bittern_Eurasian'||id==='Constrictor_YellowAnaconda'))
+  if(!cache.has(key))cache.set(key,panorama(activeMode,ratio,id==='Beaver_Eurasian',['Bittern_Eurasian','Constrictor_YellowAnaconda','Hippopotamus_Common'].includes(id)))
   scene.background=cache.get(key)
  }
  function sample(){
