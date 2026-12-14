@@ -10,5 +10,13 @@
   "bison-european": {
     "sha256": "35b94af6ef60685ca07bb23fcef63ae59d1e8a8f4f25fe5e3b0ce2c69c6e47b9",
     "commit": "269646d02b3884ffcf3a59003ea3bb4e29c821b4"
+  },
+  "bear-eurasianbrown": {
+    "sha256": "3502a23455c46b4a463e52056ed02c72e35aa0a21059d7a344daa4a053be2ff5",
+    "commit": "1bc38644b4d71d146c6b9b0510a87c9ec1af1fff"
+  },
+  "bear-grizzly": {
+    "sha256": "f8a005d0e056f3ecc63dcc006667749af05d4a38bb233044d5403f54e848d613",
+    "commit": "1bc38644b4d71d146c6b9b0510a87c9ec1af1fff"
   }
 }

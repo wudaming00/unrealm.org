@@ -403,5 +403,32 @@
     "size": 10300788,
     "encryptedHash": "35b94af6ef60685ca07bb23fcef63ae59d1e8a8f4f25fe5e3b0ce2c69c6e47b9",
     "trackHash": "910e82df0518f3a2445652af6ee231f58ba2a3f1fbb51eff64edadf1fc722f62"
+  },
+  "Bittern_Eurasian": {
+    "key": "Bittern_Eurasian",
+    "name": "bittern-eurasian",
+    "version": 1,
+    "hash": "c048771c0f7f99ade68e6e9a03cfb3ad624c663a17b6ed8916337e28d3dba1f7",
+    "size": 2583624,
+    "encryptedHash": "3c1891f7feeb8bef052af3d772383a80407dbb2de69e53f45eb8bb5517762efb",
+    "trackHash": "5fce2c822da171934a3e4481dd46493619c387b1a6e6379e9057f20604c94a3c"
+  },
+  "Boar_Wild": {
+    "key": "Boar_Wild",
+    "name": "boar-wild",
+    "version": 1,
+    "hash": "c426f33f58206eb43152253c0607ad779d756b1243a985aa0f8191431615208e",
+    "size": 14260224,
+    "encryptedHash": "3f0f92730713c3a0f971000827dc06ec895dc2e2f35edd8ca3445e17820b66fc",
+    "trackHash": "9ba7a54d2fe43d1bc9c48d775edc4d4d57a4a0d85434de9000569018c6d3b830"
+  },
+  "Buffalo_Cape": {
+    "key": "Buffalo_Cape",
+    "name": "buffalo-cape",
+    "version": 1,
+    "hash": "ac9ccd6ace95435dbe201701f0eae1e6233e7993ae36e750d146ae268addae10",
+    "size": 4841084,
+    "encryptedHash": "6b9fc4c7739f536aed9b0a1aa5f678066a1504aa653c91533a5b595be19ba5ec",
+    "trackHash": "fe340eb8407142115864620ec13807587c73c52f4eecabfa01c5b6e748f21b32"
   }
 }

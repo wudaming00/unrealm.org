@@ -2516,5 +2516,185 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Bittern_Eurasian": [
+    {
+      "key": "marsh_watch",
+      "label": "静立观察",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "reed_walk",
+      "label": "长趾缓涉",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "rush_steps",
+      "label": "低身疾步",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "fish_strike",
+      "label": "探捕吞鱼",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "sip_lift",
+      "label": "汲水仰吞",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "bill_threat",
+      "label": "耸翼张喙威吓",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "sidestep",
+      "label": "缩颈侧避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "reed_freeze",
+      "label": "竖颈拟苇",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "booming",
+      "label": "雄鸟鼓喉低鸣",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Boar_Wild": [
+    {
+      "key": "stand_breathe",
+      "label": "静立呼吸",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "woodland_walk",
+      "label": "林间缓步",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "canter",
+      "label": "短程奔跑",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "take_acorn",
+      "label": "拾食橡实",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "drink_pool",
+      "label": "俯首饮水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "tusk_feint",
+      "label": "侧挑威吓",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "retreat_step",
+      "label": "受惊退步",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "root_soil",
+      "label": "吻盘拱土",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "wind_scent",
+      "label": "仰鼻辨味",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "shake_coat",
+      "label": "甩头抖鬃",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Buffalo_Cape": [
+    {
+      "key": "stand_watch",
+      "label": "静立呼吸",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "heavy_walk",
+      "label": "慢行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "ground_trot",
+      "label": "快跑",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "crop_grass",
+      "label": "扫草咬取",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "waterhole_drink",
+      "label": "低头吸饮",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "boss_thrust",
+      "label": "压角上挑",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "sidestep_away",
+      "label": "侧步闪避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "present_horns",
+      "label": "横摆展示角盾",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "fly_switch",
+      "label": "甩尾扇耳驱虫",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "chew_cud",
+      "label": "横嚼反刍",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

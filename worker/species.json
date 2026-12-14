@@ -962,5 +962,77 @@
       "European bison graze on the forest floor and also strip bark from trees such as oak and hornbeam.",
       "欧洲野牛在林下采食草本植物，也会啃食栎树和鹅耳枥等树木的树皮。"
     ]
+  },
+  {
+    "key": "Bittern_Eurasian",
+    "slug": "bittern-eurasian",
+    "latin": "Botaurus stellaris",
+    "zh": "大麻鳽",
+    "en": "Eurasian Bittern",
+    "group": "Bird",
+    "tip": [
+      "Follow the dark lines on the breast as the bird stretches its neck and points its bill up among the reeds.",
+      "看大麻鳽伸颈仰喙时，胸前深色纵纹如何与芦苇秆平行。"
+    ],
+    "action": [
+      "marsh watch",
+      "静立观察"
+    ],
+    "link": "https://animaldiversity.org/accounts/Botaurus_stellaris/",
+    "ref": "https://www.birdguides.com/Species-Guide/ioc/botaurus-stellaris/",
+    "seconds": 3.200000047683716,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A startled Eurasian bittern can straighten its neck and sway with the reeds, hiding the outline of its streaked breast. In the breeding season the male fills its oesophagus with air to produce a deep boom.",
+      "受惊时，大麻鳽会伸直颈部，随芦苇轻摆，让胸前纵纹融入苇丛。繁殖季节，雄鸟会让食道充满空气，发出低沉的鸣声。"
+    ]
+  },
+  {
+    "key": "Boar_Wild",
+    "slug": "boar-wild",
+    "latin": "Sus scrofa",
+    "zh": "野猪",
+    "en": "Wild boar",
+    "group": "Mammal",
+    "tip": [
+      "Watch the rim of the snout as the boar presses it down, sweeps sideways and lifts.",
+      "留意拱土时吻盘边缘怎样下压、侧扫再上挑。"
+    ],
+    "action": [
+      "stand breathe",
+      "静立呼吸"
+    ],
+    "link": "https://www.skansen.se/en/see-and-do/the-zoo/animals-at-skansen/wild-boar/",
+    "ref": "https://www.skansen.se/en/see-and-do/the-zoo/animals-at-skansen/wild-boar/",
+    "seconds": 4,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A wild boar’s upright ears rise above a wedge-shaped head. It turns over soil with its snout to uncover roots and insect larvae.",
+      "野猪的头侧看呈楔形，两耳直立。它用长吻拱开泥土，寻找植物根和昆虫幼虫。"
+    ]
+  },
+  {
+    "key": "Buffalo_Cape",
+    "slug": "buffalo-cape",
+    "latin": "Syncerus caffer",
+    "zh": "非洲水牛",
+    "en": "African buffalo",
+    "group": "Mammal",
+    "tip": [
+      "Follow the horns from the broad shield above the eyes down past the ears and back up to the tips.",
+      "从眼睛上方宽厚的角盾看起，沿着双角向外下方移到耳侧，再看角尖怎样向上回弯。"
+    ],
+    "action": [
+      "stand watch",
+      "静立呼吸"
+    ],
+    "link": "https://animaldiversity.org/accounts/Syncerus_caffer/",
+    "ref": "https://commons.wikimedia.org/wiki/File:Cape_Buffalo_(Syncerus_caffer)_bull_..._(52744866710).jpg",
+    "seconds": 4,
+    "photoOnly": true,
+    "naturalHistory": [
+      "As a male Cape buffalo matures, the bases of his horns thicken and meet across the forehead. When sparring, two bulls can lock horns and twist their heads from side to side.",
+      "随着雄性开普水牛长大，两侧角基逐渐加厚，在额头上连成一面角盾。公牛较量时，能用双角扣住对方的角，再向两侧扭头。"
+    ]
   }
 ]

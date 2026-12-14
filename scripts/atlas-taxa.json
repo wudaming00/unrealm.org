@@ -125,6 +125,24 @@
     "rank": "species",
     "species": "Bos bonasus"
   },
+  "Bittern_Eurasian": {
+    "id": "MMYM",
+    "name": "Botaurus stellaris",
+    "rank": "species",
+    "species": "Botaurus stellaris"
+  },
+  "Boar_Wild": {
+    "id": "53HGR",
+    "name": "Sus scrofa",
+    "rank": "species",
+    "species": "Sus scrofa"
+  },
+  "Buffalo_Cape": {
+    "id": "7B7J7",
+    "name": "Syncerus caffer",
+    "rank": "species",
+    "species": "Syncerus caffer"
+  },
   "Butterfly_Monarch": {
     "id": "6CB8P",
     "name": "Danaus plexippus",

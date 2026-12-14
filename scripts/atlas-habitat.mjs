@@ -2,7 +2,7 @@
 // Deterministic, offline, no photo downloads or changes to the signed model.
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {prepareForaging} from './atlas-foraging.mjs'
+import {prepareForaging,baitfish} from './atlas-foraging.mjs'
 const V=T.Vector3, tau=Math.PI*2, clamp=T.MathUtils.clamp
 const ease=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u)}
 function seed(n){return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
@@ -23,14 +23,14 @@ export function habitat(id,group){
  if(/Shark|Tuna|Sunfish|Jelly|Whale|Dolphin|Marlin|Manta/.test(id))return 'sea'
  if(group==='Fish'||/Anemone|Manatee|Ray$|Moray|Hawksbill|SeaTurtle|Octopus|Coral|Seadragon|Seahorse/.test(id))return 'reef'
  if(/Penguin|Puffin|SeaLion|Seal_|Walrus/.test(id))return 'coast'
- if(/Frog|Toad|Flamingo|Crocodile|Alligator|Hippo|Heron|Otter|Beaver|Stork|Duck|Capybara/.test(id))return 'marsh'
+ if(/Frog|Toad|Flamingo|Crocodile|Alligator|Hippo|Bittern|Heron|Otter|Beaver|Stork|Duck|Capybara/.test(id))return 'marsh'
  if(/Butterfly|Binturong|MalaysianLeaf|Mantis|TreeFrog/.test(id))return 'canopy'
  if(['Insect','Arthropod','Arachnid'].includes(group)||/Centipede|Spider/.test(id))return 'litter'
- if(/Elephant|Giraffe|Lion_|Antelope|Ostrich|Zebra|Cheetah|Hyena|Rhino|Wildebeest|Komodo|Scarab|Gazelle|Meerkat|Camel/.test(id))return 'plains'
+ if(/Elephant|Giraffe|Lion_|Antelope|Ostrich|Zebra|Cheetah|Hyena|Buffalo_Cape|Rhino|Wildebeest|Komodo|Scarab|Gazelle|Meerkat|Camel/.test(id))return 'plains'
  return 'woods'
 }
 const submerged=mode=>mode==='sea'||mode==='reef'
-function panorama(mode,aspect,woodedBank=false){
+function panorama(mode,aspect,woodedBank=false,reedMarsh=false){
  const rng=seed(22473),W=1280,H=800,w=W,h=H,sea=submerged(mode),forest=woodedBank||['woods','litter','canopy'].includes(mode)
  const [zen,sky,far,near,tree,dark,glint]=biomes[mode]
  const img=surface(W,H),g=img.getContext('2d'),radius=clamp(1.6/aspect,.58,2)
@@ -124,7 +124,7 @@ function panorama(mode,aspect,woodedBank=false){
     canopy(x,65,180,dark,.77,.72)
    }
    for(let i=0;i<83;i++)canopy(rng()*w,302+rng()*77,rng()*83+12,tree,.5,.71)
-  }else if(mode!=='coast'){
+  }else if(mode!=='coast'&&!reedMarsh){
    for(let i=0;i<80;i++)canopy(rng()*w,middle-40+rng()*25,8+22*rng(),tree,.32,.54)
    for(let i=0;i<11;i++)acacia(rng()*w,307+12*rng(),.14+rng()*.35,.46)
    acacia(w*.14,344,1.07,.93);acacia(w*.86,320,.58,.67)
@@ -141,6 +141,25 @@ function panorama(mode,aspect,woodedBank=false){
    if(mode!=='coast'&&mode!=='marsh')line(x,y,x+s*(rng()-.33)*11,y-s*(3+9*rng()),.4+1.7*s,i%3?glint:dark,.32)
   }
   if(mode==='marsh')for(let i=0;i<820;i++)oval(w*rng(),370+h*.44*rng(),rng()*44,rng()*2,'#d2ebd7',.21)
+  if(reedMarsh){
+   gradient(266,602,[[0,'#b0b46f00'],[.25,'#99aa70'],[.37,'#789481'],[.55,'#89b2ac'],[1,'#72b2b500']])
+   for(let i=0;i<450;i++){
+    const x=w*rng(),y=317+36*rng(),h=21+130*rng(),tilt=38*(rng()-.44)
+    line(x,y,x+tilt,y-h,1.2+rng()*3,i%3?'#958e46':'#4b6747',.52)
+    if(i%3===0)oval(x+tilt,y-h,4,12,'#926a3b',.55,tilt/h)
+   }
+   for(let i=0;i<190;i++){
+    const x=w*rng(),y=366+169*rng()
+    oval(x,y,.7+rng()*51,.6+2.6*rng(),i%3?'#cddab7':'#57856f',.42)
+   }
+   for(const s of [-1,1])for(let i=0;i<64;i++){
+    const a=2*rng()-1,x=w*.5+s*(499+130*rng()),y=407+228*rng()
+    const sx=69*a,sy=125+332*rng(),ink=i%3?'#676c33':'#817f36'
+    line(x,y,x+sx,y-sy,2+5*rng(),ink,.72)
+    oval(x+sx,y-sy,7,24,'#835a29',.79,sx/sy)
+    poly([[x,y],[x+sx*.58,y-sy*.48],[x+107*a,y-sy*.71]],ink,.65)
+   }
+  }
   if(woodedBank){
    // A still backwater, with the reflections broken into horizontal strokes.
    gradient(307,518,[[0,'#4d7758'],[.044,'#aac38d'],[.052,'#416d62'],[.54,'#b9d4bc'],[1,'#638e8900']])
@@ -232,12 +251,8 @@ function sprig(parent,height,style='sprig'){
  if(!blade)put(parent,new T.CylinderGeometry(height*.013,height*.034,height,8),mat(0x685931),0,height/2)
 }
 function fish(parent){
- ell(parent,0xa7c9c5,0,0,0,.079,.021,.014)
- ell(parent,0x34606c,0,.009,0,.074,.015,.012)
- for(const s of [-1,1]){
-  const fin=ell(parent,0xb1a66d,.083,.013*s,0,.01,.026,.004);fin.rotation.z=-s*.67
-  ell(parent,0x14343e,-.05,.004,.0128*s,.004,.004,.002)
- }
+ const swimmer=baitfish(parent)
+ parent.userData.swim=swimmer.userData.swim
 }
 function pond(){
  const g=new T.Group(),n=76,rng=seed(29493)
@@ -374,12 +389,12 @@ export function makeFood(kind){
 export function diet(id,mode){
  if(id==='Aardvark')return 'termites'
  if(id==='Antelope_Nyala'||id==='Antelope_Springbok')return 'shrub'
- if(['Babirusa_NorthSulawesi','Binturong','Bear_Sun','Bear_Grizzly'].includes(id))return 'fruit'
+ if(['Babirusa_NorthSulawesi','Boar_Wild','Binturong','Bear_Sun','Bear_Grizzly'].includes(id))return 'fruit'
  if(id==='Bannerfish_Schooling'||id==='Batfish_Longfin')return 'plankton'
  if(/Butterfly|Hummingbird/.test(id))return 'flower'
  if(/Anemone|Sunfish|Jelly|Flamingo|Ray$/.test(id))return 'plankton'
  if(/Beaver|Manatee|Giraffe|Gorilla|MalaysianLeaf|Hawksbill/.test(id))return 'branch'
- if(/Penguin|Crocodile|Bear|Otter|Seal_|Puffin|Heron/.test(id)||submerged(mode))return 'fish'
+ if(/Penguin|Crocodile|Bear|Otter|Seal_|Puffin|Bittern|Heron/.test(id)||submerged(mode))return 'fish'
  if(/Wolf|Lion_|Tiger|Lynx|Leopard|Cheetah|Hyena|Komodo|Viper|Jaguar/.test(id))return 'bites'
  if(/Spider|Centipede|Tarantula|Frog|Toad|Chameleon/.test(id))return 'insect'
  if(/SacredScarab/.test(id))return 'detritus'
@@ -527,6 +542,9 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  let enabled=false,atSea=aquatic,activeMode=mode,slot='',dist=1,start=.32,level=0,initial=true,ratio=1
  const elephant=/Elephant/.test(id),high=/Gorilla|Giraffe/.test(id)
  const drinkRig={
+  Bittern_Eurasian:['bill_tip',.030],
+  Boar_Wild:['lip_contact',.032],
+  Buffalo_Cape:['lip_contact',.034],
   Beaver_Eurasian:['lip_contact',.050],
   Binturong:['WaterContact',.016],
   Bison_European:['muzzle_contact',.010]
@@ -555,7 +573,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   if(w&&h)ratio=w/h
   if(!enabled){scene.background=null;return}
   const key=activeMode+(ratio>1.27?'wide':'narrow')
-  if(!cache.has(key))cache.set(key,panorama(activeMode,ratio,id==='Beaver_Eurasian'))
+  if(!cache.has(key))cache.set(key,panorama(activeMode,ratio,id==='Beaver_Eurasian',id==='Bittern_Eurasian'))
   scene.background=cache.get(key)
  }
  function sample(){
@@ -722,7 +740,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
    ball.position.set(.194,y+.25,.005)
    ball.rotation.z=(root.position.x/dist-flowX)*4
   }
-  const drinking=slot==='water'&&!atSea
+  const drinking=slot==='water'&&!atSea&&!encounter
   const feeding=slot==='food'&&!encounter
   pool.visible=(drinking||marsh&&feeding)&&visibility>.03;food.visible=feeding;leaf.visible=feeding&&elephant
   clumps.visible=feeding&&kind==='grass'
@@ -756,7 +774,8 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
    })
    if(drinking)return
   }
-  const vanish=1-ease(.7,.92,t)
+  food.userData.swim?.(t*tau*10,1-.84*ease(start,start+.14,t))
+  const vanish=1-.48*ease(.7,.92,t)
   const pickup=ease(start-.06,start+.08,t)
   const base=pin.clone()
   let scale=1
@@ -776,17 +795,23 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
    if(id==='Bannerfish_Schooling')food.position.y-=.0012/dist
    food.rotation.y=chase?Math.atan2(-heading.z,heading.x):t*1.8
    if(chase)food.rotation.z=.34*Math.sin(t*tau*6)
-   food.scale.setScalar(Math.max(.0001,1-ease(start-.055,start+.045,t)))
+    const gulp=ease(start,start+.137,t)
+    food.position.addScaledVector(heading,-.058*gulp)
+    food.visible=gulp<1
+    food.scale.setScalar(1-.4*gulp)
    return
   }
   if(groundedMeal&&kind==='fruit'){
    // Keep the fruit on the forest floor until the lip reaches it.
    const radius=clamp((pin.y-y)*.58,.009,.041)
    const bite=ease(start-.025,start+.043,t)
-   const size=radius*(1-ease(start,start+.047,t))
+   const gulp=ease(start+.044,start+.221,t)
+   const size=radius*(1-.37*gulp)
    food.position.copy(base).setY(y+radius).addScaledVector(heading,-radius*.35)
    food.position.lerp(touch,bite)
    food.position.y-=.039*size/.049
+   food.position.addScaledVector(heading,-gulp*(radius+.026))
+   food.visible=gulp<1
    food.scale.setScalar(Math.max(.0001,size/.049))
    return
   }
@@ -823,19 +848,36 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
    food.position.copy(base).lerp(touch,pickup)
    food.rotation.z=pickup*(heading.x<0?1.25:-1.25);scale=(1.38-.24*pickup)*vanish
   }else if(id==='Penguin_African'){
-   food.position.copy(touch);food.position.z+=.017+.105*(1-ease(0,.22,t))
-   food.position.y-=.10*(1-ease(0,.23,t))
-   food.rotation.set(0,.12,.16*Math.sin(16*t));scale=1.18*(1-ease(.31,.52,t))
+   // Fallback for older exports that predate the jaw markers.
+   const grip=ease(.04,.22,t),gulp=ease(.42,.69,t)
+   food.position.copy(touch).addScaledVector(heading,.11*(1-grip)-.084*gulp)
+   food.position.y-=.10*(1-grip)
+   food.rotation.set(0,.12,.16*Math.sin(16*t));scale=.44
+   food.visible=gulp<1
   }else if(marsh){
    food.position.copy(base);food.position.y=y+.024;scale=.87
   }else if(id==='Manatee_WestIndian'){
    food.position.copy(pin);food.position.y-=.099
    food.rotation.z=.3*Math.sin(t*tau);scale=1.1-.34*pickup
+  }else if(kind==='fish'&&(atSea||clip==='breach')){
+   // Pose against the sampled lip before traversing the mouth. Tail follows
+   // the head past the lip; no uniform scale-to-zero at a fixed clock time.
+   const snap=ease(Math.max(.01,start-.235),start,t)
+   const gulp=ease(start,start+.19,t)
+   const size=.56
+   food.position.copy(touch).addScaledVector(heading,.163*(1-snap)-.072*gulp)
+   food.position.y+=.016*Math.sin(27*t)*(1-snap)
+   food.rotation.y=Math.atan2(-heading.z,heading.x)+.32*Math.sin(28*t)*(1-snap)
+   food.rotation.z=.22*Math.sin(24*t)*(1-snap)
+   food.visible=gulp<1
+   scale=size
   }else if(atSea||kind==='insect'||clip==='breach'){
-   food.position.copy(touch).addScaledVector(heading,.028+.185*(1-ease(.02,.42,t)))
-   food.position.y+=Math.sin(t*12)*.017
+   const snap=ease(Math.max(.02,start-.26),start,t),gulp=ease(start,start+.21,t)
+   food.position.copy(touch).addScaledVector(heading,.18*(1-snap)-.053*gulp)
+   food.position.y+=Math.sin(t*12)*.017*(1-snap)
    food.rotation.y=Math.atan2(-heading.z,heading.x)+Math.sin(t*26)*.19
-   scale=1-ease(.32,.54,t)
+   scale=.78-.33*gulp
+   food.visible=gulp<1
   }else if(tree){
    food.position.copy(touch);food.position.x-=.003;food.position.y-=.02
    food.rotation.z=1.04;scale=(.74-.3*pickup)*vanish

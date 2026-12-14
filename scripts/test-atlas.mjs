@@ -75,7 +75,7 @@ if(taxa.Bison_European){
 const {habitat,diet,makeFood}=await import('./atlas-habitat.mjs')
 const {prepareForaging}=await import('./atlas-foraging.mjs')
 const viewer=readFileSync('public/specimens/viewer.js','utf8')
-for(const clip of ['willow_gnaw','fig_bite','crop_grass','alarm_slap','tail_hold']){
+for(const clip of ['willow_gnaw','fig_bite','crop_grass','alarm_slap','tail_hold','fish_strike','take_acorn','fly_switch','engulf','tear_and_chew']){
  assert.ok(viewer.includes(clip),'Missing built interaction '+clip+' — rebuild with node build.mjs')
 }
 const {AnimationClip,AnimationMixer,Box3,LoopOnce,Object3D}=await import('three')
@@ -109,13 +109,14 @@ for(const [key,mode,meal] of [
  ['Bear_Sun','woods','fruit'],
  ['Beaver_Eurasian','marsh','branch'],
  ['Binturong','canopy','fruit'],
- ['Bison_European','woods','grass']
+ ['Bison_European','woods','grass'],
+ ['Bittern_Eurasian','marsh','fish'], ['Boar_Wild','woods','fruit'], ['Buffalo_Cape','plains','grass']
 ]){
  assert.equal(habitat(key,mode==='reef'?'Fish':'Mammal'),mode,key+' habitat')
  assert.equal(diet(key,mode),meal,key+' diet')
  const prop=makeFood(meal),bounds=new Box3().setFromObject(prop,true)
  assert.ok(!bounds.isEmpty(),key+' missing food')
- if(meal==='plankton')assert.ok(bounds.max.y>0&&bounds.min.y<0,key+' drifting plankton')
+ if(meal==='plankton'||meal==='fish')assert.ok(bounds.max.y>0&&bounds.min.y<0,key+' swimming prey')
  else if(meal==='fruit')assert.ok(bounds.min.y<0&&bounds.max.y>.08,key+' fruit centre and leaf')
  else assert.ok(bounds.max.y>.04&&Math.abs(bounds.min.y)<.01,key+' grounded food')
  if(meal==='termites')assert.ok(prop.userData.workers.children.length>0)
@@ -131,13 +132,24 @@ for(const [id,clips] of [
  ['Bear_Grizzly',['berry_pick','root_dig','coat_shake']],
  ['Beaver_Eurasian',['willow_gnaw','burst_swim','dive_escape','alarm_slap','mud_gather']],
  ['Binturong',['fig_bite','tail_hold','test_branch']],
- ['Bison_European',['crop_grass','paw_earth']]
+ ['Bison_European',['crop_grass','paw_earth']],
+ ['Bittern_Eurasian',['marsh_watch','reed_freeze','booming','fish_strike','sip_lift']],
+ ['Boar_Wild',['take_acorn','root_soil']], ['Buffalo_Cape',['crop_grass','fly_switch']],
+ ['Tuna_PacificBluefin',['engulf']], ['Lion_African',['tear_and_chew']], ['Penguin_African',['catch_fish']],
+ ['Shark_GreatHammerhead',['gulp_and_swallow']]
 ]){
  const root=new Object3D()
  for(const name of ['muzzle','tongue_tip','foreclaw_L','foreclaw_R','hump','claw_frontL','neck',
-  'incisor_tip','lip_contact','tail_end','left_hand','FigContact','GripAxis','PalmFL','muzzle_contact','hoof_foreL']){
+  'incisor_tip','lip_contact','tail_end','left_hand','FigContact','GripAxis','PalmFL','muzzle_contact','hoof_foreL','bill_tip','snout_contact','tail_tip','lower_tip','mandible','Thorax','Mandible','jaw','lip','tongue','Jaw','skull']){
   const joint=new Object3D()
   joint.name=name;joint.position.set(-.54,.39,.01);root.add(joint)
+  if(name==='bill_tip'||name==='lower_tip')joint.position.set(-.47,.024,0)
+  if(name==='mandible')joint.position.set(-.33,.057,0)
+  if(id==='Shark_GreatHammerhead'&&(name==='skull'||name==='mandible')){
+   joint.rotation.z=Math.PI/2
+   if(name==='skull')joint.position.set(-.932,0,0)
+   else joint.position.set(-1.068,-.108,0)
+  }
  }
  const pose=t=>{root.position.set(.31,t??-.15,.2);root.updateMatrixWorld(true)}
  pose(null)
@@ -154,9 +166,26 @@ for(const [id,clips] of [
    return xyz
   }
   const touch=frame(.41)
+  if(clip==='engulf'||clip==='fish_strike'||clip==='catch_fish'||clip==='gulp_and_swallow'){
+   const prey=item.getObjectByName('silver-bait')
+   assert.ok(prey,clip+' missing prey')
+   const ref=prey.scale.clone()
+   const until=clip==='gulp_and_swallow'?.29:clip==='engulf'?.40:.63
+   let last=null
+   for(let k=0;k<=100;k++){
+    const t=k/100
+    item.userData.follow(t,2)
+    if(t<=until)assert.ok(prey.visible,clip+' prey lost before ingestion')
+    assert.ok(ref.equals(prey.scale),clip+' whole prey shrinking on approach')
+    if(last)assert.ok(last.distanceTo(prey.position)<.12,clip+' jumped')
+    last=prey.position.clone()
+   }
+   assert.ok(!prey.visible,clip+' missed swallow')
+   frame(.41)
+  }
   if(clip!=='coat_shake'){
    frame(.9)
-   if(clip==='alarm_slap'||clip==='paw_earth'){
+   if(clip==='alarm_slap'||clip==='paw_earth'||clip==='root_soil'){
     const spray=item.children.find(o=>o.isInstancedMesh)
     frame(clip==='alarm_slap'?.46:.40)
     assert.ok(spray.count>0)

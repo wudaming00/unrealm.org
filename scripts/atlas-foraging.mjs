@@ -16,9 +16,10 @@ function sculpt(parent,build){
   const b=g.index?g.toNonIndexed():g
   if(b!==g)g.dispose()
   b.deleteAttribute('uv')
-  const c=new T.Color(color),rgb=new Float32Array(b.attributes.position.count*3)
+  const c=new T.Color(color??0xffffff),rgb=new Float32Array(b.attributes.position.count*3)
   for(let i=0;i<rgb.length;i+=3)c.toArray(rgb,i)
-  b.setAttribute('color',new T.BufferAttribute(rgb,3));bits.push(b)
+  if(!b.hasAttribute('color'))b.setAttribute('color',new T.BufferAttribute(rgb,3))
+  bits.push(b)
  }
  function oval(c,p,w,h,d,angle=0,detail=1){
   piece(rounded(detail).scale(w,h,d),c,p,[0,0,angle])
@@ -33,7 +34,17 @@ function sculpt(parent,build){
  mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh)
  return mesh
 }
-function mysids(group,point){
+// Leave the food at its contact size until the animal closes its jaws.
+// Reconstruct from time on every call so a paused seek is reversible.
+function mouthful(item,jaw,t,start,end,depth=.7){
+ const chew=ease(start,end,t)
+ const draw=.52*ease(0,.48,chew)+.48*ease(.52,1,chew)
+ item.position.lerp(jaw,depth*draw)
+ item.scale.set(1-.18*chew,1-.39*chew-.09*Math.sin(chew*Math.PI*3),1-.1*chew)
+ item.visible=t<end
+}
+
+function mysids(group,point,floor,sample,name,node,landmark){
  const shoal=[0,1,2].map(()=>sculpt(group,(oval,stem)=>{
   oval(0xffbe80,at(0,0,0),.004,.00155,.0014,.13)
   for(const side of [-1,1]){
@@ -51,8 +62,8 @@ function mysids(group,point){
    o.position.y+=.009*Math.cos(a)+.011*(i-1)
    o.position.z+=.012*(1-i)
    o.position.lerp(live,f);o.rotation.z=.41*Math.sin(a)
-   o.visible=t<bite+.032
-   o.scale.setScalar(Math.max(.001,1-ease(bite-.018,bite+.032,t)))
+   mouthful(o,landmark('jaw',new V()),t,bite,bite+.093,.91)
+
   })
  }
 }
@@ -82,7 +93,7 @@ function seaweed(group,point){
   tuft.scale.y=1-.24*nip
  }
 }
-function blueberries(group,point,floor){
+function blueberries(group,point,floor,sample,name,node,landmark){
  const h=Math.max(.08,point.y-floor)
  const bush=sculpt(group,(oval,stem,piece)=>{
   for(let i=0;i<9;i++){
@@ -109,8 +120,8 @@ function blueberries(group,point,floor){
  return (t,live)=>{
   const pluck=ease(.337,.419,t)
   fruit.position.copy(point).lerp(live,pluck)
-  fruit.visible=t<.478
-  fruit.scale.setScalar(Math.max(.001,1-ease(.401,.478,t)))
+  mouthful(fruit,landmark('jaw',new V()),t,.419,.568)
+
   // Rock the tips around the planted base, leaving the bush in place.
   const angle=.049*Math.sin(21*(t-.32))*ease(.28,.37,t)*(1-ease(.47,.69,t))
   bush.rotation.z=angle
@@ -118,7 +129,7 @@ function blueberries(group,point,floor){
   bush.position.y=point.y+h*(Math.cos(angle)-1)+.107*Math.sin(angle)
  }
 }
-function mango(group,point,floor){
+function mango(group,point,floor,sample,name,node,landmark){
  const fruit=sculpt(group,oval=>{
   oval(0xdd8424,new V(),.028,.016,.020,.14,2)
   oval(0xffca45,at(-.002,.007,0),.026,.013,.019,.15,2)
@@ -132,8 +143,8 @@ function mango(group,point,floor){
  return (t,live)=>{
   fruit.position.copy(rest).lerp(live,ease(.312,.398,t))
   fruit.rotation.z=.43*ease(.31,.425,t)
-  fruit.visible=t<.485
-  fruit.scale.setScalar(Math.max(.001,1-ease(.399,.485,t)))
+  mouthful(fruit,landmark('mandible',new V()),t,.398,.595)
+
  }
 }
 
@@ -231,7 +242,7 @@ function timber(group,height,radius,rotten){
   }
  })
 }
-function honey(group,point,floor){
+function honey(group,point,floor,sample,name,node,landmark){
  const radius=.106,h=point.y-floor
  const stump=timber(group,h+.172,radius,false)
  const hole=sculpt(group,(oval,stem,piece)=>{
@@ -254,8 +265,8 @@ function honey(group,point,floor){
   drop.position.copy(point)
   const touch=1-ease(.004,.042,point.distanceTo(live))
   drop.position.lerp(live,touch*.9)
-  drop.visible=t<.65
-  drop.scale.setScalar(Math.max(.001,1-ease(.47,.65,t)))
+  drop.position.lerp(live,ease(.46,.52,t))
+  mouthful(drop,landmark('mandible',new V()),t,.52,.74,.78)
  }
 }
 
@@ -315,7 +326,7 @@ function willow(group,point,floor){
  }
 }
 
-function figs(group,point,floor){
+function figs(group,point,floor,sample,name,node,landmark){
  const h=Math.max(.024,point.y-floor)
  // A fruiting fig twig arches out of the undergrowth towards the muzzle.
  const tip=at(-.036,-.008,0),fork=at(-.127,-.42*h,-.04)
@@ -349,8 +360,8 @@ function figs(group,point,floor){
  return (t,live)=>{
   const bite=ease(.31,.39,t)
   fig.position.copy(point).add(at(-.014,0,0)).lerp(live,bite)
-  fig.scale.setScalar(Math.max(.001,1-ease(.42,.52,t)))
-  fig.visible=t<.52
+  mouthful(fig,landmark('Jaw',new V()),t,.406,.593)
+
   const angle=.042*Math.sin((t-.36)*37)*ease(.27,.36,t)*(1-ease(.36,.68,t))
   bough.rotation.z=angle
   bough.position.x=point.x-h*Math.sin(angle)+.235*(Math.cos(angle)-1)
@@ -358,10 +369,12 @@ function figs(group,point,floor){
  }
 }
 
-function meadow(group,point,floor,sample){
- const second=sample('muzzle_contact',67/108)
- const h=.15
+function meadow(group,point,floor,sample,name,node){
+ const savanna=node==='lip_contact'
+ const second=sample(node,savanna ? .574 : 67/108)
+ const h=savanna ? .12 : .15
  // Each bite shortens one swath. The surrounding stems remain rooted.
+ const palette=savanna?[0xa29237,0x72762a,0xd3b45a,0xc2aa3d,0x688136]:[0x7d9f37,0x617d2c,0xb3c85c,0x9fba4a,0x506524]
  function tuft(centre,anchor){
   const mesh=sculpt(group,(oval,stem,piece)=>{
    for(let i=0;i<(centre?105:152);i++){
@@ -378,7 +391,7 @@ function meadow(group,point,floor,sample){
     ],3))
     g.setIndex([0,1,2,2,1,3,2,3,4])
     g.computeVertexNormals()
-    piece(g,[0x7d9f37,0x617d2c,0xb3c85c,0x9fba4a,0x506524][i%5],new V())
+    piece(g,palette[i%5],new V())
     if(!centre&&i%13===0){
      stem(0x829b44,base,end,.003,.001)
      oval(i%2?0xffdb6b:0xf6ecc9,end,.016,.01,.013,0,0)
@@ -394,7 +407,7 @@ function meadow(group,point,floor,sample){
  return (t,live)=>{
   bites.forEach(({p,crop},i)=>{
    const pinch=1-ease(.06,.18,live.distanceTo(p))
-   const pull=i===0?.37:.64
+   const pull=i===0?.37:(savanna?.59:.64)
    crop.rotation.z=-.17*pinch
    crop.scale.y=1-.19*pinch-.44*ease(pull,pull+.1,t)
   })
@@ -546,9 +559,422 @@ function backwater(group,point,floor,sample,action){
  }
 }
 
+// Fusiform baitfish. The shared geometry is drawn with a forked tail, a
+// dark back, a silver lateral band, translucent-looking fin rays and gills.
+// Local -X is the nose. One independently deformed draw per animal.
+export function baitfish(parent){
+ const o=sculpt(parent,(oval,stem,piece)=>{
+  const skin=new T.BufferGeometry(),xyz=[],faces=[]
+  const bands=20
+  const stations=[
+   [-.080,.001,.001,-.002],[-.074,.008,.006,0],[-.059,.015,.011,.001],
+   [-.039,.019,.013,.001],[-.016,.020,.014,.002],[.013,.016,.011,.002],
+   [.035,.011,.007,0],[.053,.005,.004,0],[.064,.004,.003,.001]
+  ]
+  for(let i=0;i<stations.length;i++){
+   const [x,h,w,y]=stations[i]
+   for(let j=0;j<bands;j++){
+    const a=j*tau/bands
+    xyz.push(x,y+h*Math.cos(a),w*Math.sin(a))
+    if(i){
+     const n=i*bands+j,b=i*bands+(j+1)%bands
+     faces.push(n-bands,b-bands,n,b-bands,b,n)
+    }
+   }
+  }
+  skin.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+  skin.setIndex(faces);skin.computeVertexNormals()
+  const pts=skin.attributes.position
+  // Colour the cross sections before batching the gill cover and fins.
+  const tint=[]
+  for(let i=0;i<pts.count;i++){
+   const j=i%bands,v=Math.cos(j*tau/bands)
+   const c=new T.Color(v>.65?0x204454:v>.31?0x427e88:v>.1?0x92bfc2:v>-.12?0xf6fff5:v>-.5?0xaac6ca:0xe1dfc4)
+   tint.push(c.r,c.g,c.b)
+  }
+  skin.setAttribute('color',new T.Float32BufferAttribute(tint,3))
+  piece(skin,null,new V())
+  function fin(origin,edge,side=0){
+   const pos=[],indices=[]
+   for(let i=0;i<edge.length;i++){
+    const [x,y]=edge[i]
+    pos.push(x,y,side)
+    if(i)indices.push(edge.length,i-1,i)
+   }
+   pos.push(...origin)
+   const g=new T.BufferGeometry()
+   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(indices)
+   g.computeVertexNormals()
+   piece(g,0x839473,new V())
+  }
+  for(const s of [-1,1]){
+   fin([.054,.001,0],[[.061,.004*s],[.09,.026*s],[.085,.012*s],[.072,0],[.059,0]])
+   for(let j=1;j<=4;j++)stem(0xb2ac72,at(.058,.001*s,0),at(.075+j*.003,.005*s*j,0),.00058,.00017)
+   const z=s*.0102
+   oval(0x263c42,at(-.061,.003,z),.0057,.0058,.002)
+   oval(0xefcd70,at(-.061,.003,z*1.12),.0047,.0047,.0016)
+   oval(0x0f1821,at(-.062,.003,z*1.24),.0032,.0032,.001)
+   oval(0xffffff,at(-.063,.004,z*1.32),.00085,.0009,.0007)
+   stem(0x405255,at(-.08,-.002,0),at(-.066,-.003,.009*s),.00065,.00035)
+   for(let j=0;j<8;j++){
+    const g=k=>at(-.041+.004*Math.sin(k*Math.PI/8),-.011+.003*k,s*(.0104+.003*Math.sin(k*Math.PI/8)))
+    stem(0x607d76,g(j),g(j+1),.00057,.00057)
+   }
+   fin([-.042,.001,.013*s],[[-.032,.001],[-.009,-.006],[-.032,-.006]],.019*s)
+  }
+  fin([-.019,.011,0],[[-.018,.021],[-.008,.035],[.003,.024],[.017,.015],[.018,.01]])
+  fin([.015,-.01,0],[[.017,-.012],[.027,-.021],[.045,-.006]])
+ })
+ o.material.side=T.DoubleSide
+ o.material.roughness=.32;o.material.metalness=.23
+ const p=o.geometry.attributes.position,rest=p.array.slice()
+ p.setUsage(T.DynamicDrawUsage);o.frustumCulled=false
+ o.userData.swim=(phase,strength=1)=>{
+  for(let i=0;i<p.count;i++){
+   const x=rest[3*i],z=rest[3*i+2],u=(x+.08)/.17
+   const bend=.022*strength*u*u*Math.sin(phase-u*4.4)
+   p.setXYZ(i,x-bend*bend*10,rest[3*i+1],z+bend)
+  }
+  p.needsUpdate=true
+ }
+ return o
+}
+
+// Snout and jaw measurements in bone-local metres on the published GLB.
+// Advance the whole prey across the lip plane. The mouth occludes its head
+// first and its tail last. The prey stays full size throughout the catch.
+function bluefinShoal(group,point,floor,sample,name,node,landmark){
+ const prey=baitfish(group)
+ const school=[baitfish(group),baitfish(group)]
+ const axis=at(1,0,0),path=new V(),target=new V(),jaw=new V(),up=new V()
+ const upper=at(-.652,0,.006),lower=at(-.170,0,.016)
+ function mouth(){
+  const a=landmark('Thorax',upper),b=landmark('Mandible',lower)
+  jaw.lerpVectors(a,b,.5)
+  target.copy(landmark('Thorax',at(-.415,0,-.043)))
+  path.subVectors(target,jaw).normalize()
+  return jaw
+ }
+ sample('Thorax',.332)
+ const strike=mouth().clone()
+ const initial=path.clone()
+ prey.name='silver-bait'
+ return t=>{
+  mouth()
+  const capture=ease(.17,.305,t)
+  const d=T.MathUtils.clamp((t-.332)*2.22,-.75,.192)
+  const dir=up.lerpVectors(initial,path,capture).normalize()
+  prey.position.copy(strike).lerp(jaw,capture).addScaledVector(dir,d)
+  prey.position.y+=.026*Math.sin(28*t)*(1-capture)
+  prey.position.z+=.034*Math.sin(24*t)*(1-capture)
+  prey.quaternion.setFromUnitVectors(axis,dir)
+  prey.rotateY(.21*Math.sin(48*t)*(1-capture))
+  prey.userData.swim(t*tau*11,1-.95*ease(.283,.39,t))
+  prey.visible=d<.192
+  // A pair break out of the strike corridor in opposite directions.
+  school.forEach((o,i)=>{
+   const s=i?1:-1,f=ease(.125,.69,t)
+   o.position.copy(strike).addScaledVector(initial,.04-.67*t-1.8*f)
+   o.position.y+=s*(.076+.488*f)+.015*Math.sin(t*40+i)
+   o.position.z+=s*(.083+.39*f)
+   o.rotation.set(.08*s,.4*s,-s*(.05+.52*Math.sin(Math.PI*f)))
+   o.scale.setScalar(i?.73:.87)
+   o.userData.swim(t*tau*(10+i)+i*4)
+  })
+ }
+}
+
+// A hammerhead's mouth opens below and behind the leading edge of the
+// cephalofoil. Approach from below, between the tooth rows, away from eyes.
+function ventralCatch(group,point,floor,sample,name,node,landmark){
+ const prey=baitfish(group),axis=at(-1,0,0)
+ prey.name='silver-bait';prey.scale.setScalar(1.33)
+ return t=>{
+  const top=landmark('skull',at(0,.44,-.093))
+  const lower=landmark('mandible',at(.001,.253,-.005))
+  const lips=top.lerp(lower,.5)
+  const axisIn=landmark('skull',at(0,.036,-.125)).sub(lips).normalize()
+  const angle=ease(.115,.238,t)
+  const dir=at(.74,.67,0).normalize().lerp(axisIn,angle).normalize()
+  const distance=T.MathUtils.clamp((t-.22)*3.14,-.725,.30)
+  prey.position.copy(lips).addScaledVector(dir,distance)
+  prey.position.y-=.085*(1-angle)
+  prey.position.z+=.048*Math.sin(39*t)*(1-angle)
+  prey.quaternion.setFromUnitVectors(axis,dir)
+  prey.userData.swim(t*tau*15,1-.9*ease(.18,.28,t))
+  prey.visible=distance<.30
+ }
+}
+
+// On the penguin the beak points along the local Y axes of the skull
+// and lower jaw. The toss and two gulps are distinct phases in the clip.
+function billCatch(group,point,floor,sample,name,node,landmark){
+ const fish=baitfish(group),axis=at(-1,0,0)
+ fish.name='silver-bait'
+ fish.scale.setScalar(.5)
+ const lips=()=>landmark('skull',at(0,.17209,.03254)).lerp(landmark('mandible',at(0,.10916,.00156)),.5)
+ const initial=lips()
+ return t=>{
+  const p=lips(),hinge=landmark('mandible',new V())
+  const forward=hinge.sub(p).normalize()
+  const grip=ease(.09,.219,t)
+  const throwBack=ease(.28,.494,t)
+  const swallow=.069*ease(.409,.532,t)+.078*ease(.57,.686,t)
+  fish.position.copy(initial)
+  fish.position.z+=.128*(1-grip)
+  fish.position.y-=.108*(1-grip)
+  fish.position.x+=.047*(1-grip)*Math.sin(17*t)
+  fish.position.lerp(p,grip).addScaledVector(forward,swallow)
+  fish.rotation.set(0,.53+.17*Math.sin(t*26),.12*Math.sin(t*43))
+  fish.quaternion.slerp(new T.Quaternion().setFromUnitVectors(axis,forward),throwBack)
+  fish.userData.swim(t*tau*15,1-.94*throwBack)
+  fish.visible=swallow<.146
+ }
+}
+
+// A small open channel between two clumps of reeds. Keep the stems behind
+// the bill and leave the toes visible when the bird assumes its reed pose.
+function reedBed(group,point,floor,sample,name,node,landmark){
+ const high=name==='reed_freeze'
+ const waterY=.03
+ const plants=sculpt(group,(oval,stem,piece)=>{
+  for(let i=0;i<18;i++){
+   const a=2.4*i,r=.043+.073*Math.abs(Math.sin(5*a))
+   const side=i<11?1:-1
+   const base=at((side===1?.226:-.32)+r*Math.cos(a),0,-.13+.067*Math.sin(a))
+   const h=(side===1?.35:.23)*(.55+.85*Math.cos(a*3)**2)*(high?1.46:1)
+   const tip=base.clone().add(at(.055*Math.sin(a*4),h,.041*Math.cos(a)))
+   stem(i%3?0x858243:0x807339,base,tip,.0034,.0016)
+   for(let j=0;j<3;j++){
+    const leaf=base.clone().lerp(tip,.17+.203*j)
+    const angle=(i%2?1:-1)*(.18+.27*j)
+    leaf.y+=.039;leaf.x-=.043*Math.sin(angle)
+    piece(rounded(0).scale(.008,.062,.002),[0x9da04a,0x899742,0x657b3f][(j+i)%3],leaf,[.09*j,a*.13,angle])
+   }
+   if(i%3===0){
+    for(let k=0;k<11;k++){
+     const p=tip.clone().add(at(-.024*Math.sin(k*.13),.006*k,0))
+     oval(k%2?0xc79453:0xb48853,p,.011-.0008*k,.022,.006,.5*Math.sin(k),0)
+    }
+   }
+  }
+ })
+ plants.position.y=floor
+ const stalks=t=>{plants.rotation.z=.016*Math.sin(t*tau)}
+ if(name!=='fish_strike'&&name!=='sip_lift')return stalks
+ // The planted water surface is independent of the camera centre. The bill
+ // crosses this plane on the catch frame and again during drinking.
+ const pool=new T.Mesh(new T.CircleGeometry(1,48),new T.MeshBasicMaterial({
+  color:0x5d9b9b,side:T.DoubleSide,transparent:true,opacity:.47,depthWrite:false
+ }))
+ pool.rotation.x=-Math.PI/2
+ pool.position.set(point.x*.68,waterY,point.z)
+ pool.scale.set(.32,.188,1)
+ group.add(pool)
+ const rings=Array.from({length:3},()=>{
+  const o=new T.Mesh(new T.RingGeometry(.954,1,48),new T.MeshBasicMaterial({
+   color:0xe3fbdd,side:T.DoubleSide,transparent:true,depthWrite:false
+  }))
+  o.position.copy(point).setY(waterY+.001)
+  o.rotation.x=-Math.PI/2
+  o.renderOrder=2;group.add(o);return o
+ })
+ const catchFish=name==='fish_strike'
+ const fish=catchFish&&baitfish(group)
+ if(fish){fish.name='silver-bait';fish.scale.setScalar(.43)}
+ const hit=catchFish?45/117:45/112
+ return (t,live)=>{
+  stalks(t)
+  rings.forEach((ring,i)=>{
+   const f=(t-hit+.036-.04*i)/.32
+   ring.scale.setScalar(.013+.121*T.MathUtils.clamp(f,0,1))
+   ring.visible=f>0&&f<1
+   if(!ring.visible)return
+   ring.material.opacity=.76*Math.sin(Math.PI*f)
+
+  })
+  if(!fish)return
+  const hold=ease(hit-.009,hit+.008,t),swallow=ease(64/117,78/117,t)
+  const hinge=landmark('mandible',new V()),beak=landmark('lower_tip',new V()).lerp(live,.5)
+  const inward=hinge.clone().sub(beak).normalize()
+  fish.position.copy(point).setY(waterY-.005)
+  fish.position.x-=.29*(t-hit)
+  fish.position.z+=.014*Math.sin(21*(t-hit))
+  fish.position.lerp(beak,hold).addScaledVector(inward,.172*swallow)
+  fish.rotation.set(0,.31*(1-hold)*Math.sin(50*t),.32*hold*Math.sin(66*t)*(1-swallow))
+  fish.quaternion.slerp(new T.Quaternion().setFromUnitVectors(at(-1,0,0),inward),ease(.48,.57,t))
+  fish.userData.swim(t*tau*17,1-.95*swallow)
+  fish.visible=swallow<1
+ }
+}
+
+// A fallen oak branch leaves dry foliage, nuts and bare soil on the ground.
+// Each clump stays in world space until the snout reaches its position.
+function oakLitter(group,point,floor,sample,name){
+ const forage=name==='take_acorn'
+ const litter=sculpt(group,(oval,stem,piece)=>{
+  for(let i=0;i<22;i++){
+   const a=i*2.4
+   const q=at(Math.cos(a)*(.141+.068*Math.sin(a*5)),.006,.182*Math.sin(a))
+   const c=[0xac5b24,0x966039,0x80532a,0x967838,0xbb8f40][i%5]
+   for(let j=-2;j<=2;j++){
+    const pos=q.clone().add(at(Math.cos(a)*.015*j,.001*j,Math.sin(a)*.015*j))
+    piece(rounded(0).scale(.012,.002,.024-.004*Math.abs(j)),c,pos,[.16,-a,.08])
+   }
+   stem(0x72512e,q.clone().add(at(-.064*Math.cos(a),-.002,-.064*Math.sin(a))),q,.002,.001)
+  }
+  for(let i=0;i<11;i++){
+   const a=i*2.4
+   oval([0x57392a,0x62422a,0x714d2e][i%3],at(.117*Math.cos(a),-.007,.088*Math.sin(a)),.072,.022,.051,.09*Math.sin(a),0)
+  }
+  oval(0x543522,new V(),.17,.009,.115)
+ })
+ litter.position.set(point.x,floor,point.z)
+ if(forage){
+  function nut(){
+   return sculpt(group,(oval,stem)=>{
+    oval(0xbe6c2f,at(.005,0,0),.017,.0105,.0105,0,2)
+    oval(0x8c4e24,at(-.008,0,0),.009,.012,.012)
+    for(let j=0;j<18;j++){
+     const a=j*2.4
+     oval(j%2?0x7b502a:0x996633,at(-.006-(j%3)*.003,.0107*Math.cos(a),.0107*Math.sin(a)),.0025,.0023,.0021,0,0)
+    }
+    stem(0x65371c,at(-.014,0,0),at(-.021,.005,0),.002,.001)
+   })
+  }
+  for(let j=1;j<7;j++){
+   const n=nut(),a=j*2.4
+   n.position.set(point.x-.068+.061*Math.cos(a),floor+.024,point.z+.091*Math.sin(a))
+   n.rotation.y=a
+  }
+  const food=nut()
+  const seed=point.clone().setY(floor+.017)
+  return (t,live)=>{
+   const take=ease(.245,.31,t)
+   food.visible=t<.51
+   food.position.copy(seed).lerp(live,take)
+   food.rotation.z=.64*take
+   const chew=ease(.32,.48,t)
+   food.position.x+=.028*chew
+   food.position.y+=.033*chew
+   food.scale.set(1-.36*chew,1-.52*chew,1-.15*chew)
+  }
+ }
+ // Disturbed earth moves away from the nose in short successive bursts.
+ const clods=new T.InstancedMesh(rounded(0),new T.MeshStandardMaterial({color:0x755037,roughness:1}),66)
+ clods.frustumCulled=false
+ clods.castShadow=true;clods.receiveShadow=true;group.add(clods)
+ const transform=new T.Matrix4()
+ const strokes=[.25,.45,.65].map(t=>({t,p:sample('snout_contact',t)}))
+ return t=>{
+  for(let i=0;i<66;i++){
+   const stroke=strokes[i%3],a=i*2.4
+   const f=ease(0,.146,t-stroke.t-.00044*i)
+   const size=.012+.018*Math.sin(a*4)**2
+   const scatter=.055+.11*Math.sin(a)**2
+   const y=floor+.37*size+4*f*(1-f)*(.055+.075*Math.sin(3*a)**2)
+   transform.makeScale(size,size*.81,size*.97).setPosition(
+    stroke.p.x-.071*Math.cos(a)-scatter*f,y,stroke.p.z+.061*Math.sin(a)+f*.087*Math.sin(a*6))
+   clods.setMatrixAt(i,transform)
+  }
+  clods.instanceMatrix.needsUpdate=true
+ }
+}
+
+// Tear off one portion while the heavier piece remains planted. The bite
+// follows the measured gap between lip and tongue, then recedes into the jaw.
+function tearMeal(group,point,floor,sample,name,node,landmark){
+ const lip=sample('lip',.291),hinge=sample('jaw',.291)
+ const site=lip.clone().lerp(point,.5).addScaledVector(lip.clone().sub(hinge),.42)
+ const top=T.MathUtils.clamp(site.y-floor-.025,.07,.22)
+ const base=sculpt(group,(oval,stem,piece)=>{
+  const colors=[0x90372b,0x793226,0xae5841,0xb8674a,0x723427]
+  for(let i=0;i<26;i++){
+   const a=i*2.4,h=(i+.5)/26,r=.11*(1-.54*h)
+   const p=at(r*Math.cos(a),.026+h*top*.73,.65*r*Math.sin(a))
+   oval(colors[i%5],p,.094-.025*h,.042,.063,.42*Math.sin(3*a))
+   if(i%4===1)oval(0xd99d76,p.clone().add(at(-.014,.012,.034)),.073,.009,.021,-.24)
+  }
+  oval(0x773528,at(0,top*.57,0),.117,top*.49,.077,-.08)
+  stem(0xb8855a,at(-.195,.028,-.018),at(-.107,.061,-.015),.02,.024)
+  for(const s of [-1,1])oval(0xd1ac7c,at(-.199,.029,-.015+.019*s),.033,.024,.022)
+ })
+ base.position.set(site.x,floor,site.z)
+ const strip=sculpt(group,(oval,stem)=>{
+  for(let i=0;i<11;i++){
+   const a=2.4*i
+   stem(i%4===0?0xd3926a:i%2?0xa54430:0x722819,
+    at(.018*Math.cos(a),0,.022*Math.sin(a)),at(-.028+.014*Math.cos(a),-.11,.015*Math.sin(a)),.012,.006)
+  }
+ })
+ const held=new V(),rear=new V(),front=new V()
+ return t=>{
+  const close=ease(.235,.302,t),pull=ease(.38,.46,t)
+  const chew=.48*ease(.51,.61,t)+.32*ease(.66,.74,t)+.20*ease(.79,.86,t)
+  const jaw=landmark('jaw',new V()),upper=landmark('lip',new V()),lower=landmark('tongue',new V())
+  front.copy(upper).sub(jaw).multiplyScalar(.42)
+  held.lerpVectors(upper,lower,.5).add(front)
+  held.lerp(jaw,chew)
+  strip.position.copy(site).lerp(held,close)
+  rear.copy(site).setY(floor+top*.67).sub(strip.position)
+  rear.lerp(at(-.021,-.091,.006),pull).lerp(front.multiplyScalar(1.04),chew)
+  const stretch=T.MathUtils.clamp(rear.length()/.11,.18,1.84)
+  strip.quaternion.setFromUnitVectors(at(0,-1,0),rear.normalize())
+  strip.scale.set(1/Math.sqrt(stretch+.3),stretch,1-.19*chew)
+  strip.visible=chew<1
+  base.scale.y=1-.13*ease(.29,.47,t)
+ }
+}
+
+// Flies circle the hindquarters and scatter just as the tail passes.
+// Sample the sweep first so a scrub lands on the same frame as playback.
+function flies(group,point,floor,sample){
+ const flies=[]
+ for(let i=0;i<6;i++){
+  const bug=sculpt(group,oval=>{
+   oval(0x2d2724,new V(),.013,.009,.008,.12)
+   for(const side of [-1,1])oval(0xd3d9c7,at(.006,.007,.009*side),.011,.003,.006,.45)
+  })
+  const phase=[.26,.49,.71][i%3]+.024*Math.sin(i)
+  const perch=sample('tail_tip',phase)
+  const side=Math.sign(perch.z)||1
+  perch.x+=.044
+  perch.z+=.083*side
+  flies.push({bug,phase,perch,side})
+ }
+ return t=>flies.forEach(({bug,phase,perch,side},i)=>{
+  const a=t*tau*4+2.4*i,dt=(t-phase+1.025)%1
+  const scatter=ease(0,.095,dt)*(1-ease(.24,.75,dt))
+  bug.position.copy(perch)
+  bug.position.x+=.056*Math.sin(a)+(.215+.1*Math.cos(i))*scatter
+  bug.position.y+=.061*Math.cos(a*2)+(.20+.13*Math.sin(i))*scatter
+  bug.position.z+=.055*Math.sin(a*3)+side*.234*scatter
+  bug.rotation.set(.5*Math.sin(5*a),a,.31*Math.sin(a))
+ })
+}
+
 // Each point is sampled once in rig space, before the viewport's animated
 // recentering. No specimen file or motion track is changed by this pass.
 const interactions={
+ Shark_GreatHammerhead:{gulp_and_swallow:['mandible',.22,ventralCatch]},
+ Penguin_African:{catch_fish:['mandible',.219,billCatch]},
+ Lion_African:{tear_and_chew:['tongue',.291,tearMeal]},
+ Tuna_PacificBluefin:{engulf:['Mandible',.332,bluefinShoal]},
+ Bittern_Eurasian:{
+  marsh_watch:['bill_tip',.46,reedBed],
+  reed_freeze:['bill_tip',.54,reedBed],
+  booming:['bill_tip',.52,reedBed],
+  fish_strike:['bill_tip',45/117,reedBed],
+  sip_lift:['bill_tip',45/112,reedBed]
+ },
+ Boar_Wild:{
+  take_acorn:['lip_contact',.27,oakLitter],
+  root_soil:['snout_contact',.25,oakLitter]
+ },
+ Buffalo_Cape:{
+  crop_grass:['lip_contact',.362,meadow],
+  fly_switch:['tail_tip',.26,flies]
+ },
  Beaver_Eurasian:{
   willow_gnaw:['incisor_tip',.42,willow],
   burst_swim:['lip_contact',.46,backwater],
@@ -592,7 +1018,8 @@ export function prepareForaging(id,name,root,pose,level){
  }
  const group=new T.Group(),live=new V()
  try{
-  const animate=build(group,sample(node,phase),level,sample,name)
+  const landmark=(key,offset)=>root.getObjectByName(key).localToWorld(offset.clone()).sub(root.position)
+  const animate=build(group,sample(node,phase),level,sample,name,node,landmark)
   group.userData.follow=(t,width)=>{
    group.scale.setScalar(1/width)
    group.position.copy(root.position).multiplyScalar(1/width)
