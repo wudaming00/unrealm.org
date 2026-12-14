@@ -1322,5 +1322,29 @@
       "Young threespot damselfish often shelter near large sea anemones, and their white forehead spot fades as they grow.",
       "三斑宅泥鱼的幼鱼常在大型海葵附近藏身，长大后额头的白斑会逐渐消失。"
     ]
+  },
+  {
+    "key": "Constrictor_YellowAnaconda",
+    "slug": "constrictor-yellowanaconda",
+    "latin": "Eunectes notaeus",
+    "zh": "黄水蚺",
+    "en": "Yellow Anaconda",
+    "group": "Reptile",
+    "tip": [
+      "Follow one dark saddle as the body bends, then watch how the narrow tail traces the turn.",
+      "选定一块深色背斑，看它经过弯道，再看细尾如何跟着转弯。"
+    ],
+    "action": [
+      "bank rest",
+      "岸边伏息"
+    ],
+    "link": "https://animaldiversity.org/accounts/Eunectes_notaeus/",
+    "ref": "https://commons.wikimedia.org/wiki/File:Eunectes_notaeus_PqueAraraAzul_Corumb%C3%A1_MS_OAVM.jpg",
+    "seconds": 4.199999809265137,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Yellow anacondas lie in wait among wetland plants. Dark blotches on yellow-green scales help hide them in the vegetation.",
+      "黄水蚺会在湿地草丛间伏击猎物。黄绿色鳞片上的深色斑块让它在草木间很难被发现。"
+    ]
   }
 ]

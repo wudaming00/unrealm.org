@@ -3470,5 +3470,67 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Constrictor_YellowAnaconda": [
+    {
+      "key": "bank_rest",
+      "label": "岸边伏息",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "ground_slither",
+      "label": "贴地蜿行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "burst_swim",
+      "label": "摆尾疾游",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "swallow_fish",
+      "label": "衔鱼吞咽",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "sip_water",
+      "label": "浸唇饮水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "defensive_strike",
+      "label": "探身反击",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "side_recoil",
+      "label": "侧闪缩颈",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "surface_ambush",
+      "label": "潜伏探鼻",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "coil_press",
+      "label": "前躯围缠",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "tongue_survey",
+      "label": "转头吐信",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

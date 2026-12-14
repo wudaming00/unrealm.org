@@ -221,6 +221,12 @@
     "rank": "species",
     "species": "Boa constrictor"
   },
+  "Constrictor_YellowAnaconda": {
+    "id": "6GYDP",
+    "name": "Eunectes notaeus",
+    "rank": "species",
+    "species": "Eunectes notaeus"
+  },
   "Crocodile_Saltwater": {
     "id": "ZKNP",
     "name": "Crocodylus porosus",

@@ -21,6 +21,7 @@ const biomes={
  sea:['#7ed4df','#3086aa','#175a7d','#092a45','#15415c','#0b323e','#6bacb5']
 }
 export function habitat(id,group){
+ if(id==='Constrictor_YellowAnaconda')return 'marsh'
  if(id==='Cichlid_Blunthead')return 'lake'
  if(id==='Constrictor_Boa')return 'litter'
  if(id==='Carp_Koi')return 'pond'
@@ -451,6 +452,7 @@ export function makeFood(kind){
  return g
 }
 export function diet(id,mode){
+ if(id==='Constrictor_YellowAnaconda')return 'fish'
  if(id==='Damselfish_Threespot')return 'plankton'
  if(id==='Cichlid_Blunthead')return 'algae'
  if(id==='Constrictor_Boa')return 'bites'
@@ -611,6 +613,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  let enabled=false,atSea=aquatic,activeMode=mode,slot='',dist=1,start=.32,level=0,initial=true,ratio=1
  const elephant=/Elephant/.test(id),high=/Gorilla|Giraffe/.test(id)
  const drinkRig={
+  Constrictor_YellowAnaconda:['WaterLip',.030],
   Constrictor_Boa:['lower_lip',0.0155],
   Chimpanzee_Western:['mouth_contact',0.014],
   Cheetah:['TongueTip',.003],
@@ -624,7 +627,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  }[id]
  const drinkJoint=drinkRig?.[0]
  const lip=(drinkJoint&&root.getObjectByName(drinkJoint))||root.getObjectByName('muzzle')
- const freshwater=id==='Beaver_Eurasian'&&new Set(['burst_swim','dive_escape','alarm_slap'])
+ const freshwater=id==='Constrictor_YellowAnaconda'?new Set(['burst_swim','surface_ambush','swallow_fish']):id==='Beaver_Eurasian'&&new Set(['burst_swim','dive_escape','alarm_slap'])
  const groundedMeal=!aquatic&&(!!lip||kind==='termites'||kind==='shrub'||id==='Antelope_Sable')
  const floatingMeal=aquatic&&lip&&kind==='plankton'
  if(groundedMeal&&kind==='fruit')food.traverse(o=>{if(o.isMesh)o.castShadow=true})
@@ -646,7 +649,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
   if(w&&h)ratio=w/h
   if(!enabled){scene.background=null;return}
   const key=activeMode+(ratio>1.27?'wide':'narrow')
-  if(!cache.has(key))cache.set(key,panorama(activeMode,ratio,id==='Beaver_Eurasian',id==='Bittern_Eurasian'))
+  if(!cache.has(key))cache.set(key,panorama(activeMode,ratio,id==='Beaver_Eurasian',id==='Bittern_Eurasian'||id==='Constrictor_YellowAnaconda'))
   scene.background=cache.get(key)
  }
  function sample(){

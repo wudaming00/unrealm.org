@@ -501,8 +501,10 @@ function earth(group,point,floor){
 // The surface follows the viewer horizontally, but its height and every
 // ripple source stay in the rig's world. Immersed limbs remain visible.
 function backwater(group,point,floor,sample,action){
+ return shallowWater(group,point,floor,sample,action,.300)
+}
+function shallowWater(group,point,floor,sample,action,y){
  const slap=action==='alarm_slap'
- const y=.300
  const impact=.39
  const centre=slap?sample('tail_end',impact):point
  const ripple=new T.Vector2()
@@ -1617,7 +1619,63 @@ function hostAnemone(group,p,floor,sample,name,node,landmark){
  }
 }
 
+// For this wetland snake the water level changes with the selected behaviour.
+// Use a lip landmark for the wake so it moves with the head in the swimming clip.
+function floodplain(group,p,floor,sample,name,node,landmark){
+ const level=name==='surface_ambush'?.170:name==='burst_swim'?.178:.121
+ const drive=shallowWater(group,p,floor,sample,name,level)
+ const sheet=group.children[0]
+ sheet.name='wetland-surface'
+ sheet.scale.set(1.57,1.22,1)
+ return (t,mouth)=>{
+  drive(t,mouth)
+  const u=sheet.material.uniforms
+  u.origin.value.x/=sheet.scale.x
+  if(name==='surface_ambush')u.age.value=t-.299
+  if(name==='swallow_fish')u.age.value=t-.295
+ }
+}
+
+function fishTransfer(group,p,floor,sample,name,node,landmark){
+ const ripple=floodplain(group,p,floor,sample,name,node,landmark)
+ const fish=baitfish(group)
+ fish.name='wetland-minnow'
+ const pos=fish.geometry.attributes.position,raw=pos.array.slice()
+ // Longitudinal coordinate in metres from the fish's nose, with a live tail beat.
+ const span=.138,axis=at(1,0,0)
+ const arrive=sample('FoodGrip',.34).sub(p).normalize()
+ const heading=arrive.clone().setY(.018).normalize()
+ const rot=new T.Quaternion(),offset=new V()
+ const drift=at(0,0,0)
+ return(t,edge)=>{
+  ripple(t,edge)
+  const grip=landmark('FoodGrip',new V()),throat=landmark('ThroatPass',new V())
+  const meet=ease(.245,.34,t),flex=1-ease(.32,.54,t)
+  const dir=heading.clone().lerp(grip.clone().sub(edge).normalize(),meet).normalize()
+  const turn=throat.clone().sub(grip).normalize()
+  const step=.027*ease(.34,.36,t)+.030*ease(.38,.442,t)+.034*ease(.46,.535,t)
+     +.031*ease(.55,.63,t)+.017*ease(.655,.74,t)+.043*ease(.74,.79,t)
+  rot.setFromUnitVectors(axis,dir)
+  drift.copy(p).addScaledVector(heading,-.1*(1-ease(0,.36,t)))
+  drift.y+=.004*Math.sin(t*19)
+  fish.position.copy(drift).lerp(edge,meet)
+  for(let i=0;i<pos.count;i++){
+   const j=i*3,s=(raw[j]+.08)/.17,x=step-s*span
+   const fold=1-.46*ease(.004,.057,x)
+   const tail=.018*s*s*flex*Math.sin(t*tau*8-s*4.2)
+   const inside=Math.max(0,x-.026)
+   offset.set(x-inside,.78*raw[j+1]*fold,-raw[j+2]*.9*fold+tail).applyQuaternion(rot)
+   if(inside>0)offset.addScaledVector(turn,inside)
+   pos.setXYZ(i,offset.x,offset.y,offset.z)
+  }
+  pos.needsUpdate=true
+  fish.geometry.computeVertexNormals()
+  fish.visible=t<.762
+ }
+}
+
 const interactions={
+ Constrictor_YellowAnaconda:{swallow_fish:['MouthExit',.34,fishTransfer],surface_ambush:['MouthExit',.50,floodplain],burst_swim:['MouthExit',.50,floodplain]},
  Damselfish_Threespot:{plankton_snap:['mouth_contact',0.483,planktonDrift],gill_pump:['mouth_contact',.38,reefVentilation],anemone_dive:['mouth_contact',.97,hostAnemone],rise_above_host:['mouth_contact',.02,hostAnemone]},
  Constrictor_Boa:{jaw_walk:['lower_lip',0.226,jawTransfer]},
  Cichlid_Blunthead:{algal_crop:['mouth_contact',0.46,cropAlgae],gill_pump:['mouth_contact',.4,lakeFlow]},
