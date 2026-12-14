@@ -26,5 +26,9 @@
   "tarantula-mexicanredknee": {
     "sha256": "42251b0f20bee04c9703d3cba39e12592aed6a8c028f8c8ddfd393c1153f3225",
     "commit": "ea1989433fb86963b39b3d28c4b9ed59f76deee6"
+  },
+  "wolf-grey": {
+    "sha256": "40f6ae13fc51bc1507ec28b8a720b9b6112670fd53433834d2b78e5530a203fe",
+    "commit": "37d8603d995d2d9578c725b5e1dd6622fa233dd5"
   }
 }

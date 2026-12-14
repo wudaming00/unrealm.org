@@ -466,5 +466,14 @@
     "size": 7539964,
     "encryptedHash": "45c90b1c783f8f1ab8db078eef4ca04f28a84adc19a957ceb7c83443d6c7e196",
     "trackHash": "ea3d154aa52d18e5a53f546df3b35d3837706cf9df4ac2fc43822f1fe3ede96b"
+  },
+  "Camel_Bactrian": {
+    "key": "Camel_Bactrian",
+    "name": "camel-bactrian",
+    "version": 1,
+    "hash": "71585a0c34b581cd175a7901186fe93691690dea11e2128d354b7240b819b186",
+    "size": 13904012,
+    "encryptedHash": "f4e1a4661e61ef7324bb8044584e5643ab2974f79d601ccc573bf7491c281cb0",
+    "trackHash": "894e73c2d17812438e98846efab13e0391281e62757d8b1f821e8b36abfa88c3"
   }
 }

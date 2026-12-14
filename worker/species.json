@@ -1130,5 +1130,29 @@
       "Male Old World swallowtails gather on hilltops by day and chase rivals away. During courtship a male flies beneath a female, rises in front of her and drops back to repeat the pass.",
       "白天，雄性金凤蝶会聚到山顶，追逐闯入的雄蝶。求偶时，雄蝶从雌蝶下方飞过，升到她前方，再落到后面重复这条路线。"
     ]
+  },
+  {
+    "key": "Camel_Bactrian",
+    "slug": "camel-bactrian",
+    "latin": "Camelus bactrianus",
+    "zh": "双峰骆驼",
+    "en": "Domestic Bactrian camel",
+    "group": "Mammal",
+    "tip": [
+      "Watch the foreleg and hind leg on one side swing forward together as the two humps roll gently from side to side.",
+      "留意快步时同侧前后腿一起前摆，双峰随躯干轻轻左右摇晃。"
+    ],
+    "action": [
+      "stand watch",
+      "驻足张望"
+    ],
+    "link": "https://www.londonzoo.org/whats-here/animals/domestic-bactrian-camel",
+    "ref": "https://www.londonzoo.org/whats-here/animals/domestic-bactrian-camel",
+    "seconds": 3.7333333492279053,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A domestic Bactrian camel stores fat in both humps when food is plentiful. In spring it sheds the thick coat that kept it warm through winter.",
+      "食物充足时，家养双峰骆驼会在两座驼峰中储存脂肪。入春后，它会脱去冬天用来保暖的厚毛。"
+    ]
   }
 ]

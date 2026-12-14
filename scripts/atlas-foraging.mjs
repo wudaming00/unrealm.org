@@ -1100,7 +1100,93 @@ function fallenFruit(group,p,floor){
   bead.scale.set(1,level,1)
  }
 }
+// Bactrian camel. The shrub remains rooted. The upper shoot bends with
+// the lips, parts at the bite, then feeds lengthwise between them.
+function camelBrowse(group,point,floor,sample,action,node){
+ const soil=at(point.x-.47,floor,point.z+.09)
+ const hinge=point.clone().add(at(-.38,-.165,.021))
+ const twig=point.clone().lerp(hinge,.31)
+ const upper=twig.clone().sub(hinge)
+ const forward=upper.clone().normalize()
+ function spray(g,a,b,amount,phase){
+  const x=at(0,0,1)
+  const along=b.clone().sub(a).normalize()
+  const y=new V().crossVectors(along,x).normalize()
+  x.crossVectors(y,along).normalize()
+  for(let k=0;k<amount;k++){
+   const fa=(k+.4)/amount,u=a.clone().lerp(b,fa)
+   const angle=k*2.4+phase
+   const out=x.clone().multiplyScalar(Math.sin(angle)).addScaledVector(y,Math.cos(angle))
+   const length=.053+.024*Math.cos(8*angle)**2
+   const leafTip=u.clone().addScaledVector(out,length*.69).addScaledVector(along,length*.6)
+   const mid=u.clone().lerp(leafTip,.44).add(at(0,.008,0))
+   const green=[0x718043,0x97a556,0x869546,0xb1ad62][(k+phase)%4]
+   g(green,u,mid,.0019,.009)
+   g(green,mid,leafTip,.009,.0007)
+  }
+ }
+ sculpt(group,(oval,stem)=>{
+  const base=soil.clone().lerp(hinge,.43).add(at(-.04,0,-.08))
+  stem(0x624a31,soil,base,.052,.028)
+  stem(0x766041,base,hinge,.03,.012)
+  for(let i=0;i<11;i++){
+   const a=i*2.4
+   const from=i<3?soil.clone().lerp(base,.44):base.clone().lerp(hinge,(i-3)*.114)
+   const branch=from.clone().add(at(.215*Math.cos(a)-.065,.17+.09*Math.sin(i*17)**2,.29*Math.sin(a)))
+   stem(0x755739,from,branch,.013,.005)
+   for(let j=0;j<3;j++){
+    const end=branch.clone().add(at(.125*Math.cos(a+j),.11+.045*Math.sin(i+9*j),.095*Math.sin(a-j)))
+    const start=from.clone().lerp(branch,.54+.215*j)
+    stem(0x8e7649,start,end,.005,.0015)
+    spray(stem,start,end,7,2*i+j)
+   }
+  }
+  for(let i=0;i<20;i++){
+   const s=.018+.021*Math.sin(i*3.6)**2
+   oval(i%2?0xa99060:0x92724b,soil.clone().add(at(.36*Math.sin(i*7),.001,.275*Math.cos(i*17))),s*1.2,s*.39,s)
+  }
+ })
+ const shoot=sculpt(group,(oval,stem)=>{
+  const end=twig.clone().sub(hinge)
+  stem(0x977749,at(0,0,0),end,.012,.004)
+  spray(stem,at(0,0,0),end,10,3)
+ })
+ shoot.position.copy(hinge)
+ const leaves=sculpt(group,(oval,stem)=>{
+  const start=twig.clone().sub(point)
+  stem(0x99a151,start,at(0,0,0),.004,.002)
+  spray(stem,start,at(0,0,0),8,1)
+ })
+ leaves.name='camel-browse-tip'
+ shoot.name='browsed-sprig'
+ const release=.450
+ const breakPoint=sample(node,release)
+ const tip=twig.clone().sub(point)
+ const guide=new T.Quaternion()
+ const z=at(0,0,1)
+ function pull(t,q){
+  const offset=q.clone().sub(point)
+  guide.setFromAxisAngle(z,-.08*ease(.408,.45,t))
+  return tip.clone().applyQuaternion(guide).add(point).addScaledVector(offset,ease(.345,.408,t))
+ }
+ const breakTip=pull(release,breakPoint)
+ return (t,live)=>{
+  const end=t<=release?pull(t,live):breakTip.clone().lerp(twig,ease(release,.56,t))
+  const length=end.sub(hinge).length()
+  shoot.scale.setScalar(length/upper.length())
+  shoot.quaternion.setFromUnitVectors(forward,end.normalize())
+  const grip=ease(.345,.408,t)
+  // Ingest in three pulls, then tuck the last leaflet under the upper lip.
+  const feed=.35*ease(.487,.55,t)+.38*ease(.58,.654,t)+.27*ease(.687,.794,t)
+  const rot=-.08*ease(.408,.45,t)-.25*ease(.45,.59,t)+.045*Math.sin(t*87)*ease(.45,.56,t)
+  leaves.position.copy(point).lerp(live,grip).addScaledVector(at(1,.13,0),.192*feed)
+  leaves.rotation.z=rot
+  leaves.scale.set(1,1-.52*feed,1-.51*feed)
+  leaves.visible=t<.824
+ }
+}
 const interactions={
+ Camel_Bactrian:{browse_shrub:['mouth_contact',.407,camelBrowse]},
  Butterfly_MenelausBlueMorpho:{fruit_sip:['proboscis_tip',.55,fallenFruit],puddle:['proboscis_tip',.55,butterflyGarden(.11966,true)]},
  Butterfly_OldWorldSwallowtail:{nectar:['proboscis_tip',.55,butterflyGarden(1.968,false)],puddle:['proboscis_tip',.55,butterflyGarden(1.968,false)]},
  Butterfly_CloudlessSulphur:{nectar:['proboscis_tip',.59,sulphurGarden],drink:['proboscis_tip',.54,sulphurGarden]},

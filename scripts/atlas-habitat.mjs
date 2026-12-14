@@ -8,6 +8,7 @@ const ease=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u)}
 function seed(n){return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
 function surface(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
 const biomes={
+ steppe:['#548fac','#f2dcc5','#c9ab7f','#b89164','#705e50','#65503b','#e3cb98'],
  plains:['#689cb0','#fbe9c3','#d3b170','#b98545','#7c6030','#655025','#eed991'],
  woods:['#5c9189','#e4ebbd','#97a571','#6e744c','#375445','#364935','#c5c67c'],
  marsh:['#87b6bd','#f8e6bb','#9bb8a4','#669795','#486655','#3b5946','#ecd690'],
@@ -18,6 +19,7 @@ const biomes={
  sea:['#7ed4df','#3086aa','#175a7d','#092a45','#15415c','#0b323e','#6bacb5']
 }
 export function habitat(id,group){
+ if(id==='Camel_Bactrian')return 'steppe'
  if(id==='Butterfly_OldWorldSwallowtail')return 'plains'
  if(id==='Butterfly_CloudlessSulphur')return 'plains'
  if(id==='Butterfly_EuropeanPeacock')return 'canopy'
@@ -127,6 +129,16 @@ function panorama(mode,aspect,woodedBank=false,reedMarsh=false){
     canopy(x,65,180,dark,.77,.72)
    }
    for(let i=0;i<83;i++)canopy(rng()*w,302+rng()*77,rng()*83+12,tree,.5,.71)
+  }else if(mode==='steppe'){
+   ridge(184,83,'#898697',.39)
+   ridge(214,63,'#847366',.77)
+   ridge(256,44,'#bd977a',.9)
+   ridge(293,20,'#d5b688',.99)
+   for(let i=0;i<96;i++){
+    const x=rng()*w,y=300+54*rng(),r=4+rng()**3*14
+    oval(x+8,y+2,r*1.7,2,dark,.25)
+    canopy(x,y-r*.18,r,'#746940',.58,.46)
+   }
   }else if(mode!=='coast'&&!reedMarsh){
    for(let i=0;i<80;i++)canopy(rng()*w,middle-40+rng()*25,8+22*rng(),tree,.32,.54)
    for(let i=0;i<11;i++)acacia(rng()*w,307+12*rng(),.14+rng()*.35,.46)
@@ -545,6 +557,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  let enabled=false,atSea=aquatic,activeMode=mode,slot='',dist=1,start=.32,level=0,initial=true,ratio=1
  const elephant=/Elephant/.test(id),high=/Gorilla|Giraffe/.test(id)
  const drinkRig={
+  Camel_Bactrian:['mouth_contact',.034],
   Bittern_Eurasian:['bill_tip',.030],
   Boar_Wild:['lip_contact',.032],
   Buffalo_Cape:['lip_contact',.034],

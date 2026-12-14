@@ -2992,5 +2992,61 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Camel_Bactrian": [
+    {
+      "key": "stand_watch",
+      "label": "驻足张望",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "rolling_walk",
+      "label": "同侧错步慢行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "swift_pace",
+      "label": "同侧双拍快步",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "browse_shrub",
+      "label": "分唇采叶与吞咽",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "drink",
+      "label": "俯颈吸饮",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "neck_push",
+      "label": "压颈前顶威吓",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "sidestep",
+      "label": "收颈侧步避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "chew_cud",
+      "label": "回送食团与反刍",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "sand_guard",
+      "label": "避沙闭鼻护眼",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

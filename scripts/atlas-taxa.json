@@ -173,6 +173,12 @@
     "rank": "species",
     "species": "Papilio machaon"
   },
+  "Camel_Bactrian": {
+    "id": "Q9XC",
+    "name": "Camelus bactrianus",
+    "rank": "species",
+    "species": "Camelus bactrianus"
+  },
   "Centipede_AmazonianGiant": {
     "id": "6XXFR",
     "name": "Scolopendra gigantea",
