@@ -1370,5 +1370,29 @@
       "Mature male dolphinfish have a steep bony forehead, with a single long dorsal fin running from the head almost to the tail.",
       "成年雄性鲯鳅的前额隆起一道陡峭的骨脊，单条背鳍从头顶一直延伸到尾柄附近。"
     ]
+  },
+  {
+    "key": "Fusilier_BlueAndGold",
+    "slug": "fusilier-blueandgold",
+    "latin": "Caesio teres",
+    "zh": "黄蓝背梅鲷",
+    "en": "Yellow and Blueback Fusilier",
+    "group": "Fish",
+    "tip": [
+      "Look for the black spot at the top of each pectoral fin base, just behind the gill cover.",
+      "看鳃盖后方，每侧胸鳍基部的上缘都有一小块黑斑。"
+    ],
+    "action": [
+      "reef cruise",
+      "礁上巡游"
+    ],
+    "link": "https://australian.museum/learn/animals/fishes/yellow-and-blueback-fusilier-caesio-teres-seale-1906/",
+    "ref": "https://fishesofaustralia.net.au/home/species/1233",
+    "seconds": 1.0666667222976685,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Schools of yellow and blueback fusiliers feed on zooplankton in the water above coral reefs.",
+      "黄蓝背梅鲷在珊瑚礁上方的水层中成群游动，捕食浮游动物。"
+    ]
   }
 ]

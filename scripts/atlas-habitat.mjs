@@ -453,7 +453,7 @@ export function makeFood(kind){
 }
 export function diet(id,mode){
  if(id==='Constrictor_YellowAnaconda')return 'fish'
- if(id==='Damselfish_Threespot')return 'plankton'
+ if(id==='Damselfish_Threespot'||id==='Fusilier_BlueAndGold')return 'plankton'
  if(id==='Cichlid_Blunthead')return 'algae'
  if(id==='Constrictor_Boa')return 'bites'
  if(id==='Carp_Koi')return 'plankton'

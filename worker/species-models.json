@@ -556,5 +556,14 @@
     "size": 3519272,
     "encryptedHash": "1b993a047462355984dfb879e1fe7f5cd9a755f01c41ae10b652b1f0dddd9692",
     "trackHash": "74d62f941f974bc3249c95cf5a9b4b3e85c050ef2d20855e5895fcb4c4850107"
+  },
+  "Fusilier_BlueAndGold": {
+    "key": "Fusilier_BlueAndGold",
+    "name": "fusilier-blueandgold",
+    "version": 1,
+    "hash": "1ee5fdd37777d968a79f9e8a1e1fe56200082a6b8a53b79aa7c0c363746bd716",
+    "size": 2964864,
+    "encryptedHash": "b9c33e0a0194e5460b1aa01b62d3f9906b4e458c3ad22be1ed8889e9b0dde64a",
+    "trackHash": "002e41285723c008ac9c00b525f0edda793feabac442a8304e0c84ccc2b37768"
   }
 }

@@ -3588,5 +3588,61 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Fusilier_BlueAndGold": [
+    {
+      "key": "hover",
+      "label": "展鳍悬停",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "reef_cruise",
+      "label": "礁上巡游",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "burst_swim",
+      "label": "直线冲刺",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "plankton_pick",
+      "label": "吸食浮游动物",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "gill_pump",
+      "label": "口鳃换水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "prey_intercept",
+      "label": "侧冲截食浮游猎物",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "startle_turn",
+      "label": "曲身急转避险",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "school_rejoin",
+      "label": "侧移归群",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "feeding_ascent",
+      "label": "上浮探寻浮游动物",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

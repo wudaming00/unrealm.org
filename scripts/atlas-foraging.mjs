@@ -1236,6 +1236,37 @@ function floatingGrains(group,p,floor,sample,name,node,landmark){
 }
 // Suspended particles indicate the intake and two outflows without
 // suggesting that the gills emit continuous jets of air.
+// Prey is skinned into the signed model. Follow the jaw and both gill rims
+// with suspended particles without introducing a second food object.
+function fusilierCurrent(group,p,floor,sample,name,node,landmark){
+ const pump=name==='gill_pump',lunge=name==='prey_intercept'
+ const intake=pump?[.09,.39]:lunge?[.49,.615]:[.22,.411]
+ const outflow=lunge?[.71,.932]:pump?[.625,.966]:[.615,.949]
+ const dust=new T.InstancedMesh(rounded(0),new T.MeshBasicMaterial({color:0xdbf4d6,transparent:true,opacity:.57,depthWrite:false}),42)
+ dust.name='fusilier-current'
+ dust.frustumCulled=false
+ group.add(dust)
+ const m=new T.Matrix4()
+ return t=>{
+  for(let strand=0;strand<3;strand++){
+   const s=strand===1?1:-1
+   const [start,end]=strand?outflow:intake
+   const key=strand?(strand===1?'LeftGill':'RightGill'):'Maxilla'
+   for(let i=0;i<14;i++){
+    const phase=(t-start)/(end-start)
+    const f=T.MathUtils.clamp((phase-.22*i/14)/.78,0,1)
+    const d=strand?f:1-f,a=i*2.4+.5*f
+    const r=.0038*(1+.36*Math.sin(i*4))*Math.sin(f*Math.PI)**1.4
+    const point=strand
+     ?new V(.367+.32*d,-s*(.064+.133*d),-.139+.101*Math.sin(a)+.081*d*d)
+     :new V(-.245-.32*d,Math.cos(a)*(.021+.11*d),-.042+Math.sin(a)*(.018+.091*d))
+    m.makeScale(1.55*r,r,r).setPosition(landmark(key,point))
+    dust.setMatrixAt(14*strand+i,m)
+   }
+  }
+  dust.instanceMatrix.needsUpdate=true
+ }
+}
 function opercularFlow(group,p,floor,sample,name,node,landmark,unit=1){
  const grains=new T.InstancedMesh(rounded(0),new T.MeshBasicMaterial({color:0xeaffd5,transparent:true,opacity:.67,depthWrite:false}),54)
  grains.name='water-tracers';grains.frustumCulled=false;group.add(grains)
@@ -1785,6 +1816,7 @@ function pelagicShoal(group,p,floor,sample,name,node,landmark){
 }
 
 const interactions={
+ Fusilier_BlueAndGold:{plankton_pick:['Maxilla',.4,fusilierCurrent],prey_intercept:['Maxilla',.6,fusilierCurrent],gill_pump:['Maxilla',.32,fusilierCurrent]},
  Dolphinfish:{swallow_fish:['mouth_contact',.32,pelagicMeal],gill_pump:['mouth_contact',.39,opercularFlow],intercept:['mouth_contact',.51,pelagicShoal],bait_arc:['mouth_contact',.64,pelagicShoal],surf_chase:['mouth_contact',.59,pelagicShoal]},
  Constrictor_YellowAnaconda:{swallow_fish:['MouthExit',.34,fishTransfer],surface_ambush:['MouthExit',.50,floodplain],burst_swim:['MouthExit',.50,floodplain]},
  Damselfish_Threespot:{plankton_snap:['mouth_contact',0.483,planktonDrift],gill_pump:['mouth_contact',.38,reefVentilation],anemone_dive:['mouth_contact',.97,hostAnemone],rise_above_host:['mouth_contact',.02,hostAnemone]},

@@ -1118,6 +1118,21 @@
       "type": "image/webp",
       "sha256": "3e7aa1a251118ed97c376a8439d40289f697f01318474f5d8ad82a1a8131eac3"
     },
+    "/specimens/fusilier-blueandgold.atlas": {
+      "asset": "/__unrealm_assets/3f7eda31a8a288dd0375e90e3061554e2689a7decd9be9f68d0e84ea21c53975.bin",
+      "type": "application/octet-stream",
+      "sha256": "b9c33e0a0194e5460b1aa01b62d3f9906b4e458c3ad22be1ed8889e9b0dde64a"
+    },
+    "/specimens/fusilier-blueandgold.motion.json": {
+      "asset": "/__unrealm_assets/7c62bfecaaabccd16f16c066afb3030670bf18ef26b360456e0039f1177a42d9.bin",
+      "type": "application/json; charset=utf-8",
+      "sha256": "002e41285723c008ac9c00b525f0edda793feabac442a8304e0c84ccc2b37768"
+    },
+    "/specimens/fusilier-blueandgold.webp": {
+      "asset": "/__unrealm_assets/120458b9b7f36cde3071e33c77725b2c0fc7a852ff6d2c5ce6a7afcca045a591.bin",
+      "type": "image/webp",
+      "sha256": "0697409dd830694635e1a931bcdfcf02a1b526f4effc1755ae51235ac6e7614c"
+    },
     "/specimens/giraffe-reticulated.atlas": {
       "asset": "/__unrealm_assets/85f23649cb4b9e80597bbb472855d8a47cd21bae6e6d96b3859162584c038137.bin",
       "type": "application/octet-stream",
