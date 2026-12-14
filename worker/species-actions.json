@@ -3296,5 +3296,61 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Cichlid_Blunthead": [
+    {
+      "key": "station_hold",
+      "label": "悬停扇鳍",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "shore_cruise",
+      "label": "沿岩岸巡游",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "burst_glide",
+      "label": "加速冲游后滑行",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "algal_crop",
+      "label": "俯身啃取岩面藻丝",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "gill_pump",
+      "label": "张口吸水与鳃盖排水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "boundary_chase",
+      "label": "短冲驱逐入侵者",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "crevice_escape",
+      "label": "急转潜入岩隙",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "territorial_circle",
+      "label": "绕行守卫取食地",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "courtship_quiver",
+      "label": "雄鱼侧身求偶颤动",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

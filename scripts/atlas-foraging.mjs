@@ -1234,7 +1234,7 @@ function floatingGrains(group,p,floor,sample,name,node,landmark){
 }
 // Suspended particles indicate the intake and two outflows without
 // suggesting that the gills emit continuous jets of air.
-function opercularFlow(group,p,floor,sample,name,node,landmark){
+function opercularFlow(group,p,floor,sample,name,node,landmark,unit=1){
  const grains=new T.InstancedMesh(rounded(0),new T.MeshBasicMaterial({color:0xeaffd5,transparent:true,opacity:.67,depthWrite:false}),54)
  grains.name='water-tracers';grains.frustumCulled=false;group.add(grains)
  const m=new T.Matrix4(),v=new V()
@@ -1245,9 +1245,9 @@ function opercularFlow(group,p,floor,sample,name,node,landmark){
    const start=j?.538:.129
    for(let i=0;i<18;i++){
     const a=i*2.4,f=T.MathUtils.clamp((t-start-.14*i/18)*4.18,0,1)
-    const h=Math.sin(f*Math.PI),r=(.002+.0016*Math.sin(a)**2)*h
+    const h=Math.sin(f*Math.PI),r=(.002+.0016*Math.sin(a)**2)*h*unit
     const d=(j?f:1-f),spread=(.006+.047*d)*(.5+.5*Math.cos(a*4)**2)
-    v.set((j?.139:-.124)*d,Math.sin(a)*spread+.027*d*d,Math.cos(a)*spread+(j?side*.071*d:0)).add(origin)
+    v.set((j?.139:-.124)*d,Math.sin(a)*spread+.027*d*d,Math.cos(a)*spread+(j?side*.071*d:0)).multiplyScalar(unit).add(origin)
     m.makeScale(r*1.74,r,r);m.setPosition(v);grains.setMatrixAt(j*18+i,m)
    }
   }
@@ -1437,7 +1437,49 @@ function gatherFruit(group,p,floor,sample,name,node,landmark){
  }
 }
 
+// A nip bends the filament tips while their holdfasts stay on the rock.
+function cropAlgae(group,p,floor,sample,name,node,landmark){
+ const s=1
+ const rock=sculpt(group,(oval,stem)=>{
+  oval(0x554e3f,at(-.013,-.026,0),.056,.019,.033,-.2,3)
+  oval(0x777453,at(-.014,-.022,0),.047,.015,.035,-.19,2)
+  for(let i=0;i<151;i++){
+   const a=i*2.4,x=.042*Math.cos(a)*Math.sqrt(i/153),z=.028*Math.sin(a)*Math.sqrt(i/153)
+   const h=.0038*Math.sin(a*17)**2,y=-.007-.195*x-.009*i/153
+   const b=at(x-.014,y,z)
+   const col=[0x627331,0x526426,0x6f812e,0x96a445,0x829341][i%5]
+   oval(col,b,.004,.0024,.004,.05)
+   stem(col,b,at(b.x-.001,b.y+.0025+h,b.z+.0012*Math.sin(a)),.00048,.00019)
+  }
+ })
+ rock.name='algae-outcrop';rock.position.copy(p);rock.scale.setScalar(s)
+ const nip=sculpt(group,(oval,stem)=>{
+  for(let i=0;i<16;i++){
+   const a=i*2.4,x=.0022*Math.sin(a),z=.0023*Math.cos(a)
+   const col=[0x929833,0x99ab52,0x768d2e][i%3]
+   stem(col,at(x,0,z),at(1.3*x,-.0032,1.2*z),.00018,.00031)
+   stem(col,at(1.3*x,-.0032,1.2*z),at(x,-.006,z),.00031,.00025)
+  }
+ })
+ nip.name='grazed-filaments'
+ const attach=p.clone().add(at(0,-.006*s,0)),axis=new V()
+ return (t,rim)=>{
+  const caught=ease(0.433,0.46,t),torn=ease(0.54,0.609,t)
+  const draw=ease(0.68,0.81,t)
+  const inner=landmark('mouth_inner',new V())
+  nip.position.copy(p).lerp(rim,caught).lerp(inner,draw)
+  axis.copy(attach).sub(nip.position).lerp(at(-.003*s,-.004*s,0),torn)
+  if(axis.lengthSq()>1e-12)nip.quaternion.setFromUnitVectors(at(0,-1,0),axis.clone().normalize())
+  nip.scale.set(s,axis.length()/.006,s)
+  nip.visible=draw<1
+ }
+}
+function lakeFlow(...args){
+ return opercularFlow(...args,.245)
+}
+
 const interactions={
+ Cichlid_Blunthead:{algal_crop:['mouth_contact',0.46,cropAlgae],gill_pump:['mouth_contact',.4,lakeFlow]},
  Chimpanzee_Western:{fruit_bite:['fruit_grip_L',0.265,gatherFruit]},
  Butterfly_MalabarRose:{
   nectar:['proboscis_tip',.55,butterflyGarden(6.3,false)],

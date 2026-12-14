@@ -1250,5 +1250,29 @@
       "At Bossou in Guinea, western chimpanzees place an oil palm nut on one stone and strike it with another to reach the kernel.",
       "在几内亚的博苏，西部黑猩猩把油棕坚果搁在一块石头上，再用另一块石头敲开硬壳，取出果仁。"
     ]
+  },
+  {
+    "key": "Cichlid_Blunthead",
+    "slug": "cichlid-blunthead",
+    "latin": "Tropheus moorii",
+    "zh": "红身蓝首鱼",
+    "en": "Blunthead cichlid",
+    "group": "Fish",
+    "tip": [
+      "Watch the low mouth close on the algae as the pectoral fins fan out to steady the fish.",
+      "留意鱼用靠近吻端下缘的嘴咬住藻丝时，两侧胸鳍怎样张开来稳住身体。"
+    ],
+    "action": [
+      "shore cruise",
+      "沿岩岸巡游"
+    ],
+    "link": "https://www.jstage.jst.go.jp/article/jji1950/38/3/38_3_271/_article/-char/en",
+    "ref": "https://www.einrichtungsbeispiele.de/zierfische/tanganjikasee/tropheus-mpulungu-slnk.html",
+    "seconds": 2.866666555404663,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Along the rocky shores of Lake Tanganyika, adult blunthead cichlids of both sexes defend individual patches where they feed on algae growing on the rocks.",
+      "在坦噶尼喀湖的岩岸，红身蓝首鱼以岩石表面的藻类为食，雌雄成鱼各自守护一块取食地。"
+    ]
   }
 ]

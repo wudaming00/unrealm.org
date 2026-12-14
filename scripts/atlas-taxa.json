@@ -209,6 +209,12 @@
     "rank": "subspecies",
     "species": "Pan troglodytes"
   },
+  "Cichlid_Blunthead": {
+    "id": "7CVBK",
+    "name": "Tropheus moorii",
+    "rank": "species",
+    "species": "Tropheus moorii"
+  },
   "Crocodile_Saltwater": {
     "id": "ZKNP",
     "name": "Crocodylus porosus",

@@ -119,7 +119,7 @@ ${relatives.map(r=>`<p><a href="${dest(r)}">${t('Another model of this species',
   <div class="picture"><img width="310" height="204" src="/specimens/${r.slug}.webp" ${i<8?'':'loading="lazy"'} alt=""></div>
   <div class="card-copy"><strong>${r[lang]}</strong><em lang="la">${r.latin}</em><span>${type(r)}<i></i>${programs[r.key].length}${t(' actions',' 个动作')}</span></div>
  </a>${star(r)}</article>`
- return heading.replace('</head>','<link rel="stylesheet" href="/specimens/atlas.css?v=26"><script type="module" src="/specimens/atlas.js?v=33"></script></head>').replace('<body id="top">',`<body id="top" class="atlas ${index?'browse':'detail'}">`)+header(lang,page)+`<main id="main" data-species="${row.latin}">
+ return heading.replace('</head>','<link rel="stylesheet" href="/specimens/atlas.css?v=26"><script type="module" src="/specimens/atlas.js?v=34"></script></head>').replace('<body id="top">',`<body id="top" class="atlas ${index?'browse':'detail'}">`)+header(lang,page)+`<main id="main" data-species="${row.latin}">
  <div class="atlas-top">
  <a class="home-atlas" href="${href(lang,'species/')}">${icon('M14 5l-7 7 7 7')}${t('Animal atlas','动物图鉴')}</a>
  <span class="stats">${speciesCount}${t(' species',' 种')} · ${entries.length}${t(' models',' 个模型')} · ${total}${t(' actions',' 段动作')}</span>
@@ -147,7 +147,7 @@ ${relatives.map(r=>`<p><a href="${dest(r)}">${t('Another model of this species',
  <div class="note-title"><h2>${t('Field notes','物种笔记')}</h2><span>${type(row)}</span>
  <button id="revise">${icon('M13 6l5 5M4 20l5-1L21 7l-5-5L4 14z')}${t('Create variant','创建修改版')}</button></div>
  <p class="biology">${facts?.[2]||row.naturalHistory?.[+cn]||''}</p>
- <p class="tip">${row.tip[+cn]}</p>
+ <p class="tip">${row.tip[+cn]}${row.key==='Cichlid_Blunthead'?t(' Look for the golden flank patch and blue cheek spots on this dark-bodied individual.','这条鱼体色偏深，体侧有金黄色斑块，脸颊带蓝色斑点。'):''}</p>
  ${taxonNote}
   <div class="references"><a href="${facts?.[0]||row.link}" rel="noreferrer">${facts?.[1]||t('Species overview','物种资料')}</a>${row.photoOnly&&facts&&row.link!==row.ref?`<a href="${row.link}" rel="noreferrer">${t('Reference photo','形态参考照')}</a>`:''}<a href="${row.ref}" rel="noreferrer">${row.photoOnly?t('Field photo','实拍照片'):t('Field footage','实拍录像')}</a>${walkSource?`<a href="${walkSource}" rel="noreferrer">${t('Walking footage','步行实拍')}</a>`:''}</div>
 </div>
