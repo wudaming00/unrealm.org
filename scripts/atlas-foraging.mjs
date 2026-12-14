@@ -1903,7 +1903,41 @@ function siamangTargets(group,p,floor,sample,name,node,landmark){
  }
 }
 
+// This rig carries the whole prey path, including the part behind the lips.
+// Show water drawn past the prey and expelled at the two moving gill covers.
+function grouperFlow(group,p,floor,sample,name,node,landmark){
+ const feeding=name==='suction_feed'
+ const traces=new T.InstancedMesh(rounded(0),new T.MeshBasicMaterial({
+  color:0xdff9ed,transparent:true,depthWrite:false,opacity:.54
+ }),54)
+ traces.name='grouper-flow'
+ traces.frustumCulled=false
+ group.add(traces)
+ const mat=new T.Matrix4(),v=new V()
+ return t=>{
+  const lips=landmark('Premaxilla',new V()).lerp(landmark('Mandible',new V()),.46)
+  lips.x-=.236
+  for(let lane=0;lane<3;lane++){
+   const side=lane===1?1:-1
+   const start=lane?(feeding?.53:.51):(feeding?.224:.108)
+   const end=lane?(feeding?.905:.959):(feeding?.475:.455)
+   const base=lane?landmark(lane===1?'OperculumLeft':'OperculumRight',at(.349,-.085*side,-.052)):lips
+   for(let i=0;i<18;i++){
+    const u=T.MathUtils.clamp(((t-start)/(end-start)-.27*(i/17))/.73,0,1)
+    const f=lane?1-(1-u)**1.4:1-u**1.65
+    const angle=2.4*i+.62*u,spread=(lane?.022:.014)+f*(feeding?.115:.083)
+    const r=(.0028+.0015*(i%4)/3)*Math.sin(Math.PI*u)**1.4
+    v.set((lane?.26:-.38)*f,Math.sin(angle)*spread+.047*f*f,
+     Math.cos(angle)*spread+(lane?side*.192*f:0)).add(base)
+    mat.makeScale(r*(1.3+.75*f),r,r).setPosition(v)
+    traces.setMatrixAt(18*lane+i,mat)
+   }
+  }
+  traces.instanceMatrix.needsUpdate=true
+ }
+}
 const interactions={
+ Grouper_Giant:{suction_feed:['Premaxilla',.39,grouperFlow],gill_pump:['Premaxilla',.34,grouperFlow]},
  Gibbon_Siamang:{pluck_fig:['Fig',.59,siamangTargets],dip_drink:['Pool',.31,siamangTargets],foot_transfer:['Fig',.63,siamangTargets],
   brachiate:['Bough',.5,siamangTargets],recoil_drop:['Bough',.5,siamangTargets]},
  Gazelle_Thomsons:{graze:['GrassBase',.424,gazelleTarget],drink:['Pool',.5,gazelleTarget],scent_mark:['ReedContact',.5,gazelleTarget]},

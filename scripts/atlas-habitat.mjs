@@ -21,6 +21,7 @@ const biomes={
  sea:['#7ed4df','#3086aa','#175a7d','#092a45','#15415c','#0b323e','#6bacb5']
 }
 export function habitat(id,group){
+ if(id==='Grouper_Giant')return 'reef'
  if(id==='Gibbon_Siamang')return 'canopy'
  if(id==='Constrictor_YellowAnaconda')return 'marsh'
  if(id==='Cichlid_Blunthead')return 'lake'

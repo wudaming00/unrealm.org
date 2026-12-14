@@ -1442,5 +1442,29 @@
       "A thin web links the second and third toes of each siamang foot, while the big toe can turn inward to grasp a branch.",
       "合趾猿每只脚的第二、第三趾之间有一层薄蹼，分开的拇趾能与其余脚趾相对，抓住树枝。"
     ]
+  },
+  {
+    "key": "Grouper_Giant",
+    "slug": "grouper-giant",
+    "latin": "Epinephelus lanceolatus",
+    "zh": "鞍带石斑鱼",
+    "en": "Giant Grouper",
+    "group": "Fish",
+    "tip": [
+      "Watch how the rounded tail sweeps from side to side while the broad pectoral fins steady the heavy head.",
+      "留意圆尾如何左右摆动，再看宽大的胸鳍怎样配合着稳住厚重的头部。"
+    ],
+    "action": [
+      "reef cruise",
+      "沿礁缓游"
+    ],
+    "link": "https://australian.museum/learn/animals/fishes/queensland-groper-epinephelus-lanceolatus-bloch-1790/",
+    "ref": "https://lifg.australian.museum/Group.html?groupId=MEXhLIUW",
+    "seconds": 2.6666667461395264,
+    "photoOnly": true,
+    "naturalHistory": [
+      "Young giant groupers wear a bold pattern of black and yellow that fades into subtle mottling on grey-brown or greenish adults.",
+      "鞍带石斑鱼幼鱼身上醒目的黑黄斑纹会随生长逐渐淡去，成鱼体色多呈灰褐或灰绿色，散布着浅淡的斑驳纹路。"
+    ]
   }
 ]

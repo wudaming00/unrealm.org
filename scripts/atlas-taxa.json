@@ -299,6 +299,12 @@
     "rank": "subspecies",
     "species": "Gorilla gorilla"
   },
+  "Grouper_Giant": {
+    "id": "6G5P2",
+    "name": "Epinephelus lanceolatus",
+    "rank": "species",
+    "species": "Epinephelus lanceolatus"
+  },
   "Insect_GiantMalaysianLeaf": {
     "id": "8QQJ5",
     "name": "Pulchriphyllium giganteum",

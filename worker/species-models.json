@@ -583,5 +583,14 @@
     "size": 18487616,
     "encryptedHash": "bc417df3615f8ce5c09407b7bf1cfab1db742575d892c4c5f4ad0fa5a32727c4",
     "trackHash": "fff75857119bdc44cf2972327b631550983481ca2af44708d207083f48a08ef0"
+  },
+  "Grouper_Giant": {
+    "key": "Grouper_Giant",
+    "name": "grouper-giant",
+    "version": 1,
+    "hash": "096f74a7b1543bd8ea71050815d27126bd070c6cf309320d07ecf95b9f9f2140",
+    "size": 3930704,
+    "encryptedHash": "176263ad443a3bf0ffce60d14d479834d2cf744420aacf1659c5fde9306507dc",
+    "trackHash": "d5bf5a51602e317f9a6fe4435b89dd43688f3376232ca314da0dabc9ec759fa5"
   }
 }

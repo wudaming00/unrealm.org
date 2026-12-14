@@ -3762,5 +3762,61 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Grouper_Giant": [
+    {
+      "key": "midwater_hover",
+      "label": "悬停稳身",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "reef_cruise",
+      "label": "沿礁缓游",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "burst_swim",
+      "label": "摆尾疾游",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "suction_feed",
+      "label": "突口吸食与吞咽",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "gill_pump",
+      "label": "口腔与鳃盖换水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "ambush_lunge",
+      "label": "伏击前冲",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "escape_turn",
+      "label": "屈身急转躲避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "cave_emergence",
+      "label": "探出礁洞",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "seabed_settle",
+      "label": "贴底伏息",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }
