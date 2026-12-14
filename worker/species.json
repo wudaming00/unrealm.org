@@ -1178,5 +1178,53 @@
       "A koi has two barbels on each side of its upper jaw. Along each flank, a row of 32 to 38 large scales marks the lateral line.",
       "锦鲤上颌左右各有两根须。沿着体侧的侧线数去，能数到 32 至 38 枚大鳞片。"
     ]
+  },
+  {
+    "key": "Butterfly_MalabarRose",
+    "slug": "butterfly-malabarrose",
+    "latin": "Pachliopta pandiyana",
+    "zh": "印度曙凤蝶",
+    "en": "Malabar Rose",
+    "group": "Insect",
+    "tip": [
+      "Follow the pale patch on each hindwing out to the scalloped edge and spoon-shaped tail as the wings rise.",
+      "看后翅抬起时，大片浅色斑外侧的波状翅缘和匙形尾突。"
+    ],
+    "action": [
+      "rest",
+      "合翅栖息"
+    ],
+    "link": "https://scialert.net/fulltext/?doi=ijzr.2015.177.187",
+    "ref": "https://commons.wikimedia.org/wiki/File:Malabar_Rose_(2678865907).jpg",
+    "seconds": 2.5999999046325684,
+    "photoOnly": true,
+    "naturalHistory": [
+      "The Malabar Rose is endemic to the Western Ghats of India. Females lay their eggs one at a time on the undersides of young leaves, and the caterpillars feed on Thottea siliquosa.",
+      "印度曙凤蝶是印度西高止山脉的特有种。雌蝶在嫩叶背面逐粒产卵，幼虫取食马兜铃科植物 Thottea siliquosa。"
+    ]
+  },
+  {
+    "key": "Cheetah",
+    "slug": "cheetah",
+    "latin": "Acinonyx jubatus",
+    "zh": "猎豹",
+    "en": "Cheetah",
+    "group": "Mammal",
+    "tip": [
+      "Watch for two moments in each gallop when all four paws leave the ground, first stretched apart and then gathered under the belly.",
+      "看猎豹飞奔时的两次腾空，一次四肢向前后伸展，一次四爪收拢到腹下。"
+    ],
+    "action": [
+      "alert rest",
+      "静立眨眼"
+    ],
+    "link": "https://animals.sandiegozoo.org/animals/cheetah",
+    "ref": "https://cheetah.org/learn/about-cheetahs/",
+    "seconds": 3,
+    "photoOnly": true,
+    "naturalHistory": [
+      "A cheetah watches the herd from high ground, sometimes atop a termite mound. It then lowers its head and creeps forward, pausing motionless when it risks being seen.",
+      "猎豹常在高处观察兽群，有时会站上白蚁丘。选定目标后，它低头半蹲着潜近，一旦有被发现的风险就停住不动。"
+    ]
   }
 ]

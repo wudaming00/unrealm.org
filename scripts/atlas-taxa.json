@@ -155,6 +155,12 @@
     "rank": "species",
     "species": "Aglais io"
   },
+  "Butterfly_MalabarRose": {
+    "id": "4BPG4",
+    "name": "Pachliopta pandiyana",
+    "rank": "species",
+    "species": "Pachliopta pandiyana"
+  },
   "Butterfly_MenelausBlueMorpho": {
     "id": "6RR5Y",
     "name": "Morpho menelaus",
@@ -190,6 +196,12 @@
     "name": "Scolopendra gigantea",
     "rank": "species",
     "species": "Scolopendra gigantea"
+  },
+  "Cheetah": {
+    "id": "9BTZ",
+    "name": "Acinonyx jubatus",
+    "rank": "species",
+    "species": "Acinonyx jubatus"
   },
   "Crocodile_Saltwater": {
     "id": "ZKNP",

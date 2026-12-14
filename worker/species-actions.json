@@ -3104,5 +3104,141 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Butterfly_MalabarRose": [
+    {
+      "key": "rest",
+      "label": "合翅栖息",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "walk",
+      "label": "交替移步",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "fly",
+      "label": "振翅巡飞",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "surge",
+      "label": "压低加速",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "nectar",
+      "label": "伸喙采蜜",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "sip",
+      "label": "低探吸水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "flash",
+      "label": "展翅显露警戒色",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "evade",
+      "label": "侧倾避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "leaf_test",
+      "label": "前跗探查寄主叶",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "oviposit",
+      "label": "叶缘弯腹产卵姿态",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "takeoff",
+      "label": "蹬足起飞",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "land",
+      "label": "伸足缓降",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "fold_wings",
+      "label": "竖起合翅",
+      "kind": "species",
+      "slot": "special"
+    }
+  ],
+  "Cheetah": [
+    {
+      "key": "alert_rest",
+      "label": "静立眨眼",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "walk",
+      "label": "缓步巡视",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "gallop",
+      "label": "双腾空疾驰",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "bite_pull",
+      "label": "衔肉撕咬",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "lap",
+      "label": "低首舔水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "hook",
+      "label": "前爪勾扑",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "sidestep",
+      "label": "侧跃避让",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "stalk_freeze",
+      "label": "潜近急停",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "chirp",
+      "label": "仰首短鸣",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

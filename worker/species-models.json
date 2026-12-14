@@ -484,5 +484,23 @@
     "size": 2646560,
     "encryptedHash": "3aedb0caecca41716a6146d68a3fb7514a542fcf3e262e7c2ddad6f813e37488",
     "trackHash": "ce22a8c79ab946a085df3f9b86a0288d5f53d727374b1ba8de0eb126e74c0242"
+  },
+  "Butterfly_MalabarRose": {
+    "key": "Butterfly_MalabarRose",
+    "name": "butterfly-malabarrose",
+    "version": 1,
+    "hash": "54f7078fa97307e21d8d83c1197586c54d120eeed931d86bd9792566e2dca106",
+    "size": 8363000,
+    "encryptedHash": "aa1f44c1f5b87c5fcc74034bfe29ab4bc8979625d67772b5170a14123ba46506",
+    "trackHash": "5ed40a000b818cee332a089c38f622a2a47d2c8ba7190a64ab32e4687bcfd378"
+  },
+  "Cheetah": {
+    "key": "Cheetah",
+    "name": "cheetah",
+    "version": 1,
+    "hash": "29cffacaf899c516caa162d52abc481d9d403a4fe21ac5ffbffb894900c20df6",
+    "size": 8452488,
+    "encryptedHash": "c0fa95d17af53732e4ee76e635a1cee5830b1c82c629cb1f7cb77f7bd84e31b6",
+    "trackHash": "b699942cff592e26d45251a483912269d2b1025c627659ec705f8ca8c7636d7f"
   }
 }

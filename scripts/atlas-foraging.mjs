@@ -965,7 +965,7 @@ function butterflyGarden(span,peacock){
   bed.scale.setScalar(span)
   group.add(bed)
   const ground=(floor-p.y)/span
-  const wet=action==='drink'||action==='puddle'
+  const wet=action==='drink'||action==='puddle'||action==='sip'
   const gold=peacock?0xfbbb53:0xffca57
   if(!wet){
    const palette=peacock?[0xbc4f88,0xe780ae,0xf2a9c7]:[0xe05d3d,0xf78358,0xffb475]
@@ -1288,7 +1288,127 @@ function gravelBed(group,p,floor,sample,name,node,landmark){
  }
 }
 
+// One thin host leaf for contact tasting and the abdomen-curl pose.
+// Keep the standing zone flat and roll only the outside of the lamina.
+function hostLeaf(group,p,floor,sample,action,node,landmark){
+ const lay=action==='oviposit'
+ const mid=sample('mid_claw_L',.5).lerp(sample('mid_claw_R',.5),.5)
+ const center=at(mid.x,0,mid.z),rear=lay?p.x+.045:1.08
+ const extent=Math.max(.76,rear-mid.x),length=extent+1.85
+ const low=lay?-.001:0
+ const atLeaf=(u,v)=>{
+  const edge=Math.sin(Math.PI*u)**.38
+  const w=edge*(1.21+.24*u)
+  const crease=.01*v*v*edge+(.026+.009*Math.sin(11*u+v))*v**8*edge
+  return at(mid.x-1.85+u*length+.63*v*v*edge*u,low*ease(.84,1,u)-.014+crease+.094*(1-ease(.01,.26,u)),center.z+v*w)
+ }
+ const rows=46,cross=20,vertices=[],indices=[],tints=[],tint=new T.Color()
+ for(let i=0;i<=rows;i++){
+  const u=i/rows
+  for(let j=0;j<=cross;j++){
+   const v=2*j/cross-1
+   vertices.push(...atLeaf(u,v).toArray())
+   tint.set(v>0?0x648245:0x587b3e).multiplyScalar(.92+.083*Math.cos(43*u-6*Math.abs(v))+.21*v*v)
+   tints.push(tint.r,tint.g,tint.b)
+   if(i&&j){
+    const k=i*(cross+1)+j
+    indices.push(k-cross-2,k-cross-1,k,k-cross-2,k,k-1)
+   }
+  }
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+ g.setAttribute('color',new T.Float32BufferAttribute(tints,3))
+ g.setIndex(indices);g.computeVertexNormals()
+ const blade=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.55,side:T.DoubleSide}))
+ blade.name='host-lamina';blade.receiveShadow=true;group.add(blade)
+ sculpt(group,(oval,stem)=>{
+  for(let j=0;j<24;j++)stem(0x9bb660,atLeaf(j/24,0),atLeaf((j+1)/24,0),.004+j*.0006,.0046+j*.0006)
+  for(const sign of [-1,1])for(let i=0;i<7;i++){
+   const u=.18+i*.124
+   let last=atLeaf(u,0)
+   for(let j=1;j<=8;j++){
+    const f=j/8,next=atLeaf(u-.153*f**1.5,sign*.93*f)
+    stem(0x97ac61,last,next,.008-.005*f,.007-.005*f);last=next
+   }
+  }
+  const a=atLeaf(1,0),b=a.clone().add(at(.38,-.064,.296))
+  stem(0x728d45,a,b,.023,.029)
+ })
+ // Single attachment under the host leaf, scaled from https://scialert.net/fulltext/?doi=ijzr.2015.177.187.
+ const egg=lay?sculpt(group,oval=>oval(0xbe4a33,new V(),.032,.023,.032,0,3)):null
+ if(egg)egg.name='under-leaf-egg'
+ return (t,live)=>{
+  if(egg){
+   const deposit=ease(.528,.61,t)
+   egg.position.copy(p).setY(-.015-.022*deposit)
+   egg.scale.setScalar(deposit)
+   egg.visible=deposit>0
+  }
+  const load=1-ease(.018,.13,Math.abs(live.y))
+  group.rotation.x=.0025*load*Math.sin(t*tau*3)
+ }
+}
+// Anchor a tear-off piece on a larger meal. The strip stretches between
+// the teeth and the anchored end, releases and feeds into the mouth.
+function pullStrip(group,p,floor,sample,action,node,landmark){
+ const height=Math.max(.026,p.y-floor)
+ const base=sculpt(group,(oval,stem,piece)=>{
+  const tones=[0x873327,0x713129,0xb65a48,0xa84632,0x984536]
+  oval(0x843127,at(.04,.26*height,0),.122,.3*height,.078,.04,3)
+  for(let i=0;i<17;i++){
+   const a=i*2.4,r=.061*(1-.015*i)
+   const pos=at(.037+r*Math.cos(a),height*(.19+.012*i),.044*Math.sin(a))
+   const h=.21*height
+   oval(tones[i%5],pos,.063,h,.034,.135*Math.sin(3*a))
+   if(i%3===0)oval(0xd99c74,pos.clone().add(at(.005,.83*h,0)),.047,h*.17,.027,.147*Math.sin(3*a))
+  }
+  stem(0xdec09e,at(.068,.018,-.011),at(.194,.026,.014),.017,.015)
+  for(const s of [-1,1])oval(0xf2cab1,at(.188,.024,.012+s*.012),.02,.018,.014,.13)
+ })
+ base.name='meal-remnant'
+ base.position.set(p.x,floor,p.z)
+ const release=at(p.x+.027,floor+.38*height,p.z)
+ const strip=sculpt(group,(oval,stem)=>{
+  for(let j=0;j<16;j++){
+   const a=j*2.4,col=j%7===0?0xe5af87:j%2?0x9e4336:0xb5543d
+   const x=.011*Math.sin(a),z=.013*Math.cos(a)
+   const joint=at(x*1.4,.036,z*1.28)
+   stem(col,at(x,0,z),joint,.0052,.0057)
+   stem(col,joint,at(x*.77,.075,z*.81),.0057,.0036)
+  }
+ })
+ strip.name='gripped-strip';strip.userData.pin=.38*height
+ const rear=new V(),axis=new V()
+ return(t,mouth)=>{
+  const hold=ease(.418,.442,t),free=ease(.475,.556,t)
+  const swallow=.23*ease(.744,.778,t)+.42*ease(.791,.836,t)+.35*ease(.857,.916,t)
+  const throat=landmark('Throat',new V())
+  const lead=strip.position.copy(p).lerp(mouth,hold)
+  lead.x+=.007*hold
+  lead.lerp(throat,swallow)
+  rear.copy(release)
+  rear.lerp(axis.copy(mouth).add(at(.019*Math.cos(t*31),-.067,.011*Math.sin(t*32))),free)
+  rear.lerp(mouth,ease(0,.67,swallow)).lerp(throat,ease(.45,1,swallow))
+  axis.copy(rear).sub(lead)
+  const length=axis.length()
+  if(length>.00001)strip.quaternion.setFromUnitVectors(at(0,1,0),axis.normalize())
+  const stretch=Math.max(.12,length/.075)
+  const thickness=T.MathUtils.clamp(1/Math.sqrt(stretch),.5,1.16)
+  strip.scale.set(thickness,stretch,thickness)
+  strip.visible=swallow<1
+  base.scale.y=1-.103*ease(.42,.565,t)
+ }
+}
+
 const interactions={
+ Butterfly_MalabarRose:{
+  nectar:['proboscis_tip',.55,butterflyGarden(6.3,false)],
+  sip:['proboscis_tip',.55,butterflyGarden(6.3,false)],
+  leaf_test:['fore_claw_L',.55,hostLeaf],
+  oviposit:['abdomen_tip',.55,hostLeaf]
+ },
+ Cheetah:{bite_pull:['BitePoint',.442,pullStrip]},
  Carp_Koi:{
   surface_gulp:['mouth_contact',.615,floatingGrains],
   gill_pump:['mouth_contact',.4,opercularFlow],

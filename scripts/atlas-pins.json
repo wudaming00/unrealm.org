@@ -34,5 +34,9 @@
   "camel-bactrian": {
     "sha256": "f4e1a4661e61ef7324bb8044584e5643ab2974f79d601ccc573bf7491c281cb0",
     "commit": "e49e11e6f0bab01cf78ebf21452b2a5d82e6b56c"
+  },
+  "centipede-amazoniangiant": {
+    "sha256": "4d2662da0e48fb74dbe92f8c768f122702eb140d688d33e1bce2cfcc3fb1c98c",
+    "commit": "2d1069c62bbe233271a0eefff1d8773ac8e731b4"
   }
 }

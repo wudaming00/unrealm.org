@@ -583,6 +583,7 @@ export function makeHabitat({scene,root,renderer,sun,cam,id,group,program,releas
  let enabled=false,atSea=aquatic,activeMode=mode,slot='',dist=1,start=.32,level=0,initial=true,ratio=1
  const elephant=/Elephant/.test(id),high=/Gorilla|Giraffe/.test(id)
  const drinkRig={
+  Cheetah:['TongueTip',.003],
   Camel_Bactrian:['mouth_contact',.034],
   Bittern_Eurasian:['bill_tip',.030],
   Boar_Wild:['lip_contact',.032],
