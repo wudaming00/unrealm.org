@@ -1586,5 +1586,29 @@
       "On a takhi, a dark stripe runs from the withers to the tail, and the short upright mane leaves the forehead bare.",
       "普氏野马的深色背线从肩隆一直延伸到尾根，短鬃直立，额前没有垂下的鬃毛。"
     ]
+  },
+  {
+    "key": "Lizard_EasternBlueTongued",
+    "slug": "lizard-easternbluetongued",
+    "latin": "Tiliqua scincoides",
+    "zh": "东部蓝舌石龙子",
+    "en": "Eastern Blue-tongued Skink",
+    "group": "Reptile",
+    "tip": [
+      "Watch how the dark bands across the back bend as the short legs take turns pushing against the ground.",
+      "留意短腿轮流蹬地时，背上的深色横带怎样随躯干左右弯曲。"
+    ],
+    "action": [
+      "low walk",
+      "贴地慢行"
+    ],
+    "link": "https://australian.museum/learn/animals/reptiles/eastern-blue-tongue-lizard/",
+    "ref": "https://animalsandearth.com/featured/eastern-blue-tongue-skink-threat-display-michael-and-patricia-fogden.html",
+    "seconds": 1.9333332777023315,
+    "photoOnly": true,
+    "naturalHistory": [
+      "An eastern blue-tongued skink can crush a snail shell with its jaws, yet when threatened it often opens them wide to show a blue tongue against a pink mouth.",
+      "东部蓝舌石龙子能用强壮的颌咬碎蜗牛壳，遇到威胁时却常张大嘴，让宽阔的蓝舌在粉红色口腔的衬托下格外醒目。"
+    ]
   }
 ]

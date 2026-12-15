@@ -78,5 +78,9 @@
   "butterfly-oldworldswallowtail": {
     "sha256": "45c90b1c783f8f1ab8db078eef4ca04f28a84adc19a957ceb7c83443d6c7e196",
     "commit": "51407b1d33bd75ea62885315c1e7f1bedc972b58"
+  },
+  "horse-przewalskis": {
+    "sha256": "2c73e81d66473cc7b248a481ad8dd3cfd85f97b843fe971c6dfa2db09df63471",
+    "commit": "0dfc7fed665555edf2b2484357b69c2ce4abd0ad"
   }
 }

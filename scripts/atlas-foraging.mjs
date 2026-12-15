@@ -2222,7 +2222,51 @@ function steppeMargin(group,p,floor,sample,name){
  flecks.castShadow=false
  return t=>{flecks.rotation.y=.043*Math.sin(t*tau)}
 }
+// The signed skink carries the larva, pool and ripples. Keep the axis of
+// its tongue and the approach of both jaws clear of the ground dressing.
+function skinkMargin(group,p,floor,sample,name){
+ const wet=name==='water_sip'
+ const anchor=at(p.x,floor,p.z)
+ const patch=sculpt(group,(oval,stem,piece)=>{
+  const rim=a=>1+.048*Math.sin(5*a)+.035*Math.cos(9*a)
+  for(let i=0;i<61;i++){
+   const a=tau*i/61,c=Math.cos(a),s=Math.sin(a)
+   const r=rim(a),d=wet ? .044 : .028
+   const v=at(c*d*r,0,.90*s*d*r)
+   if(wet){
+    const color=[0x76634e,0x786451,0x675647,0x82725b][i%4]
+    oval(color,v,.0055,.0019+.0006*Math.sin(i*7),.005,0,1)
+    if(i%4===2)oval(0xb49c79,v.clone().multiplyScalar(1.11),.0034,.0027,.0028,.1,1)
+   }
+   if(c>.27||i%3===0||i%5===1)continue
+   const base=v.clone().multiplyScalar(1.45+1.08*Math.sin(i*5)**2)
+   const len=.012+.009*Math.sin(i*.7)**2
+   const turn=a+1.2+.86*Math.cos(i*4)
+   const col=[0x9a603c,0xaf8646,0x77773e,0x97804d,0x77503a][i%5]
+   // Narrow curled leaves with a raised midrib and short petiole.
+   const along=at(Math.cos(turn),0,Math.sin(turn))
+   const across=at(-along.z,0,along.x)
+   const pt=(u,b)=>base.clone().addScaledVector(along,len*u).addScaledVector(across,len*(.12*u*u+b))
+   let last=pt(-1.32,0)
+   last.y=.0003
+   for(let j=0;j<=8;j++){
+    const u=j/4-1,w=.34*(1-u*u),mid=pt(u,0)
+    mid.y=.0012+.0031*u*u+.0004*Math.sin(i*2)
+    stem(0xbd9d61,last,mid,.00024,.00014)
+    if(j>0&&j<8)piece(rounded(0).scale(.0044,.00078,len*w),col,mid,[.13,-turn,.12*u])
+    last=mid
+   }
+  }
+ })
+ patch.name=wet?'skink-bank':'skink-leaves'
+ patch.position.copy(anchor)
+ return ()=>{}
+}
 const interactions={
+ Lizard_EasternBlueTongued:{
+  crush_swallow:['Larva',0,skinkMargin],
+  water_sip:['Pool',.375,skinkMargin]
+ },
  Horse_Przewalskis:{
   graze:['Sward',.443,steppeMargin],
   drink:['Water',.5,steppeMargin]

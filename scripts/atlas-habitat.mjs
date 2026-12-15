@@ -21,6 +21,7 @@ const biomes={
  sea:['#7ed4df','#3086aa','#175a7d','#092a45','#15415c','#0b323e','#6bacb5']
 }
 export function habitat(id,group){
+ if(id==='Lizard_EasternBlueTongued')return 'litter'
  if(id==='Gourami_Giant')return 'lake'
  if(id==='Grouper_Giant')return 'reef'
  if(id==='Gibbon_Siamang'||id==='Hornbill_Great')return 'canopy'
@@ -455,6 +456,7 @@ export function makeFood(kind){
  return g
 }
 export function diet(id,mode){
+ if(id==='Lizard_EasternBlueTongued')return 'insect'
  if(id==='Hornbill_Great')return 'fruit'
  if(id==='Gourami_Giant')return 'algae'
  if(id==='Constrictor_YellowAnaconda')return 'fish'

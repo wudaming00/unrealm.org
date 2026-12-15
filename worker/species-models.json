@@ -637,5 +637,14 @@
     "size": 12027536,
     "encryptedHash": "2c73e81d66473cc7b248a481ad8dd3cfd85f97b843fe971c6dfa2db09df63471",
     "trackHash": "1ee45a29c425aea7c74087b9f74eeebc9b893dfb163d3b73858b93babc250f8b"
+  },
+  "Lizard_EasternBlueTongued": {
+    "key": "Lizard_EasternBlueTongued",
+    "name": "lizard-easternbluetongued",
+    "version": 1,
+    "hash": "7da36665e5acede0caa5c059a17f4c5984aba31ce943e06236555a5e43c2b1d0",
+    "size": 5379704,
+    "encryptedHash": "32d2e8b2a8c095d12ca93e171d32174f9341e1dbcabd0572947e6b554982422d",
+    "trackHash": "6f27741e1879751eab74a33d7ff788f473a5fcb6a34146a0d4029ab332b5828c"
   }
 }

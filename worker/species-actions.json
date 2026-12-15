@@ -4116,5 +4116,61 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Lizard_EasternBlueTongued": [
+    {
+      "key": "bask_breathe",
+      "label": "伏地晒背",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "low_walk",
+      "label": "贴地慢行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "short_scurry",
+      "label": "短程急爬",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "crush_swallow",
+      "label": "咬碎吞咽",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "water_sip",
+      "label": "低头啜水",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "defensive_snap",
+      "label": "探头反咬",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "withdraw_hide",
+      "label": "缩身退避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "blue_tongue_display",
+      "label": "张口亮蓝舌",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "flatten_hiss",
+      "label": "压扁身体嘶气",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

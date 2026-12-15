@@ -353,6 +353,12 @@
     "rank": "species",
     "species": "Panthera leo"
   },
+  "Lizard_EasternBlueTongued": {
+    "id": "56X27",
+    "name": "Tiliqua scincoides",
+    "rank": "species",
+    "species": "Tiliqua scincoides"
+  },
   "Lizard_KomodoDragon": {
     "id": "7FFW5",
     "name": "Varanus komodoensis",
