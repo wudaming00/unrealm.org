@@ -1562,5 +1562,29 @@
       "Seen head-on, the casque of a great hornbill has a U-shaped hollow between two ridges that end in points above the bill.",
       "迎面看双角犀鸟，盔突两侧的隆脊围出一道U形凹槽，前端在喙上方形成两个尖角。"
     ]
+  },
+  {
+    "key": "Horse_Przewalskis",
+    "slug": "horse-przewalskis",
+    "latin": "Equus ferus przewalskii",
+    "zh": "普氏野马",
+    "en": "Przewalski's horse",
+    "group": "Mammal",
+    "tip": [
+      "Watch the near forehoof land with the far hind hoof as the upright mane bobs above the thick neck.",
+      "小跑时看近侧前蹄和远侧后蹄如何同步落地，短而直立的鬃毛随粗颈上下起伏。"
+    ],
+    "action": [
+      "steppe trot",
+      "草原对角小跑"
+    ],
+    "link": "https://animals.sandiegozoo.org/animals/przewalskis-horse",
+    "ref": "https://www.whipsnadezoo.org/whats-here/animals/przewalskis-horse",
+    "seconds": 0.7333333492279053,
+    "photoOnly": true,
+    "naturalHistory": [
+      "On a takhi, a dark stripe runs from the withers to the tail, and the short upright mane leaves the forehead bare.",
+      "普氏野马的深色背线从肩隆一直延伸到尾根，短鬃直立，额前没有垂下的鬃毛。"
+    ]
   }
 ]

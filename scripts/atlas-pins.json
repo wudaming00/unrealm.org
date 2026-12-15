@@ -74,5 +74,9 @@
   "antelope-nyala": {
     "sha256": "e5323f5dcad23c88d041d40bee031ba556c3833234da39603ff8607ec2bf139e",
     "commit": "d503d2d5f4554e8bcdc0f18dd7533b3214d50445"
+  },
+  "butterfly-oldworldswallowtail": {
+    "sha256": "45c90b1c783f8f1ab8db078eef4ca04f28a84adc19a957ceb7c83443d6c7e196",
+    "commit": "51407b1d33bd75ea62885315c1e7f1bedc972b58"
   }
 }

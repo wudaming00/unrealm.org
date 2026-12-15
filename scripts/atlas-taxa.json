@@ -329,6 +329,12 @@
     "rank": "species",
     "species": "Buceros bicornis"
   },
+  "Horse_Przewalskis": {
+    "id": "6FYBC",
+    "name": "Equus przewalskii",
+    "rank": "species",
+    "species": "Equus przewalskii"
+  },
   "Insect_GiantMalaysianLeaf": {
     "id": "8QQJ5",
     "name": "Pulchriphyllium giganteum",

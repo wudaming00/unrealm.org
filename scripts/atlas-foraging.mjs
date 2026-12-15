@@ -2161,7 +2161,72 @@ function hornbillBough(group,p){
  bough.name='hornbill-fork'
  return t=>{bough.rotation.z=.007*Math.sin(t*tau)}
 }
+// The GLB carries the grass between the incisors, its cut stubble, the lip
+// ripples and the drops. Extend the ground around those surfaces only.
+function steppeMargin(group,p,floor,sample,name){
+ const pool=name==='drink'
+ const rim=a=>1+.072*Math.cos(5*a)+.035*Math.sin(9*a)
+ const edge=(a,s)=>at(Math.cos(a)*s*(pool ? .415:.172),0,Math.sin(a)*s*(pool ? .55:.262))
+ const bank=sculpt(group,(oval,stem)=>{
+  for(let i=0;i<57;i++){
+   const a=i*2.39996,r=pool?rim(a):1
+   const point=edge(a,r)
+   if(pool){
+    // A thin shelf slopes into the embedded water. Keep the muzzle clear.
+    oval(i%3?0x877459:0x9a835f,point,.076,.027+.007*Math.cos(i),.089,.02,1)
+    if(i%3===1)oval(i%2?0x776757:0xaea290,point.clone().add(at(.019,.021,.031)),.04,.018,.045,.13,1)
+   }
+   const base=edge(a,r+.17+.48*Math.sin(i*5)**2)
+   if(pool&&base.x>.32)continue
+   if((i*7)%5===1)oval(0x937e5a,base,.038,.012,.021,.18,0)
+   for(let j=-2;j<=2;j++){
+    const h=(pool ? .15:.112)*(.61+.29*Math.sin(i*7+j)+.084*(2-Math.abs(j)))
+    const slant=at(j*.023-.011,0,.036*Math.cos(i+j*3))
+    const mid=base.clone().addScaledVector(slant,.31)
+    mid.y=.67*h
+    const tip=base.clone().add(slant)
+    tip.y=h
+    const color=[0x99a253,0x929145,0x85833e,0xb19c56,0x777537][(i+j+2)%5]
+    stem(color,base,mid,.0038,.0029)
+    stem(color,mid,tip,.0029,.00035)
+    if(j===0&&i%3===0)stem(0xd4ba75,tip,tip.clone().add(at(-.007,.034,.002)),.003,.0007)
+   }
+  }
+ })
+ bank.name=pool?'spring-bank':'steppe-tufts'
+ bank.position.set(p.x,floor,p.z)
+ if(!pool)return ()=>{}
+ const geo=new T.CircleGeometry(1,120),xyz=geo.attributes.position
+ for(let i=1;i<xyz.count;i++){
+  const angle=tau*(i-1)/120,v=edge(angle,1.015*rim(angle))
+  xyz.setXY(i,v.x,-v.z)
+ }
+ geo.computeBoundingSphere()
+ const water=new T.Mesh(geo,new T.MeshStandardMaterial({
+  color:0x689296,roughness:.31,transparent:true,opacity:.78,depthWrite:false,side:T.DoubleSide
+ }))
+ water.rotation.x=-Math.PI/2
+ water.position.copy(p)
+ water.position.y-=.00075
+ water.name='spring-edge'
+ group.add(water)
+ // A narrow arc of reflected light travels along the outer edge of the spring.
+ const flecks=sculpt(group,(oval)=>{
+  for(let i=0;i<19;i++){
+   const a=1.3+i*.182,v=edge(a,.76+.097*Math.sin(i*3))
+   oval(0xc7d9c4,v,.006+.013*Math.cos(i)**2,.00042,.0018,0,0)
+  }
+ })
+ flecks.name='spring-glints'
+ flecks.position.copy(p)
+ flecks.castShadow=false
+ return t=>{flecks.rotation.y=.043*Math.sin(t*tau)}
+}
 const interactions={
+ Horse_Przewalskis:{
+  graze:['Sward',.443,steppeMargin],
+  drink:['Water',.5,steppeMargin]
+ },
  Hornbill_Great:{
   fruit_toss:['Fig',0,figLitter],
   fruit_moisture:['SplitFruit',0,figLitter],

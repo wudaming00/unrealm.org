@@ -28,7 +28,7 @@ export function habitat(id,group){
  if(id==='Cichlid_Blunthead')return 'lake'
  if(id==='Constrictor_Boa')return 'litter'
  if(id==='Carp_Koi')return 'pond'
- if(id==='Camel_Bactrian')return 'steppe'
+ if(id==='Camel_Bactrian'||id==='Horse_Przewalskis')return 'steppe'
  if(id==='Butterfly_OldWorldSwallowtail')return 'plains'
  if(id==='Butterfly_CloudlessSulphur')return 'plains'
  if(id==='Butterfly_EuropeanPeacock')return 'canopy'

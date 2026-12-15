@@ -4060,5 +4060,61 @@
       "kind": "species",
       "slot": "special"
     }
+  ],
+  "Horse_Przewalskis": [
+    {
+      "key": "stand_rest",
+      "label": "站立歇后蹄",
+      "kind": "base",
+      "slot": "rest"
+    },
+    {
+      "key": "walk",
+      "label": "四拍慢行",
+      "kind": "base",
+      "slot": "locomotion"
+    },
+    {
+      "key": "steppe_trot",
+      "label": "草原对角小跑",
+      "kind": "base",
+      "slot": "fast"
+    },
+    {
+      "key": "graze",
+      "label": "贴地扯草咀嚼",
+      "kind": "base",
+      "slot": "food"
+    },
+    {
+      "key": "drink",
+      "label": "低头吸水吞咽",
+      "kind": "base",
+      "slot": "water"
+    },
+    {
+      "key": "bite_threat",
+      "label": "压耳探颈威咬",
+      "kind": "base",
+      "slot": "attack"
+    },
+    {
+      "key": "back_away",
+      "label": "惊觉退避",
+      "kind": "base",
+      "slot": "evade"
+    },
+    {
+      "key": "herd_snaking",
+      "label": "雄马低颈摆头驱群",
+      "kind": "species",
+      "slot": "special"
+    },
+    {
+      "key": "flehmen",
+      "label": "雄马抬头翻唇辨味",
+      "kind": "species",
+      "slot": "special"
+    }
   ]
 }

@@ -628,5 +628,14 @@
     "size": 6185156,
     "encryptedHash": "e8620946c0a7f4e94ca104dc935902061c6f0b458333456162cd1acdd063b70a",
     "trackHash": "99906c0738694d80cfaa3df8ef7fb32392ec506f3412014128b3956994f4914c"
+  },
+  "Horse_Przewalskis": {
+    "key": "Horse_Przewalskis",
+    "name": "horse-przewalskis",
+    "version": 1,
+    "hash": "9f088c4dc858bad3cc039b0dfe0f7ff1015a8b3f4e897a5c82648447937f54c8",
+    "size": 12027536,
+    "encryptedHash": "2c73e81d66473cc7b248a481ad8dd3cfd85f97b843fe971c6dfa2db09df63471",
+    "trackHash": "1ee45a29c425aea7c74087b9f74eeebc9b893dfb163d3b73858b93babc250f8b"
   }
 }
