@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>同一条鱼，两种动法</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--deep:#06323c;--panel:#0b4350;--line:#1d5f6c;--ink:#f3fcfb;--mute:#abd3d4;--red:#ff6a5a;--gold:#ffc23d}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.6 "PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ul,ol{margin:0;padding:0}
+a{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+
+<style>
+header{padding:10px 16px 8px;max-width:1240px;margin:auto}
+h1{font-size:clamp(23px,6vw,34px);line-height:1.15;font-weight:700}
+header p{color:var(--mute);font-size:14px;margin-top:4px}
+</style>
+<header>
+  <h1>同一条鱼，两种动法</h1>
+  <p id="hint">点鱼就推它，点水面换猎物的位置，左右拖动转视角。</p>
+</header>
+
+<style>
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);max-width:1240px;margin:auto}
+#sea{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.fish{position:relative;display:flex;flex-direction:column}
+.view{position:relative;height:clamp(168px,calc((100svh - 364px)/2),330px);overflow:hidden;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.view h2{position:absolute;left:0;top:0;padding:7px 14px 8px;background:var(--deep);font-size:16px;line-height:1.3;font-weight:700}
+.view h2 small{font-size:13px;font-weight:400;color:var(--mute);margin-left:8px}
+.load{position:absolute;inset:0;display:grid;place-items:center;background:#2c98a0;font-size:14px}
+.tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;font-size:13px;line-height:1;font-weight:700;color:#3a1d00;background:var(--gold);padding:5px 7px;border-radius:4px;pointer-events:none;white-space:nowrap}
+.tag i{display:none;width:0;height:0;border:5px solid transparent;border-left:9px solid #3a1d00;border-right:0}
+.tag.out i{display:block}
+.strip{position:relative;flex:1;background:var(--panel);padding:8px 16px 10px;font-size:13px;line-height:1.35;color:var(--mute)}
+#clips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px}
+#clips button{position:relative;overflow:hidden;min-height:40px;padding:0;border:1px solid var(--line);border-radius:5px;background:#0f5462;color:var(--ink);font:500 14px/1 inherit;font-family:inherit;cursor:pointer}
+#clips i{position:absolute;inset:0;background:#2b93a0;transform-origin:left;transform:scaleX(0)}
+#clips span{position:relative}
+#clips .on{font-weight:700}
+#clips [aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.brain{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:4px 9px;align-items:center;margin-top:5px}
+.meter{height:9px;background:#0f5462;overflow:hidden;position:relative}
+.meter i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+.meter.mid i{left:50%;right:0;transform-origin:left}
+.meter.mid::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#fff}
+.cells{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 9px;align-items:center;margin-top:5px}
+.cells div{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}
+.cells div i{height:15px;background:#486870}
+.two{display:grid;gap:8px}
+.two .brain{margin-top:0}
+.fin-row{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));align-items:center;gap:9px}
+.fin-row span{display:grid;gap:4px;text-align:center;font-size:12px}
+.fin-row .meter{height:5px}
+.fin-row .meter i{background:#70e5d8}
+#fin-toggle{min-height:36px;padding:0 10px;border:1px solid var(--line);background:#0f5462;color:var(--ink);border-radius:5px;cursor:pointer;font:inherit}
+#fin-toggle[aria-pressed=true]{border-color:#70e5d8;color:#94fff2}
+#fin-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.compare-note{margin-top:10px}
+.stage.inspecting{grid-template-columns:1fr}
+.inspecting .fish:first-of-type{display:none}
+.inspecting #viewB{height:clamp(260px,calc(100svh - 324px),620px)}
+#joints{display:grid;align-content:center;gap:10px}
+#joints[hidden],.two[hidden]{display:none}
+.joint-actions{display:flex;align-items:center;gap:6px}
+.joint-actions select,.joint-actions button{height:38px;border:1px solid #53919b;font:inherit;color:var(--ink);background:#0f5462;cursor:pointer;border-radius:5px;padding:0 9px}
+.joint-actions select{flex:1}
+.joint-actions button[aria-pressed=true]{color:#94fff2;border-color:#70e5d8}
+.joint-actions :focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.reading{display:flex;gap:5px;align-items:baseline;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.reading strong{font-weight:600;color:var(--ink)}
+@media(max-width:364px){.reading{font-size:12px;gap:3px}}
+#joint-bars{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px}
+#joint-bars span{height:18px;display:flex;align-items:flex-end;background:#06323c}
+#joint-bars span.active{outline:1px solid var(--ink);outline-offset:1px}
+#joint-bars i{height:100%;width:100%;transform-origin:bottom;background:#70e5d8}
+#joint-bars i.loaded{background:#ffa949}
+.joint-key{display:flex;justify-content:space-between;gap:6px;font-size:12px}
+.joint-key b{font-weight:500;color:#ffc57b}
+@media(max-width:420px){.joint-actions button,.joint-actions select{padding:0 5px}#joints{gap:7px}}
+@media(max-width:679px){.compare-note{display:none}.fin-row{gap:6px}}
+@media(min-width:680px){.stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4px}.view{height:clamp(300px,56svh,560px)}}
+</style>
+<main class="stage">
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <section class="fish">
+    <div class="view" id="viewA" role="img" aria-label="原来的鱼，播放存好的动画">
+      <div class="load">正在载入模型</div>
+      <h2>原来的<small>播放存好的动作</small></h2>
+      <span class="tag"><i></i>猎物</span>
+    </div>
+    <div class="strip"><p>身体怎么弯，由这 6 段动作决定。点一段试试</p><div id="clips" role="group" aria-label="选一段动作"></div>
+      <p class="compare-note">自动模式下，两条鱼按相同的方位和距离寻找猎物，追到后各自换下一个目标。</p>
+    </div>
+  </section>
+  <section class="fish">
+    <div class="view" id="viewB" role="img" aria-label="改完的鱼，肌肉拉着脊柱游动">
+      <div class="load">正在载入模型</div>
+      <h2>改完的<small>肌肉拉着脊柱动</small></h2>
+      <span class="tag"><i></i>猎物</span>
+    </div>
+    <div class="strip" id="joints" hidden>
+      <div class="joint-actions">
+        <select id="joint-pick" aria-label="选择要观察的活动关节"><option value="">自动 · 最接近上限</option></select>
+        <button type="button" id="detail" aria-pressed="false">看局部</button>
+        <button type="button" id="expand" aria-pressed="false">放大</button>
+      </div>
+      <div class="reading"><strong id="region"></strong><span>弯曲 <strong id="angle"></strong> / 模型上限 <strong id="bound"></strong></span><span>内侧间隙 <strong id="gap"></strong></span></div>
+      <div id="joint-bars" aria-hidden="true"></div>
+      <div class="joint-key"><span>尾</span><span>高度表示弯曲比例 · <b>橙色表示阻力增大</b></span><span>头</span></div>
+    </div>
+    <div class="strip two">
+      <div class="brain"><span>快慢</span><div class="meter"><i id="drive"></i></div><span>转向</span><div class="meter mid"><i id="turn"></i></div></div>
+      <div><p>11 对躯干肌 · 从头到尾，越红收缩越强</p><div class="cells"><span>左</span><div id="left"></div><span>右</span><div id="right"></div></div></div>
+      <div class="fin-row" role="group" aria-label="鳍部控制和收展程度">
+        <button id="fin-toggle" type="button" disabled aria-pressed="true" aria-label="启用鳍部控制和尾腱传力">鳍控 · 开</button>
+        <span>左胸鳍<b class="meter"><i id="fin-left"></i></b></span>
+        <span>右胸鳍<b class="meter"><i id="fin-right"></i></b></span>
+        <span>背鳍<b class="meter"><i id="fin-dorsal"></i></b></span>
+        <span>尾鳍<b class="meter"><i id="fin-fan"></i></b></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+.bar{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:1.35fr 1fr 1fr 3.1fr;gap:7px;padding:10px 16px;background:var(--deep);max-width:1240px;margin:auto}
+.bar button{min-height:46px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px/1 inherit;font-family:inherit;border-radius:6px;padding:0 4px;cursor:pointer}
+.bar #push{background:var(--red);border-color:var(--red);color:#2b0703;font-weight:700}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+.bar button{font-size:15px}
+#mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#mode button{min-height:44px;border:0;border-radius:0}
+#mode button+button{border-left:1px solid var(--line)}
+#clips button:focus-visible,.bar button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar button:disabled{opacity:.5}
+</style>
+<nav class="bar" aria-label="操作">
+  <button id="push" type="button" disabled>推一把</button>
+  <button id="slow" type="button" aria-pressed="false" disabled>慢放</button>
+  <button id="play" type="button" disabled>暂停</button>
+  <div id="mode" role="group" aria-label="看哪一层"><button id="see-skin" type="button" data-m="skin" disabled>外皮</button><button id="see-muscle" type="button" data-m="muscle" aria-pressed="true" disabled>肌肉</button><button id="see-bone" type="button" data-m="bone" disabled>骨骼</button></div>
+</nav>
+
+<style>
+.notes{max-width:1240px;margin:auto;padding:18px 16px 40px;display:grid;gap:22px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.notes h2{font-size:18px;line-height:1.3;margin-bottom:6px}
+.notes p,.notes li{max-width:38em}
+.notes p+p{margin-top:8px}
+.notes ul{padding-left:1.2em}
+.notes li+li{margin-top:6px}
+</style>
+<section class="notes">
+  <div>
+    <h2>区别看哪里</h2>
+    <p>先点“慢放”，再点“推一把”。原来的那条整个被挪开，身体照播同一段动作。改完的那条，被推的地方会弯，肌肉的节奏不停，大脑再把它转回猎物的方向。</p>
+    <p>看胸鳍如何左右收展，再看蓝绿色的尾腱如何传力。点“鳍控”关掉这些作用，躯干肌仍在收缩，尾部靠关节弹性和水流随动。绿色条表示鳍的展开程度。</p>
+  </div>
+  <div>
+    <h2>哪些是真的，哪些是示意</h2>
+    <ul>
+      <li>原来那条的动作是模型自带的动画。往哪游是这个页面里的一段简单程序，不代表 unrealm.org 的做法。</li>
+      <li>改完的鱼用 11 对等效躯干肌发力。胸鳍改变阻力，尾腱传递力矩，背鳍、腹鳍和臀鳍收展。小离鳍响应两侧肌群和局部水流。</li>
+      <li>鱼只在水平面游动。关节位置和体形量自模型，肌力、阻力和鳍的活动范围由演示调校。骨头、肌肉和肌腱用简化形状表示。</li>
+    </ul>
+  </div>
+  <div>
+    <h2>骨节能弯多少</h2>
+    <p>在“骨骼”里点脊柱或从菜单选一段，再点“看局部”。弯曲时，骨缝内侧变窄，外侧拉长。蓝绿色的连接逐渐变橙时，继续弯曲需要更大的力。点“推一把”可以测试选中的部位。</p>
+    <p>39 节椎骨按体段一起运动。模型求解 12 处脊柱连接和 1 处尾鳍根部连接。角度与间隙是演示估计值，参考了<a href="https://ctseibutsu.jp/ex/maguro.html">蓝鳍金枪鱼 CT 图</a>和<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3427503/">硬骨鱼椎间组织研究</a>。</p>
+  </div>
+  <div>
+    <h2>模型来源</h2>
+    <p>Pacific bluefin tuna v3，作者 <a href="https://unrealm.org">Unrealm</a>，按 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 使用，不能商用。改动：第二条鱼改由肌肉驱动，并加了示意的骨骼、肌肉和神经。</p>
+  </div>
+</section>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
