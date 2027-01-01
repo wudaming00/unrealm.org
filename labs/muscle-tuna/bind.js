@@ -2,6 +2,7 @@
 import { Quaternion, Vector3 } from 'three';
 import { BODY } from './creature.js';
 import { FINLETS } from './fins.js';
+import { raySpread, rayYaw } from './tail.js';
 
 const X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1);
 const JOINT0 = BODY[0][1];
@@ -25,13 +26,8 @@ export function bindBones(root) {
   }
   for (const [name, lobe] of [['cauU', 1], ['cauM', 0], ['cauD', -1]]) {
     // 中央鳍条与尾鳍根的求解角一致。两叶有额外弧度，侧偏仍在同一活动范围内。
-    axis(name, Y, f => {
-      const angle = f.th[13] - f.th[12], s = f.fins;
-      if (!lobe || !s) return angle;
-      const max = f.joints[12].max, curl = -1.15 * s.cup + lobe * 0.035 * (s.tendonR - s.tendonL);
-      return Math.max(-max, Math.min(max, angle + curl));
-    });
-    if (lobe) fin(name, Z, s => -lobe * 0.18 * (s.fan - 0.5));
+    axis(name, Y, f => rayYaw(f, lobe));
+    if (lobe) axis(name, Z, f => raySpread(f, lobe));
   }
 
   for (const [suffix, side, key] of [['_L', 1, 'left'], ['_R', -1, 'right']]) {

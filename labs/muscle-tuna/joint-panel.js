@@ -1,4 +1,5 @@
 import { clearance } from './joints.js';
+import { tailAngles } from './tail.js';
 
 const $ = id => document.getElementById(id);
 const degrees = a => (a * 180 / Math.PI).toFixed(1) + '°';
@@ -65,6 +66,9 @@ export function jointPanel(fish, redraw) {
       $('angle').textContent = degrees(q);
       $('bound').textContent = degrees(joint.max);
       $('gap').textContent = (1000 * clearance(joint, q, -1)).toFixed(2) + ' mm';
+      const { peduncle, fin } = tailAngles(fish);
+      $('peduncle-angle').textContent = degrees(Math.abs(peduncle));
+      $('fin-angle').textContent = degrees(Math.abs(fin));
     },
   };
 }

@@ -42,7 +42,7 @@ function mjWater() {
     const vx = cv[6 * b + 3] - w * (py - sc[4]), vy = cv[6 * b + 4] + w * (px - sc[3]);
     const vt = vx * tx + vy * ty, vn = vx * nx + vy * ny;
     mjFins?.senseFlow(k, vt, vn, dt);
-    const [fn, , ft, yaw] = waterForce(fish.p, k, fish.h[k], fish.w[k], fish.len[k], vt, vn, mjFins);
+    const [fn, , ft, yaw] = waterForce(fish.p, k, fish.h[k], fish.w[k], fish.len[k], vt, vn, mjFins, w);
     const fx = ft * tx + fn * nx, fy = ft * ty + fn * ny;
     out[6 * b] = fx; out[6 * b + 1] = fy; out[6 * b + 5] = (px - xi[3 * b]) * fy - (py - xi[3 * b + 1]) * fx + yaw;
   }
@@ -53,7 +53,7 @@ for (let i = 0; i < T / dt; i++) {
   fish.step(dt, drive, turn);
   if (mjFins) {
     const v = data.qvel;
-    mjFins.step(dt, Math.hypot(v[0], v[1]), drive, turn, data.act, data.qpos[3 + NJ - 1]);
+    mjFins.step(dt, Math.hypot(v[0], v[1]), drive, turn, data.act, data.qpos[3 + NJ - 1], data.qpos[3 + NJ - 2]);
   }
   for (let j = 0; j < NJ; j++) {
     const q = data.qpos[3 + j], rate = data.qvel[3 + j];

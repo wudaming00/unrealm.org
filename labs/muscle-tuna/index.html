@@ -111,7 +111,8 @@ header p{color:var(--mute);font-size:14px;margin-top:4px}
         <button type="button" id="detail" aria-pressed="false">看局部</button>
         <button type="button" id="expand" aria-pressed="false">放大</button>
       </div>
-      <div class="reading"><strong id="region"></strong><span>弯曲 <strong id="angle"></strong> / 模型上限 <strong id="bound"></strong></span><span>内侧间隙 <strong id="gap"></strong></span></div>
+      <div class="reading"><strong id="region"></strong><span>局部 <strong id="angle"></strong> / 模型上限 <strong id="bound"></strong></span><span>内侧间隙 <strong id="gap"></strong></span></div>
+      <div class="reading"><span>尾柄对躯干 <strong id="peduncle-angle"></strong></span> · <span>尾鳍对后躯 <strong id="fin-angle"></strong></span></div>
       <div id="joint-bars" aria-hidden="true"></div>
       <div class="joint-key"><span>尾</span><span>高度表示弯曲比例 · <b>橙色表示阻力增大</b></span><span>头</span></div>
     </div>
@@ -173,6 +174,8 @@ header p{color:var(--mute);font-size:14px;margin-top:4px}
   <div>
     <h2>骨节能弯多少</h2>
     <p>在“骨骼”里点脊柱或从菜单选一段，再点“看局部”。弯曲时，骨缝内侧变窄，外侧拉长。蓝绿色的连接逐渐变橙时，继续弯曲需要更大的力。点“推一把”可以测试选中的部位。</p>
+    <p>“局部”只量所选连接两侧的夹角。“尾柄对躯干”从上方看尾柄到上叶鳍尖的方向相对前半身偏了多少。“尾鳍对后躯”则取两叶鳍尖的中点，和后半身比较。后两项都跨越多个连接，切换关节时参考线不变。</p>
+    <p>模型参考了<a href="https://doi.org/10.1242/jeb.244144">太平洋蓝鳍金枪鱼转弯实拍</a>和<a href="https://kindai.repo.nii.ac.jp/record/12892/files/AA12315376-20090115-0011.pdf#page=3">近畿大学的摆尾记录</a>。实拍中的 62° 是整段尾部的观测峰值，局部上限由模型几何决定。</p>
     <p>39 节椎骨按体段一起运动。模型求解 12 处脊柱连接和 1 处尾鳍根部连接。角度与间隙是演示估计值，参考了<a href="https://ctseibutsu.jp/ex/maguro.html">蓝鳍金枪鱼 CT 图</a>和<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3427503/">硬骨鱼椎间组织研究</a>。</p>
   </div>
   <div>
