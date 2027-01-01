@@ -4,6 +4,7 @@ import { Vector3 } from 'three';
 import { bindBones } from '../bind.js';
 import { createSwimmer, Pursuit, STEP } from '../pursuit.js';
 import { finTip, tailAngles } from '../tail.js';
+import { tailView } from '../tail-view.js';
 import { loadRig, requiresModel } from './rig.mjs';
 
 const deg = 180 / Math.PI, fps = 60;
@@ -20,6 +21,30 @@ test('external angles use the intended spans and wrap at the change of heading t
     const a = tailAngles(f);
     assert.ok(Math.abs(a.peduncle - side * 0.32) < 1e-9);
     assert.ok(Math.abs(a.fin - side * 0.2) < 1e-9);
+  }
+});
+
+test('overhead measurement preserves both signed angles in portrait and landscape', () => {
+  const fish = createSwimmer(), world = new Pursuit(fish);
+  const draw = tailView({ querySelector: () => ({ setAttribute() {} }) });
+  for (let i = 0; i < 8 / STEP; i++) {
+    world.step(STEP);
+    if (i % 50) continue;
+    const a = tailAngles(fish);
+    for (const [w, h] of [[320, 520], [1240, 480]]) for (const mode of ['peduncle', 'fin']) {
+      const cam = draw(w, h, a, mode);
+      const point = ([x, y], z = 0) => {
+        const p = new Vector3(x, z, -y).project(cam);
+        assert.ok(Math.abs(p.x) < 1 && Math.abs(p.y) < 1);
+        return [p.x * w, p.y * h];
+      };
+      const bearing = ([x, y], [u, v]) => Math.atan2(y - v, x - u);
+      const front = bearing(point(a.nose), point(a.mid)), aft = bearing(point(a.mid), point(a.base));
+      assert.ok(Math.abs(front) < 1e-9);
+      const tip = mode === 'peduncle' ? point(a.upper, 0.38) : point(a.middle);
+      const angle = bearing(point(a.base), tip) - (mode === 'peduncle' ? front : aft);
+      assert.ok(Math.abs(angle - a[mode]) < 1e-9);
+    }
   }
 });
 

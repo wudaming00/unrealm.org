@@ -262,13 +262,14 @@ async function start() {
   const poke = (seg, s) => { worlds.forEach(w => w.poke(seg, s)); if (!running) play(true); };
   function play(on) { running = on; $('play').textContent = on ? '暂停' : '播放'; dirty = true; }
   const joints = jointPanel(fish, () => { dirty = true; });
+  const sideCamera = B.camera;
   const hint = $('hint').textContent;
   let boneAz = 0;
   const SAY = { skin: ['播放存好的动作', '肌肉驱动游动'], muscle: ['播放存好的动作', '肌群发力，尾腱传力'], bone: [`模型里的 ${rig.count} 个控制点`, '39 节椎骨 · 13 处活动连接'] };
   function look(m) {
     mode = m; dirty = true;
     joints.show(mode === 'bone');
-    $('hint').textContent = mode === 'bone' ? '点脊柱选关节，左右拖动转视角，用“推一把”测试。' : hint;
+    $('hint').textContent = mode === 'bone' ? '点脊柱选关节，点角度切换俯视，左右拖动转视角。' : hint;
     worlds.forEach(w => {
       w.setAnatomy(m === 'bone');
       w.want = m === 'skin' ? 4.6 : 3.9;
@@ -300,6 +301,7 @@ async function start() {
       const dx = e.clientX - down.x;
       if (Math.abs(dx) > 8) down.moved = true;
       if (!down.moved) return;
+      if (mode === 'bone' && w === B && joints.measuring) joints.leaveOverhead();
       if (mode === 'bone') boneAz = down.az - dx * 0.008;
       else az = down.az - dx * 0.008;
       dirty = true;
@@ -332,7 +334,11 @@ async function start() {
       w.pose();
       if (w === A && mode === 'bone') rig.update();
       if (w === B && mode === 'bone' && joints.focus !== null) w.arrow.visible = false;
-      w.aim(r.width, r.height, mode === 'bone' ? boneAz : az, w === B ? joints.focus : null);
+      if (w === B && joints.measuring) w.camera = joints.overhead(r.width, r.height);
+      else {
+        if (w === B) w.camera = sideCamera;
+        w.aim(r.width, r.height, mode === 'bone' ? boneAz : az, w === B ? joints.focus : null);
+      }
       if (mode !== 'bone') w.label(r.width, r.height);
       const y = box.bottom - r.bottom; renderer.setViewport(r.left - box.left, y, r.width, r.height); renderer.setScissor(r.left - box.left, y, r.width, r.height); renderer.render(w.scene, w.camera);
     }

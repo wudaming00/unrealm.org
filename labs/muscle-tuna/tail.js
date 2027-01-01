@@ -29,5 +29,9 @@ export function tailAngles(fish) {
   const aft = Math.atan2(py[6] - py[12], px[6] - px[12]);
   const toTip = Math.atan2(py[12] - uy, px[12] - ux);
   const toMiddle = Math.atan2(py[12] - (uy + dy) / 2, px[12] - (ux + dx) / 2);
-  return { peduncle: wrap(toTip - trunk), fin: wrap(toMiddle - aft) };
+  return {
+    peduncle: wrap(toTip - trunk), fin: wrap(toMiddle - aft),
+    nose: [nx, ny], mid: [px[6], py[6]], base: [px[12], py[12]],
+    upper: [ux, uy], middle: [(ux + dx) / 2, (uy + dy) / 2],
+  };
 }
