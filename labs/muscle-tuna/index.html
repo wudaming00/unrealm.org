@@ -75,6 +75,16 @@ header p{color:var(--mute);font-size:14px;margin-top:4px}
 .joint-actions :focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .reading{display:flex;gap:5px;align-items:baseline;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 .reading strong{font-weight:600;color:var(--ink)}
+.measures{display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+.measures button{flex:1;max-width:186px;min-height:36px;border:1px solid #53919b;border-radius:5px;cursor:pointer;font:inherit;color:var(--ink);background:#0f5462;padding:3px}
+.measures button[aria-pressed=true]{color:#062f39;background:#8ceade;border-color:#8ceade}
+.measures button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+#protractor{pointer-events:none;position:absolute;inset:0}
+#protractor svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 1px #00181e)}
+#tail-degrees{fill:white;stroke:#082938;stroke-width:4px;paint-order:stroke;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;text-anchor:middle}
+#protractor p{position:absolute;bottom:6px;left:0;width:100%;font-size:12px;text-align:center;color:#81fff2}
+#protractor b{color:var(--gold);margin-left:12px}
+@media(max-width:364px){.measures{gap:4px;font-size:12px}.measures>span{max-width:28px}}
 @media(max-width:364px){.reading{font-size:12px;gap:3px}}
 #joint-bars{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px}
 #joint-bars span{height:18px;display:flex;align-items:flex-end;background:#06323c}
@@ -104,6 +114,18 @@ header p{color:var(--mute);font-size:14px;margin-top:4px}
       <div class="load">正在载入模型</div>
       <h2>改完的<small>肌肉拉着脊柱动</small></h2>
       <span class="tag"><i></i>猎物</span>
+      <div id="protractor" hidden>
+        <svg aria-hidden="true" stroke-linecap="round" fill="none" stroke-width="2">
+          <path id="reference-line" stroke="#81fff2"/>
+          <path id="reference-extension" stroke="#81fff2" stroke-dasharray="5 5"/>
+          <path id="tail-line" stroke="#ffc23d" stroke-width="3"/>
+          <path id="tail-arc" stroke="#fff"/>
+          <circle id="tail-origin" r="4" fill="#fff" stroke="#06323c"/>
+          <circle id="tail-tip" r="4" fill="#ffc23d" stroke="#06323c"/>
+          <text id="tail-degrees"></text>
+        </svg>
+        <p><span id="reference-key"></span><b id="tail-key"></b></p>
+      </div>
     </div>
     <div class="strip" id="joints" hidden>
       <div class="joint-actions">
@@ -111,7 +133,12 @@ header p{color:var(--mute);font-size:14px;margin-top:4px}
         <button type="button" id="detail" aria-pressed="false">看局部</button>
         <button type="button" id="expand" aria-pressed="false">放大</button>
       </div>
-      <div class="reading"><strong id="region"></strong><span>弯曲 <strong id="angle"></strong> / 模型上限 <strong id="bound"></strong></span><span>内侧间隙 <strong id="gap"></strong></span></div>
+      <div class="reading"><strong id="region"></strong><span>局部 <strong id="angle"></strong> / 模型上限 <strong id="bound"></strong></span><span>内侧间隙 <strong id="gap"></strong></span></div>
+      <div class="measures" role="group" aria-label="俯视量角，再点一次返回侧视">
+        <span>俯视量角</span>
+        <button type="button" id="measure-peduncle" aria-pressed="false">尾柄对躯干 <strong id="peduncle-angle"></strong></button>
+        <button type="button" id="measure-fin" aria-pressed="false">尾鳍对后躯 <strong id="fin-angle"></strong></button>
+      </div>
       <div id="joint-bars" aria-hidden="true"></div>
       <div class="joint-key"><span>尾</span><span>高度表示弯曲比例 · <b>橙色表示阻力增大</b></span><span>头</span></div>
     </div>
@@ -173,6 +200,8 @@ header p{color:var(--mute);font-size:14px;margin-top:4px}
   <div>
     <h2>骨节能弯多少</h2>
     <p>在“骨骼”里点脊柱或从菜单选一段，再点“看局部”。弯曲时，骨缝内侧变窄，外侧拉长。蓝绿色的连接逐渐变橙时，继续弯曲需要更大的力。点“推一把”可以测试选中的部位。</p>
+    <p>“局部”只量所选连接两侧的夹角。点“尾柄对躯干”或“尾鳍对后躯”从正上方量角。青色虚线平行于身体参考线，黄线从尾柄后端连到上叶鳍尖或两叶鳍尖的中点。再点一次返回侧视。</p>
+    <p>模型参考了<a href="https://doi.org/10.1242/jeb.244144">太平洋蓝鳍金枪鱼转弯实拍</a>和<a href="https://kindai.repo.nii.ac.jp/record/12892/files/AA12315376-20090115-0011.pdf#page=3">近畿大学的摆尾记录</a>。实拍中的 62° 是整段尾部的观测峰值，局部上限由模型几何决定。</p>
     <p>39 节椎骨按体段一起运动。模型求解 12 处脊柱连接和 1 处尾鳍根部连接。角度与间隙是演示估计值，参考了<a href="https://ctseibutsu.jp/ex/maguro.html">蓝鳍金枪鱼 CT 图</a>和<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3427503/">硬骨鱼椎间组织研究</a>。</p>
   </div>
   <div>

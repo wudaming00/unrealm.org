@@ -2,6 +2,8 @@
 // 不是活体测量值。正转向为左；输出的力矩作用于相邻两节，单位 N·m。
 const unit = x => Math.max(0, Math.min(1, x));
 const approach = (x, target, dt, tau) => x + (target - x) * (1 - Math.exp(-dt / tau));
+const PEDUNCLE_ARM = 0.016, RAY_ARM = 0.004; // 两个力臂，m
+const TENDON_FORCE = 100, TENDON_STIFFNESS = 6500; // 等效主动拉力 N，弹性刚度 N/m
 
 // v3 离鳍的名称和附着体段，从背侧第一枚到腹侧最后一枚。
 export const FINLETS = [
@@ -13,12 +15,13 @@ export class FinControl {
   constructor() {
     this.left = this.right = this.pelvic = this.dorsal = this.median = 0;
     this.tendonL = this.tendonR = this.fan = this.cup = 0;
+    this.tensionL = this.tensionR = 0;
     this.flow = new Float64Array(12);
     this.finlets = FINLETS.map(() => ({ left: 0, right: 0, angle: 0 }));
     this.finletArea = new Float64Array(12);
   }
 
-  step(dt, speed, drive, turn, act, tailAngle) {
+  step(dt, speed, drive, turn, act, tailAngle, peduncleAngle = 0) {
     const bend = unit(Math.abs(turn)), cruise = unit(speed / 2.4) * unit(drive);
     // 胸鳍各自收展。转向时两侧阻力不同，滑行低速时两侧都展开。
     const open = 0.7 - 0.58 * cruise + 0.27 * bend;
@@ -32,8 +35,15 @@ export class FinControl {
 
     // 以后段三对肌节的激活估计两侧尾腱张力。保留脊柱原有局部力矩，
     // 另用这条等效传力路径驱动尾柄、尾鳍，未假定全部力量走同一根腱。
-    this.tendonL = 0.2 * act[16] + 0.35 * act[18] + 0.45 * act[20];
-    this.tendonR = 0.2 * act[17] + 0.35 * act[19] + 0.45 * act[21];
+    const left = 0.2 * act[16] + 0.35 * act[18] + 0.45 * act[20];
+    const right = 0.2 * act[17] + 0.35 * act[19] + 0.45 * act[21];
+    // 同一条等效尾腱跨过尾柄后端和鳍根。正转使左侧拉长、右侧缩短。
+    // 松弛的一侧不传递压力。张力用于施力，只有收展和显示用的比例截到 0–1。
+    const extension = PEDUNCLE_ARM * peduncleAngle + RAY_ARM * tailAngle;
+    this.tensionL = Math.max(0, TENDON_FORCE * left + TENDON_STIFFNESS * extension);
+    this.tensionR = Math.max(0, TENDON_FORCE * right - TENDON_STIFFNESS * extension);
+    this.tendonL = unit(this.tensionL / TENDON_FORCE);
+    this.tendonR = unit(this.tensionR / TENDON_FORCE);
     const load = this.tendonL + this.tendonR;
     this.fan = approach(this.fan, unit(0.23 + 0.48 * load + 0.26 * bend), dt, 0.07);
     this.cup = approach(this.cup, 0.13 * Math.tanh(2.5 * tailAngle), dt, 0.035);
@@ -52,9 +62,9 @@ export class FinControl {
   }
 
   torque(joint) {
-    // 左侧收缩使后节相对前节负转。100 N 等效满载，力臂分别为 16、4 mm。
-    const arm = joint === 11 ? 0.016 : joint === 12 ? 0.004 : 0;
-    return (this.tendonR - this.tendonL) * 100 * arm;
+    if (joint !== 11 && joint !== 12) return 0;
+    const arm = joint === 11 ? PEDUNCLE_ARM : RAY_ARM;
+    return (this.tensionR - this.tensionL) * arm;
   }
 
   // 在身体各段的受力点读局部横流。小离鳍以有限响应速度偏转。

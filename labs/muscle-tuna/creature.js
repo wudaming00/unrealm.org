@@ -25,13 +25,15 @@ export const NB = BODY.length;      // 14 节身体
 export const NJ = NB - 1;           // 13 个关节
 export const NM = 11;               // 11 对等效躯干肌，末两关节另受尾腱力矩
 
-// 下面这些不是实测数据，是调出来的：让直游时的摆幅和节奏接近原动画。
+// 按直游的尾鳍角、尾尖摆幅和转弯时的尾柄角联合调校。参数是模型估计值，
+// 没有把外部观测角当作单节椎骨的活动上限。取点和复测方法见 README。
 export const TUNED = {
   finControl: true, // 关闭可复现只有躯干肌、尾部被动随动的对照组
-  kBody: 14300, kPow: 1.3, kMin: 200, kHyp: 310, kTail: 43, kFin: 10, limit: 0.45, zeta: 0.008, // 关节的硬度和阻尼
-  sigma: 2.8e5, gain0: 0.22, gainPow: 2.5, amp: 0.94, ampLow: 0.3, // 肌肉每平方米的力、从头到尾的用力分布
-  fMin: 0.8, fMax: 1.75, wave: 2.0, turnGain: 0.7, turnFlat: 1, // 脊髓的节奏（次/秒）、波长（体长）、转弯时的偏侧用力
-  cSide: 1.1, cLift: 1.2, cFin: 3.4, cSkin: 0.005, // 水的系数
+  kBody: 52000, kPow: 2.1, kMin: 900, // 前躯抗弯，向后随体高递减，N·m/rad
+  kHyp: 180, kTail: 26, kFin: 12, limit: 0.45, zeta: 0.01, // 尾柄前、尾柄后、鳍条的刚度及非线性尺度和阻尼
+  sigma: 3.5e5, gain0: 0.22, gainPow: 1.4, amp: 1, ampLow: 0.3, // 肌肉应力（Pa）和激活分布
+  fMin: 0.8, fMax: 1.85, wave: 1.9, turnGain: 0.64, turnFlat: 0, // 频率（Hz）、激活波长（体长）和转向偏置
+  cSide: 1, cLift: 1.35, cFin: 3.8, cSkin: 0.005, cYaw: 1.3,
 };
 
 const RHO = 1000, N = NB + 2;
@@ -75,8 +77,8 @@ function passive(L) {
   return L <= b ? FPMAX * 0.5 * x * x : FPMAX * (0.5 + (L - b) / (b - 1));
 }
 
-// 水对一节身体的力（法向 fn、阻尼 dn、切向 ft、胸鳍差动阻力矩）。vt 是顺着身体的速度，vn 是横着的速度。
-export function waterForce(p, k, h, w, len, vt, vn, fins = null) {
+// 水对一节身体的力（法向 fn、阻尼 dn、切向 ft、偏航力矩）。vt 是纵向速度，vn 是横向速度。
+export function waterForce(p, k, h, w, len, vt, vn, fins = null, omega = 0) {
   const q = 0.5 * RHO;
   if (k >= 12) { // 尾柄末端和尾鳍：像机翼一样，斜着切水就有升力，推力从这里来
     const spread = fins ? 0.94 + 0.12 * fins.fan : 1;
@@ -92,7 +94,14 @@ export function waterForce(p, k, h, w, len, vt, vn, fins = null) {
     drag += scale * (fins.left + fins.right);
     yaw = 0.25 * scale * (fins.left - fins.right);
   }
-  return [-(c + l) * vn, 2 * c + l, -drag, yaw];
+  // 躯干升力向纵向投影，大侧滑时衰减。返还的功率至多为 l * vn²。
+  const lift = q * p.cLift * side * vn * vn * vt / Math.max(0.01, Math.hypot(vt, vn));
+  // 随躯干转动的横向水动量近似。纵向力与偏航力矩成对，净功率为零。
+  // 大侧滑时削弱这个小角度近似。横速为纵速 40% 时减半，低速时避免除零。
+  const slip = 2.5 * vn / Math.max(0.01, Math.abs(vt));
+  const incidence = 1 / (1 + slip * slip * slip * slip);
+  const lateral = k < 11 ? incidence * p.cYaw * RHO * Math.PI * h * h * len * vn : 0;
+  return [-(c + l) * vn, 2 * c + l, lift - drag + lateral * omega, yaw - lateral * vt];
 }
 
 export class MuscleFish {
@@ -133,7 +142,8 @@ export class MuscleFish {
       this.muscle.push({ a, b, wa, wb, rest: Math.hypot(a + b, wa - wb), f0: p.sigma * area });
     }
     this.gain = Float64Array.from({ length: NM }, (_, j) => p.gain0 + (1 - p.gain0) * (j / (NM - 1)) ** p.gainPow);
-    this.bend = this.gain.map(g => p.turnGain * (p.turnFlat + (1 - p.turnFlat) * g)); // 转弯时整条身体都弯，不只尾巴
+    // 转向偏侧募集也沿躯干向后增强。turnFlat = 1 可对照原有的均匀偏置。
+    this.bend = this.gain.map(g => p.turnGain * (p.turnFlat + (1 - p.turnFlat) * g));
     this.lag = Float64Array.from({ length: NM }, (_, j) => j === 0 ? 0 : 2 * Math.PI * (BODY[j][1] - BODY[j + 1][1]) / (p.wave * 2));
 
     this.A = new Float64Array(N * N); this.rhs = new Float64Array(N); this.g = new Float64Array(N);
@@ -232,7 +242,7 @@ export class MuscleFish {
   step(dt, drive, turn, wet = true) {
     const { p, A, rhs, g, th, om, cos, sin, S, T, len, act, nerve } = this;
     this.spine(dt, drive, turn);
-    this.fins?.step(dt, Math.hypot(this.vx, this.vy), drive, turn, act, th[13] - th[12]);
+    this.fins?.step(dt, Math.hypot(this.vx, this.vy), drive, turn, act, th[13] - th[12], th[12] - th[11]);
     A.fill(0); rhs.fill(0);
 
     // 骨骼的惯性
@@ -286,7 +296,7 @@ export class MuscleFish {
       vx += s * om[k] * sin[k]; vy -= s * om[k] * cos[k];
       const vt = vx * cos[k] + vy * sin[k], vn = -vx * sin[k] + vy * cos[k];
       this.fins?.senseFlow(k, vt, vn, dt);
-      const [fn, dn, ft, yaw] = waterForce(p, k, this.h[k], this.w[k], len[k], vt, vn, this.fins);
+      const [fn, dn, ft, yaw] = waterForce(p, k, this.h[k], this.w[k], len[k], vt, vn, this.fins, om[k]);
       this.addForce(k, s, ft * cos[k] - fn * sin[k], ft * sin[k] + fn * cos[k]);
       rhs[2 + k] += yaw;
       g.fill(0); g[0] = -sin[k]; g[1] = cos[k];

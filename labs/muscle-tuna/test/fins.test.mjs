@@ -5,6 +5,39 @@ import { bindBones } from '../bind.js';
 import { FINLETS, FinControl } from '../fins.js';
 import { loadRig, requiresModel } from './rig.mjs';
 
+test('a shared tendon can go slack and restores the combined excursion of the two hinges', () => {
+  const s = new FinControl(), act = new Float64Array(22);
+  const bend = (peduncle, ray) => s.step(0.002, 0, 0, 0, act, ray, peduncle);
+  bend(0, 0);
+  assert.equal(s.tensionL + s.tensionR, 0);
+  for (const sign of [-1, 1]) {
+    bend(sign * 0.2, 0);
+    assert.equal(Math.min(s.tensionL, s.tensionR), 0);
+    for (const j of [11, 12]) assert.ok(sign * s.torque(j) < 0);
+    assert.equal(s.torque(10), 0);
+  }
+  // Equal and opposite length changes, then bilateral co-contraction.
+  bend(0.1, -0.4);
+  assert.ok(s.tensionL + s.tensionR < 1e-10);
+  act.fill(1);
+  bend(0, 0);
+  assert.ok(s.tensionL > 0 && s.tensionL === s.tensionR);
+  bend(0.2, 0);
+  assert.ok(s.tensionL > s.tensionR && s.tensionR > 0);
+  assert.ok(s.torque(11) < 0 && s.tendonL === 1);
+});
+
+test('trunk lift and yaw transfer power without creating it, even in reverse flow', () => {
+  const noYaw = { ...TUNED, cYaw: 0 };
+  for (const vt of [-2, 0, 0.003, 2]) for (const vn of [-1, 0, 1]) for (const omega of [-3, 0, 3]) {
+    const flow = p => waterForce(p, 4, 0.25, 0.18, 0.095, vt, vn, null, omega);
+    const [fn, , ft, yaw] = flow(TUNED), [, , drag] = flow(noYaw);
+    assert.ok(fn * vn + ft * vt + yaw * omega <= 1e-10);
+    assert.ok(Math.abs((ft - drag) * vt + yaw * omega) < 1e-10);
+    if (vn && vt) assert.ok(yaw * vn * vt < 0);
+  }
+});
+
 test('paired fins and tendons mirror each other and change the hydrodynamic forces', () => {
   const [left, right] = [1, -1].map(side => {
     const s = new FinControl(), act = new Float64Array(22);
@@ -19,9 +52,13 @@ test('paired fins and tendons mirror each other and change the hydrodynamic forc
     assert.ok(left.torque(j) < 0);
     assert.equal(left.torque(j), -right.torque(j));
   }
-  const flow = (k, s) => waterForce(TUNED, k, 0.15, 0.08, 0.095, 2.1, 0.25, s);
-  assert.ok(flow(1, left)[3] > 0);
-  assert.equal(flow(1, left)[3], -flow(1, right)[3]);
+  const flow = (k, s, vn = 0.25) => waterForce(TUNED, k, 0.15, 0.08, 0.095, 2.1, vn, s);
+  // Isolate differential pectoral drag in straight flow. In a crossflow the
+  // trunk adds its own yaw, so a mirror image also reverses the normal velocity.
+  assert.ok(flow(1, left, 0)[3] > 0);
+  assert.equal(flow(1, left, 0)[3], -flow(1, right, 0)[3]);
+  assert.equal(flow(1, left)[3], -flow(1, right, -0.25)[3]);
+  assert.ok(flow(1, left)[3] > flow(1, null)[3] && flow(1, null)[3] > flow(1, right)[3]);
   for (const k of [1, 3, 7, 13]) assert.notEqual(flow(k, left)[0], flow(k, null)[0]);
 });
 
