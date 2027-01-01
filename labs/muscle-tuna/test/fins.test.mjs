@@ -52,9 +52,13 @@ test('paired fins and tendons mirror each other and change the hydrodynamic forc
     assert.ok(left.torque(j) < 0);
     assert.equal(left.torque(j), -right.torque(j));
   }
-  const flow = (k, s) => waterForce(TUNED, k, 0.15, 0.08, 0.095, 2.1, 0.25, s);
-  assert.ok(flow(1, left)[3] > 0);
-  assert.equal(flow(1, left)[3], -flow(1, right)[3]);
+  const flow = (k, s, vn = 0.25) => waterForce(TUNED, k, 0.15, 0.08, 0.095, 2.1, vn, s);
+  // Isolate differential pectoral drag in straight flow. In a crossflow the
+  // trunk adds its own yaw, so a mirror image also reverses the normal velocity.
+  assert.ok(flow(1, left, 0)[3] > 0);
+  assert.equal(flow(1, left, 0)[3], -flow(1, right, 0)[3]);
+  assert.equal(flow(1, left)[3], -flow(1, right, -0.25)[3]);
+  assert.ok(flow(1, left)[3] > flow(1, null)[3] && flow(1, null)[3] > flow(1, right)[3]);
   for (const k of [1, 3, 7, 13]) assert.notEqual(flow(k, left)[0], flow(k, null)[0]);
 });
 

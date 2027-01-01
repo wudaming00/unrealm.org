@@ -62,7 +62,8 @@ export class FinControl {
   }
 
   torque(joint) {
-    const arm = joint === 11 ? PEDUNCLE_ARM : joint === 12 ? RAY_ARM : 0;
+    if (joint !== 11 && joint !== 12) return 0;
+    const arm = joint === 11 ? PEDUNCLE_ARM : RAY_ARM;
     return (this.tensionR - this.tensionL) * arm;
   }
 
